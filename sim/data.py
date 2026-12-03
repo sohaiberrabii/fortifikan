@@ -9,6 +9,7 @@ import torchvision
 from models import MODELS
 
 DATA = Path(__file__).resolve().parent / "data"
+CIFAR10 = "https://github.com/sohaiberrabii/fortifikan/releases/download/v0.1/cifar-10-python.tar.gz"
 
 
 def mnist():
@@ -27,6 +28,10 @@ def mnist():
     return arrays
 
 def cifar10():
+    archive = DATA / "cifar-10-python.tar.gz"
+    if not archive.exists():
+        DATA.mkdir(exist_ok=True)
+        urllib.request.urlretrieve(CIFAR10, archive)
     arrays = []
     for train in (True, False):
         split = torchvision.datasets.CIFAR10(DATA, train=train, download=True)
