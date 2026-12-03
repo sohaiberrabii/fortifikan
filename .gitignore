@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+out/
+sim/checkpoints/
+sim/data/
+sim_build/
+results.xml
+rtl/test/cocotb_test/build/
+!irradiation/raw/**/*.bin
