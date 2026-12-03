@@ -6,4 +6,3 @@ sim/data/
 sim_build/
 results.xml
 rtl/test/cocotb_test/build/
-!irradiation/raw/**/*.bin

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import torch
 import torch.nn.functional as F
 
-DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 MAX_BASIS_SUM = 192
 
 
@@ -27,12 +27,12 @@ def matmul(a, b):
         return torch.cat([matmul(a[i:i + 32768], b) for i in range(0, a.shape[0], 32768)])
     m, k = a.shape
     n = b.shape[1]
-    if not hasattr(b, 'padded'):
+    if not hasattr(b, "padded"):
         b.padded = F.pad(b, (0, (-n) % 8, 0, (-k) % 32)).T.contiguous().T
     try:
         return torch._int_mm(F.pad(a, (0, (-k) % 32, 0, max(0, 32 - m))).contiguous(), b.padded)[:m, :n]
     except RuntimeError as error:
-        if 'CUBLAS' not in str(error):
+        if "CUBLAS" not in str(error):
             raise
         return (a.double() @ b.double()).to(torch.int32)
 
@@ -50,16 +50,16 @@ def clamp(value, lo, hi):
     return torch.where(value < lo, lo, torch.where(value > hi, hi, value))
 
 def clip_bounds(q, clip, fault, weights):
-    if clip == 'layer_phi':
+    if clip == "layer_phi":
         return q.layer_bounds
-    if clip == 'constant':
+    if clip == "constant":
         dev = weights.device
         return (torch.tensor(MAX_BASIS_SUM * -128, dtype=torch.int32, device=dev),
                 torch.tensor(MAX_BASIS_SUM * 127, dtype=torch.int32, device=dev))
-    if clip == 'coeff':
+    if clip == "coeff":
         return MAX_BASIS_SUM * weights.min(dim=1).values.clamp(max=0), MAX_BASIS_SUM * weights.max(dim=1).values.clamp(min=0)
-    if getattr(q, 'bounds_pe', None) != (fault.row, fault.col):
-        phi = einsum('xg,kgn->xkn', q.table.to(torch.int32), weights)
+    if getattr(q, "bounds_pe", None) != (fault.row, fault.col):
+        phi = einsum("xg,kgn->xkn", q.table.to(torch.int32), weights)
         q.bounds, q.bounds_pe = (phi.min(dim=0).values, phi.max(dim=0).values), (fault.row, fault.col)
     return q.bounds
 
@@ -73,25 +73,25 @@ def kan_layer(codes, q, model):
     rows = torch.arange(f.row, k, model.dim, device=x.device)
     cols = torch.arange(f.col, n, model.dim, device=x.device)
     weights = q.w.to(torch.int32).reshape(k, q.gp, n)[rows][:, :, cols]
-    phi = einsum('mkg,kgn->mkn', x.to(torch.int32).reshape(len(x), k, q.gp)[:, rows, :], weights)
-    if f.target == 'phi':
+    phi = einsum("mkg,kgn->mkn", x.to(torch.int32).reshape(len(x), k, q.gp)[:, rows, :], weights)
+    if f.target == "phi":
         faulty = flip(phi, f.bit, 19)
-    elif f.target == 'multiplier':
+    elif f.target == "multiplier":
         c = codes[:, rows].long()
         coefficient = weights.unsqueeze(0).expand(len(c), -1, -1, -1).gather(
             2, q.lane_index[c, f.lane][:, :, None, None].expand(-1, -1, 1, len(cols))).squeeze(2)
         product = q.lane_basis[c, f.lane][:, :, None] * coefficient
         changed = flip(product, f.bit, 16)
-        if model.clip == 'layer_multiplier':
+        if model.clip == "layer_multiplier":
             changed = clamp(changed, *q.layer_bounds)
         faulty = phi + changed - product
     else:
         faulty = phi
-    if model.clip not in ('unprotected', 'layer_multiplier'):
+    if model.clip not in ("unprotected", "layer_multiplier"):
         lo, hi = clip_bounds(q, model.clip, f, weights)
-        if f.target == 'bound_min':
+        if f.target == "bound_min":
             lo = flip(lo, f.bit, 16)
-        if f.target == 'bound_max':
+        if f.target == "bound_max":
             hi = flip(hi, f.bit, 16)
         faulty = clamp(faulty, lo, hi)
     acc[:, cols] += (faulty - phi).sum(dim=1)
@@ -107,7 +107,7 @@ def mac_layer(a, q, model):
     cols = torch.arange(f.col, max(f.col, q.w.shape[1]), step, device=a.device)
     if len(rows) and len(cols):
         k = rows[:, None] - row + torch.arange(row + 1, device=a.device)
-        partial = einsum('mtr,trn->mtn', a.to(torch.int32)[:, k], q.w.to(torch.int32)[k][:, :, cols])
+        partial = einsum("mtr,trn->mtn", a.to(torch.int32)[:, k], q.w.to(torch.int32)[k][:, :, cols])
         acc[:, cols] += (flip(partial, f.bit, 19) - partial).sum(1)
     return acc
 

@@ -21,17 +21,17 @@ def profile(model, images):
     kansa.kan_layer = kan_layer
     return sums
 
-if __name__ == '__main__':
-    model = models.load('reskan18')
-    for q, (lo, hi) in profile(model, train_set('reskan18', fraction=.2).to(kansa.DEVICE)).items():
-        assert lo <= -kansa.MAX_BASIS_SUM * 128 and hi >= kansa.MAX_BASIS_SUM * 127, 'bounds would clip fault-free values'
+if __name__ == "__main__":
+    model = models.load("reskan18")
+    for q, (lo, hi) in profile(model, train_set("reskan18", fraction=.2).to(kansa.DEVICE)).items():
+        assert lo <= -kansa.MAX_BASIS_SUM * 128 and hi >= kansa.MAX_BASIS_SUM * 127, "bounds would clip fault-free values"
         q.layer_bounds = lo.int(), hi.int()
-    x, labels = test_set('reskan18')
-    sites = campaign.fault_sites('reskan18', 'multiplier', sites=models.INPUTS / 'reskan18_multiplier_sites.csv')
-    out = campaign.HERE.parent / 'out'
+    x, labels = test_set("reskan18")
+    sites = campaign.fault_sites("reskan18", "multiplier", sites=models.INPUTS / "reskan18_multiplier_sites.csv")
+    out = campaign.HERE.parent / "out"
     out.mkdir(exist_ok=True)
-    for clip in ('unprotected', 'spline', 'layer_multiplier', 'layer_phi'):
+    for clip in ("unprotected", "spline", "layer_multiplier", "layer_phi"):
         model.clip = clip
-        result = campaign.run(model, 'multiplier', sites, x.to(kansa.DEVICE), labels, out / f'reskan18_{clip}_multiplier.npz')
-        drop = np.maximum(0, 100 * (1 - result['correct'][:, 0] / result['clean'][0]))
-        print(f'{clip}: mean relative top-1 drop {drop.mean():.2f}%')
+        result = campaign.run(model, "multiplier", sites, x.to(kansa.DEVICE), labels, out / f"reskan18_{clip}_multiplier.npz")
+        drop = np.maximum(0, 100 * (1 - result["correct"][:, 0] / result["clean"][0]))
+        print(f"{clip}: mean relative top-1 drop {drop.mean():.2f}%")

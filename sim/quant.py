@@ -11,12 +11,12 @@ def calibrate(model, images, batch_size=128):
     names, stats = {}, {}
     for name, module in model.named_modules():
         if isinstance(module, (KANLinear, KANConv2d, nn.Linear, nn.BatchNorm2d, nn.MaxPool2d, nn.AdaptiveAvgPool2d)) \
-                and not any(name.startswith(n + '.') for n in names.values()):
+                and not any(name.startswith(n + ".") for n in names.values()):
             names[module] = name
 
     def observe(module, inputs, output):
-        ranges = stats.setdefault(names[module], {'input': (np.inf, -np.inf), 'output': (np.inf, -np.inf)})
-        for key, x in (('input', inputs[0]), ('output', output)):
+        ranges = stats.setdefault(names[module], {"input": (np.inf, -np.inf), "output": (np.inf, -np.inf)})
+        for key, x in (("input", inputs[0]), ("output", output)):
             ranges[key] = (min(ranges[key][0], x.min().item()), max(ranges[key][1], x.max().item()))
 
     hooks = [module.register_forward_hook(observe) for module in names]
@@ -87,7 +87,7 @@ def _next_module(model, name):
     for other, module in model.named_modules():
         if other == name:
             seen = True
-        elif seen and not other.startswith(name + '.'):
+        elif seen and not other.startswith(name + "."):
             return module
 
 def convert(model, stats, grid_range, overrides=None):
@@ -114,7 +114,7 @@ def convert(model, stats, grid_range, overrides=None):
                 following = following.kan_layer
             q = module.q = nn.Module()
             q.unsigned = isinstance(following, KANLinear)
-            out_range = following.grid[[0, -1]].tolist() if q.unsigned else st['output']
+            out_range = following.grid[[0, -1]].tolist() if q.unsigned else st["output"]
             sd, q.zp = qparams(out_range, signed=not q.unsigned)
             fc = (module.kan_layer if isinstance(module, KANConv2d) else module).fc
             wq, bq, q.mul, q.shift = quantize_matmul(fc, sa, 0, sd)
@@ -123,26 +123,26 @@ def convert(model, stats, grid_range, overrides=None):
             q.gp, q.in_scale, q.in_zp = g + p, float(in_scale), in_zp
         elif isinstance(module, nn.Linear):
             q = module.q = nn.Module()
-            sa_l, q.in_zp = qparams(st['input'], signed=True)
-            sd, q.zp = qparams(st['output'], signed=True)
+            sa_l, q.in_zp = qparams(st["input"], signed=True)
+            sd, q.zp = qparams(st["output"], signed=True)
             wq, bq, q.mul, q.shift = quantize_matmul(module, sa_l, q.in_zp, sd)
             for key, value in dict(w=wq, b=bq).items():
                 q.register_buffer(key, torch.from_numpy(value))
             q.in_scale, q.unsigned = float(sa_l), False
         elif isinstance(module, (nn.BatchNorm2d, nn.MaxPool2d, nn.AdaptiveAvgPool2d)):
-            s, z = qparams(st['input'], signed=True)
+            s, z = qparams(st["input"], signed=True)
             module.dq = float(s), float(z)
             unsigned = isinstance(_next_module(model, name), (KANLinear, KANConv2d))
-            s, z = (in_scale, in_zp) if unsigned else qparams(st['output'], signed=True)
+            s, z = (in_scale, in_zp) if unsigned else qparams(st["output"], signed=True)
             module.rq = float(s), float(z), unsigned
     for name, values in (overrides or {}).items():
         q = model.get_submodule(name).q
-        q.mul, q.shift, q.zp = values['qmul'], values['shamt'], values['zp']
+        q.mul, q.shift, q.zp = values["qmul"], values["shamt"], values["zp"]
     replace_forwards(model)
     return model
 
 def replace_forwards(model):
-    model.fault, model.clip, model.dim, model.ranger = None, 'unprotected', 16, None
+    model.fault, model.clip, model.dim, model.ranger = None, "unprotected", 16, None
     names = {m: n for n, m in model.named_modules()}
 
     def kan_linear(m, x):
@@ -173,14 +173,14 @@ def replace_forwards(model):
         return kansa.ranger(model, names[m], quantize(forward(dequantize(x, m.dq)), scale, zp, signed=not unsigned))
 
     for m in model.modules():
-        if isinstance(m, KANConv2d) and hasattr(m, 'q'):
+        if isinstance(m, KANConv2d) and hasattr(m, "q"):
             m.forward = lambda x, m=m: kan_conv(m, x)
-        elif isinstance(m, KANLinear) and hasattr(m, 'q'):
+        elif isinstance(m, KANLinear) and hasattr(m, "q"):
             m.forward = lambda x, m=m: kan_linear(m, x)
-        elif isinstance(m, nn.Linear) and hasattr(m, 'q'):
+        elif isinstance(m, nn.Linear) and hasattr(m, "q"):
             m.forward = lambda x, m=m: linear(m, x)
         elif isinstance(m, (nn.BatchNorm2d, nn.MaxPool2d, nn.AdaptiveAvgPool2d, nn.ReLU)):
             m.eval()
             m.forward = lambda x, m=m, forward=m.forward: float_op(m, forward, x)
-        elif hasattr(m, 'int_forward'):
+        elif hasattr(m, "int_forward"):
             m.forward = m.int_forward

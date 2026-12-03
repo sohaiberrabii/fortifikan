@@ -8,7 +8,7 @@ import torchvision
 
 from models import MODELS
 
-DATA = Path(__file__).resolve().parent / 'data'
+DATA = Path(__file__).resolve().parent / "data"
 
 
 def mnist():
@@ -17,13 +17,13 @@ def mnist():
     def read(name, offset):
         path = DATA / name
         if not path.exists():
-            urllib.request.urlretrieve('https://storage.googleapis.com/cvdf-datasets/mnist/' + name, path)
+            urllib.request.urlretrieve("https://storage.googleapis.com/cvdf-datasets/mnist/" + name, path)
         return np.frombuffer(gzip.open(path).read(), dtype=np.uint8)[offset:]
 
     arrays = []
-    for split in ('train', 't10k'):
-        arrays += [read(f'{split}-images-idx3-ubyte.gz', 16).reshape(-1, 1, 28, 28).astype(np.float32) / 255.0,
-                   read(f'{split}-labels-idx1-ubyte.gz', 8)]
+    for split in ("train", "t10k"):
+        arrays += [read(f"{split}-images-idx3-ubyte.gz", 16).reshape(-1, 1, 28, 28).astype(np.float32) / 255.0,
+                   read(f"{split}-labels-idx1-ubyte.gz", 8)]
     return arrays
 
 def cifar10():
@@ -34,14 +34,14 @@ def cifar10():
     return arrays
 
 def _dataset(name):
-    return mnist() if MODELS[name]['dataset'] == 'mnist' else cifar10()
+    return mnist() if MODELS[name]["dataset"] == "mnist" else cifar10()
 
 def _normalize(name, x):
-    return torch.from_numpy(MODELS[name]['normalize'](x))
+    return torch.from_numpy(MODELS[name]["normalize"](x))
 
 def test_set(name):
     _, _, x, y = _dataset(name)
-    n = MODELS[name]['test_images']
+    n = MODELS[name]["test_images"]
     if n < len(y):
         rng = np.random.default_rng(42)
         index = np.concatenate([rng.choice(np.where(y == c)[0], n // 10, replace=False) for c in range(10)])

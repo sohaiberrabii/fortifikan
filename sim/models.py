@@ -10,21 +10,21 @@ import kansa
 import quant
 from kan import KANConv2d, KANLinear
 
-CHECKPOINTS = Path(__file__).resolve().parent / 'checkpoints'
-INPUTS = Path(__file__).resolve().parents[1] / 'inputs'
+CHECKPOINTS = Path(__file__).resolve().parent / "checkpoints"
+INPUTS = Path(__file__).resolve().parents[1] / "inputs"
 
 MODELS = {
-    'kanmlp': dict(checkpoint='kanmlp_regular.pth', fat='kanmlp_mfat_scratch_p50.pth', dataset='mnist',
+    "kanmlp": dict(checkpoint="kanmlp_regular.pth", fat="kanmlp_mfat_scratch_p50.pth", dataset="mnist",
         test_images=10000, array_dim=15, grid_range=(0, 1), normalize=lambda x: x),
-    'lekan': dict(checkpoint='lekan_p3g3_9913.pth', fat='lekan_mfat_scratch_p50.pth', dataset='mnist',
+    "lekan": dict(checkpoint="lekan_p3g3_9913.pth", fat="lekan_mfat_scratch_p50.pth", dataset="mnist",
         test_images=2000, array_dim=15, grid_range=(-1, 1), normalize=lambda x: 2 * x - 1),
-    'cnn3': dict(checkpoint='cnn3_p3g3_7309.pth', fat='cnn3_mfat_scratch_p50_lr1e-3.pth', dataset='cifar10',
+    "cnn3": dict(checkpoint="cnn3_p3g3_7309.pth", fat="cnn3_mfat_scratch_p50_lr1e-3.pth", dataset="cifar10",
         test_images=2000, array_dim=16, grid_range=(-1, 1), normalize=lambda x: 2 * x - 1),
-    'cnn4': dict(checkpoint='cnn4_p3g3_7405.pth', fat='cnn4_mfat_scratch_p50_lr1e-3_ep30.pth', dataset='cifar10',
+    "cnn4": dict(checkpoint="cnn4_p3g3_7405.pth", fat="cnn4_mfat_scratch_p50_lr1e-3_ep30.pth", dataset="cifar10",
         test_images=2000, array_dim=16, grid_range=(-1, 1), normalize=lambda x: 2 * x - 1),
-    'reskan18': dict(checkpoint='reskan18_p3g3_autonorm.pth', fat='reskan18_mfat_scratch_p50_same_ep145.pth',
-        dataset='cifar10', test_images=2000, array_dim=16, grid_range=(0, 2), normalize=lambda x: 2 * x),
-    'slenet': dict(dataset='mnist', test_images=2000, array_dim=15,
+    "reskan18": dict(checkpoint="reskan18_p3g3_autonorm.pth", fat="reskan18_mfat_scratch_p50_same_ep145.pth",
+        dataset="cifar10", test_images=2000, array_dim=16, grid_range=(0, 2), normalize=lambda x: 2 * x),
+    "slenet": dict(dataset="mnist", test_images=2000, array_dim=15,
         normalize=lambda x: np.clip(np.round(resize(x[:, 0]) / np.float32(1 / 255)) - 128, -128, 127).astype(np.int8)[:, None]),
 }
 
@@ -131,9 +131,9 @@ class SLeNet(nn.Module):
         self.layers, self.fault = nn.ModuleList(), None
         for i in range(3):
             q = nn.Module()
-            q.register_buffer('w', torch.from_numpy(params[f'w{i}']))
-            q.register_buffer('b', torch.from_numpy(params[f'b{i}']))
-            q.mul, q.shift, q.zp, q.unsigned = int(params[f'qmul{i}'][0]), int(params[f'shamt{i}'][0]), int(params[f'zp{i}'][0]), False
+            q.register_buffer("w", torch.from_numpy(params[f"w{i}"]))
+            q.register_buffer("b", torch.from_numpy(params[f"b{i}"]))
+            q.mul, q.shift, q.zp, q.unsigned = int(params[f"qmul{i}"][0]), int(params[f"shamt{i}"][0]), int(params[f"zp{i}"][0]), False
             self.layers.append(q)
 
     def forward(self, x):
@@ -147,17 +147,17 @@ class SLeNet(nn.Module):
         return x
 
 def build(name, checkpoint):
-    state = torch.load(CHECKPOINTS / checkpoint, map_location='cpu', weights_only=True)
-    state = state.get('net', state)
-    grid = next(v for k, v in state.items() if k.endswith('grid'))
-    kan = dict(grid_size=len(grid) - 7, spline_degree=3, grid_range=MODELS[name]['grid_range'])
-    if name == 'kanmlp':
+    state = torch.load(CHECKPOINTS / checkpoint, map_location="cpu", weights_only=True)
+    state = state.get("net", state)
+    grid = next(v for k, v in state.items() if k.endswith("grid"))
+    kan = dict(grid_size=len(grid) - 7, spline_degree=3, grid_range=MODELS[name]["grid_range"])
+    if name == "kanmlp":
         model = nn.Sequential(KANLinear(784, 64, **kan), KANLinear(64, 10, **kan))
-    elif name == 'lekan':
+    elif name == "lekan":
         model = LeKan(**kan)
-    elif name == 'cnn3':
+    elif name == "cnn3":
         model = SimpleCNN([3, 32, 64, 128], [1, 2, 2], **kan)
-    elif name == 'cnn4':
+    elif name == "cnn4":
         model = SimpleCNN([3, 32, 64, 128, 512], [1, 2, 2, 1], **kan)
     else:
         model = ResKAN(**kan)
@@ -166,11 +166,11 @@ def build(name, checkpoint):
 
 def load(name, checkpoint=None, calibration=None, device=kansa.DEVICE):
     spec = MODELS[name]
-    if name == 'slenet':
-        model = SLeNet(np.load(INPUTS / 'slenet_int8.npz'))
+    if name == "slenet":
+        model = SLeNet(np.load(INPUTS / "slenet_int8.npz"))
     else:
-        ranges = json.loads(Path(calibration or INPUTS / 'calibration' / f'{name}.json').read_text())
-        model = quant.convert(build(name, checkpoint or spec['checkpoint']), ranges['stats'], spec['grid_range'],
-            ranges.get('overrides'))
-    model.dim = spec['array_dim']
+        ranges = json.loads(Path(calibration or INPUTS / "calibration" / f"{name}.json").read_text())
+        model = quant.convert(build(name, checkpoint or spec["checkpoint"]), ranges["stats"], spec["grid_range"],
+            ranges.get("overrides"))
+    model.dim = spec["array_dim"]
     return model.to(device)
