@@ -1,0 +1,85 @@
+"""Synthesis of the PEs (Tables V, VI) and 8x8 arrays (Tables VII, VIII)
+python rtl/synth/run.py vivado|dc DESIGN... --periods NS...
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+
+import amaranth as am
+from amaranth.back import verilog
+
+from tpu.kansa import KANSA
+from tpu.pe import PE
+from tpu.pe_bounded import BoundedPE
+
+PE_ARGS = am.signed(8), am.signed(8), am.signed(32), 4, 8
+ARRAY_ARGS = 8, 8, 5, 3, am.signed(6), am.signed(8), am.signed(8), am.signed(32)
+DESIGNS = {
+    "pe":                lambda: PE(*PE_ARGS),
+    "pe_pipe":           lambda: PE(*PE_ARGS, phi_pipeline=True),
+    "constant":          lambda: BoundedPE(*PE_ARGS, "constant"),
+    "constant_pipe":     lambda: BoundedPE(*PE_ARGS, "constant", mac_pipeline=True),
+    "coeff":             lambda: BoundedPE(*PE_ARGS, "coeff"),
+    "coeff_pipe":        lambda: BoundedPE(*PE_ARGS, "coeff", mac_pipeline=True),
+    "spline":            lambda: BoundedPE(*PE_ARGS, "spline"),
+    "spline_pipe":       lambda: BoundedPE(*PE_ARGS, "spline", mac_pipeline=True),
+    "array":             lambda: KANSA(*ARRAY_ARGS, depth=64),
+    "array_pipe":        lambda: KANSA(*ARRAY_ARGS, depth=64, pipelined=True),
+    "array_shared":      lambda: KANSA(*ARRAY_ARGS, depth=64, shared_bounds=True),
+    "array_shared_pipe": lambda: KANSA(*ARRAY_ARGS, depth=64, shared_bounds=True, pipelined=True),
+}
+
+
+def synthesize(tool, name, period, out):
+    run = out / tool / f"{name}_{period}ns"
+    run.mkdir(parents=True, exist_ok=True)
+    src = out / "verilog" / f"{name}.v"
+    if tool == "vivado":
+        retiming = "0" if name.startswith("array") else "1"
+        cmd = ["vivado", "-mode", "batch", "-source", HERE / "build_ooc.tcl", "-tclargs", name, src, name, period, retiming]
+        env = os.environ
+    else:
+        cmd = ["dc_shell", "-f", HERE / "synth.tcl"]
+        env = os.environ | {"SRC": str(src), "DESIGN": name, "PERIOD": str(period)}
+    with open(run / "log.txt", "w") as log:
+        subprocess.run([str(arg) for arg in cmd], cwd=run, env=env, stdout=log, stderr=subprocess.STDOUT)
+    return summary(tool, run)
+
+def summary(tool, run):
+    try:
+        if tool == "vivado":
+            util, timing = (run / "post_impl_util.rpt").read_text(), (run / "post_impl_timing.rpt").read_text()
+            luts = re.search(r"^\| Slice LUTs\s*\|\s*(\d+)", util, re.M).group(1)
+            ffs = re.search(r"^\| Slice Registers\s*\|\s*(\d+)", util, re.M).group(1)
+            wns = re.search(r"WNS\(ns\).*?\n.*?\n\s*(-?[\d.]+)", timing, re.S).group(1)
+            return f"{luts} LUTs, {ffs} FFs, WNS {wns} ns"
+        area = re.search(r"^Total cell area:\s*([\d.]+)", (run / "syn/area.txt").read_text(), re.M).group(1)
+        slack = re.search(r"slack \([^)]*\)\s*(-?[\d.]+)", (run / "syn/timing.txt").read_text()).group(1)
+        return f"area {area} um2, slack {slack} ns"
+    except (OSError, AttributeError):
+        return f"failed, see {run / 'log.txt'}"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="synthesize PEs and arrays with Vivado (Artix-7) or Design Compiler (ST 28 nm)")
+    parser.add_argument("tool", choices=["vivado", "dc"])
+    parser.add_argument("designs", nargs="+", choices=DESIGNS)
+    parser.add_argument("--periods", nargs="+", type=float, required=True, help="clock periods in ns")
+    parser.add_argument("--jobs", type=int, default=8, help="parallel tool runs")
+    parser.add_argument("--out", type=Path, default=HERE / "out")
+    args = parser.parse_args()
+    out = args.out.resolve()
+    (out / "verilog").mkdir(parents=True, exist_ok=True)
+    for name in args.designs:
+        (out / "verilog" / f"{name}.v").write_text(verilog.convert(DESIGNS[name](), name=name, emit_src=False))
+    runs = [(name, period) for period in args.periods for name in args.designs]
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for (name, period), result in zip(runs, pool.map(lambda run: synthesize(args.tool, *run, out), runs)):
+            print(f"{name} at {period} ns: {result}", flush=True)
