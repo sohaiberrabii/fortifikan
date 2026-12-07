@@ -1,0 +1,56 @@
+ 
+****************************************
+Report : area
+Design : spline_pipe
+Version: W-2024.09
+Date   : Mon Dec  7 00:08:24 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
+
+Number of ports:                          924
+Number of nets:                          4157
+Number of cells:                         3357
+Number of combinational cells:           3138
+Number of sequential cells:               191
+Number of macros/black boxes:               0
+Number of buf/inv:                        743
+Number of references:                      62
+
+Combinational area:               2442.451238
+Buf/Inv area:                      276.297607
+Noncombinational area:             437.702410
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  2880.153647
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  -----------------------
+spline_pipe                       2880.1536    100.0   634.8480   437.7024  0.0000  spline_pipe
+add_0_root_add_140                 140.3520      4.9   140.3520     0.0000  0.0000  spline_pipe_DW01_add_47
+add_145                            173.4816      6.0   173.4816     0.0000  0.0000  spline_pipe_DW01_add_9
+add_1_root_add_140                 141.1680      4.9   141.1680     0.0000  0.0000  spline_pipe_DW01_add_39
+add_2_root_add_140                 135.4560      4.7   135.4560     0.0000  0.0000  spline_pipe_DW01_add_53
+mult_133                           319.2192     11.1   263.8944     0.0000  0.0000  spline_pipe_DW02_mult_0
+mult_133/FS_1                       55.3248      1.9    55.3248     0.0000  0.0000  spline_pipe_DW01_add_44
+mult_135                           282.9888      9.8   231.5808     0.0000  0.0000  spline_pipe_DW02_mult_1
+mult_135/FS_1                       51.4080      1.8    51.4080     0.0000  0.0000  spline_pipe_DW01_add_55
+mult_137                           308.2848     10.7   256.0608     0.0000  0.0000  spline_pipe_DW02_mult_2
+mult_137/FS_1                       52.2240      1.8    52.2240     0.0000  0.0000  spline_pipe_DW01_add_50
+mult_139                           306.6528     10.6   246.9216     0.0000  0.0000  spline_pipe_DW02_mult_3
+mult_139/FS_1                       59.7312      2.1    59.7312     0.0000  0.0000  spline_pipe_DW01_add_40
+--------------------------------  ---------  -------  ---------  ---------  ------  -----------------------
+Total                                                 2442.4512   437.7024  0.0000
+
+1

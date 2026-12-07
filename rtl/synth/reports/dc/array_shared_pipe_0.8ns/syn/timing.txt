@@ -1,0 +1,767 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : array_shared_pipe
+Version: W-2024.09
+Date   : Mon Dec  7 01:51:52 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
+Wire Load Model Mode: enclosed
+
+  Startpoint: sa/SystolicDelay/Shifter4/regs_reg[55]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/phi_reg_reg[18]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  array_shared_pipe  wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.Shifter4
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW02_mult_2
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_14
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_12
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_11
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sa/SystolicDelay/Shifter4/regs_reg[55]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00 #     0.00 r
+  sa/SystolicDelay/Shifter4/regs_reg[55]/QN (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.03       0.03 r
+  sa/SystolicDelay/Shifter4/U23/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.03 f
+  sa/SystolicDelay/Shifter4/q[7] (array_shared_pipe.sa.SystolicDelay.Shifter4)
+                                                          0.00       0.03 f
+  sa/SystolicDelay/SystolicDelay/idx[55] (array_shared_pipe.sa.SystolicDelay.SystolicDelay)
+                                                          0.00       0.03 f
+  sa/SystolicDelay/SystolicDelay/Tile/idx$134[55] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile)
+                                                          0.00       0.03 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/idx$32[7] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4)
+                                                          0.00       0.03 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/idx[7] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0)
+                                                          0.00       0.03 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/U57/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.04 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/U49/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.05       0.09 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/U28/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)
+                                                          0.01       0.10 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/U110/Z (C12T28SOI_LL_OAI21X5_P0)
+                                                          0.01       0.11 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/U141/Z (C12T28SOI_LL_AOI112X5_P0)
+                                                          0.01       0.12 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/U140/Z (C12T28SOI_LL_MUXI21X5_P0)
+                                                          0.02       0.14 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/B[6] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW02_mult_2)
+                                                          0.00       0.14 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/U22/Z (C12T28SOI_LL_IVX17_P0)
+                                                          0.01       0.15 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/U8/Z (C12T28SOI_LL_NOR2X7_P0)
+                                                          0.02       0.17 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/U10/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.19 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)
+                                                          0.04       0.24 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/S2_3_4/S0 (C12T28SOI_LL_FA1X8_P0)
+                                                          0.05       0.28 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/S2_4_3/S0 (C12T28SOI_LL_FA1X8_P0)
+                                                          0.04       0.32 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/S2_5_2/S0 (C12T28SOI_LL_FA1X8_P0)
+                                                          0.05       0.37 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/S2_6_1/S0 (C12T28SOI_LL_FA1X8_P0)
+                                                          0.04       0.41 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)
+                                                          0.05       0.45 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/S14_7_0/CO (C12T28SOI_LLS1_FA1X8_P0)
+                                                          0.02       0.48 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/FS_1/B[6] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_14)
+                                                          0.00       0.48 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/FS_1/U3/Z (C12T28SOI_LL_AND2X16_P0)
+                                                          0.02       0.50 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/FS_1/U10/Z (C12T28SOI_LL_IVX13_P0)
+                                                          0.01       0.50 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/FS_1/U9/Z (C12T28SOI_LL_OAI12X17_P0)
+                                                          0.01       0.51 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/FS_1/U2/Z (C12T28SOI_LL_IVX17_P0)
+                                                          0.01       0.52 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/FS_1/U12/Z (C12T28SOI_LL_OAI12X17_P0)
+                                                          0.01       0.53 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/FS_1/U21/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.55 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/FS_1/SUM[9] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_14)
+                                                          0.00       0.55 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/mult_38789/PRODUCT[11] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW02_mult_2)
+                                                          0.00       0.55 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/A[11] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_12)
+                                                          0.00       0.55 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U2/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.57 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U41/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.58 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U119/Z (C12T28SOI_LL_OR4X20_P0)
+                                                          0.02       0.60 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U12/Z (C12T28SOI_LL_OA12X8_P0)
+                                                          0.02       0.62 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U13/Z (C12T28SOI_LL_OAI12X17_P0)
+                                                          0.01       0.63 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U115/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.63 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U38/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.02       0.65 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U112/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.66 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U111/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.67 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/U40/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.69 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_1_root_add_38792/SUM[15] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_12)
+                                                          0.00       0.69 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/B[15] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_11)
+                                                          0.00       0.69 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/U10/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.70 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/U30/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.01       0.71 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/U3/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.72 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/U2/Z (C12T28SOI_LL_NAND2X10_P0)
+                                                          0.01       0.73 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/U16/Z (C12T28SOI_LL_NOR2X7_P0)
+                                                          0.01       0.74 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/U72/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.75 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/U117/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.77 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/add_0_root_add_38792/SUM[18] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_4.BoundedPE_0_DW01_add_11)
+                                                          0.00       0.77 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/U14/Z (C12T28SOI_LL_AND2X16_P0)
+                                                          0.02       0.79 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/phi_reg_reg[18]/D (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.79 r
+  data arrival time                                                  0.79
+
+  clock clk (rise edge)                                   0.80       0.80
+  clock network delay (ideal)                             0.00       0.80
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_4/BoundedPE_0/phi_reg_reg[18]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.80 r
+  library setup time                                     -0.01       0.79
+  data required time                                                 0.79
+  --------------------------------------------------------------------------
+  data required time                                                 0.79
+  data arrival time                                                 -0.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/bound_min_out_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/cout_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  array_shared_pipe  wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_1
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_1_DW01_add_8
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/bound_min_out_reg[1]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00 #     0.00 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/bound_min_out_reg[1]/QN (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.03       0.03 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U773/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.04 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U774/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.05 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U778/Z (C12T28SOI_LL_AOI222X4_P0)
+                                                          0.03       0.08 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U780/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.09 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U782/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.11 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U784/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.12 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U786/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.13 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U788/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.14 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U790/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.16 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U792/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.17 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U794/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.19 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U796/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.20 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U798/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.22 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U800/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.23 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U802/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.25 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U804/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.26 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U806/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.28 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U808/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.29 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U326/Z (C12T28SOI_LL_AO212X8_P0)
+                                                          0.04       0.33 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U809/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.34 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U14/Z (C12T28SOI_LL_BFX25_P0)
+                                                          0.03       0.36 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U120/Z (C12T28SOI_LL_IVX17_P0)
+                                                          0.01       0.37 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U250/Z (C12T28SOI_LL_OA12X8_P0)
+                                                          0.03       0.41 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U27/Z (C12T28SOI_LL_AOI222X4_P0)
+                                                          0.03       0.44 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U874/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.45 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/B[11] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_1_DW01_add_8)
+                                                          0.00       0.45 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U111/Z (C12T28SOI_LL_OR2X8_P0)
+                                                          0.03       0.47 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U71/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.49 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U69/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.50 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U67/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.02       0.51 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U219/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.52 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U52/Z (C12T28SOI_LL_NAND4ABX6_P0)
+                                                          0.04       0.56 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U58/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.01       0.57 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U56/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.02       0.59 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U65/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.01       0.60 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U63/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.62 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U198/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.62 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U62/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.64 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U195/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.64 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U60/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.66 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U192/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.66 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U61/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.68 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U190/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.69 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U59/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.70 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U187/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.71 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U104/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.72 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U183/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.72 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U106/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.73 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U180/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.74 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U178/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.75 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/U176/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.77 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/add_50284/SUM[31] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_1_DW01_add_8)
+                                                          0.00       0.77 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/U251/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.79 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/cout_reg[31]/D (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.79 f
+  data arrival time                                                  0.79
+
+  clock clk (rise edge)                                   0.80       0.80
+  clock network delay (ideal)                             0.00       0.80
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_1/cout_reg[31]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.80 r
+  library setup time                                     -0.01       0.79
+  data required time                                                 0.79
+  --------------------------------------------------------------------------
+  data required time                                                 0.79
+  data arrival time                                                 -0.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/bound_min_out_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/cout_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  array_shared_pipe  wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_3
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_3_DW01_add_8
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/bound_min_out_reg[1]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00 #     0.00 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/bound_min_out_reg[1]/QN (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.03       0.03 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U778/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.04 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U779/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.05 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U783/Z (C12T28SOI_LL_AOI222X4_P0)
+                                                          0.03       0.08 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U785/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.09 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U787/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.11 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U789/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.12 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U791/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.13 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U793/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.14 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U795/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.16 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U797/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.17 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U799/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.19 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U801/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.20 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U803/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.22 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U805/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.23 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U807/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.25 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U809/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.26 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U811/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.28 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U813/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.29 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U310/Z (C12T28SOI_LL_AO212X8_P0)
+                                                          0.04       0.33 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U814/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.34 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U51/Z (C12T28SOI_LL_BFX25_P0)
+                                                          0.03       0.36 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U115/Z (C12T28SOI_LL_IVX17_P0)
+                                                          0.01       0.37 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U244/Z (C12T28SOI_LL_OA12X8_P0)
+                                                          0.03       0.41 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U67/Z (C12T28SOI_LL_AOI222X4_P0)
+                                                          0.03       0.44 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U879/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.45 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/B[11] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_3_DW01_add_8)
+                                                          0.00       0.45 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U111/Z (C12T28SOI_LL_OR2X8_P0)
+                                                          0.03       0.47 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U71/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.49 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U69/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.50 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U67/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.02       0.51 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U219/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.52 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U52/Z (C12T28SOI_LL_NAND4ABX6_P0)
+                                                          0.04       0.56 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U58/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.01       0.57 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U56/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.02       0.59 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U65/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.01       0.60 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U63/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.62 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U198/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.62 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U62/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.64 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U195/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.64 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U60/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.66 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U192/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.66 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U61/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.68 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U190/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.69 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U59/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.70 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U187/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.71 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U104/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.72 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U183/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.72 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U106/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.73 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U180/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.74 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U178/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.75 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/U176/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.77 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/add_50862/SUM[31] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_3_DW01_add_8)
+                                                          0.00       0.77 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/U245/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.79 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/cout_reg[31]/D (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.79 f
+  data arrival time                                                  0.79
+
+  clock clk (rise edge)                                   0.80       0.80
+  clock network delay (ideal)                             0.00       0.80
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/cout_reg[31]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.80 r
+  library setup time                                     -0.01       0.79
+  data required time                                                 0.79
+  --------------------------------------------------------------------------
+  data required time                                                 0.79
+  data arrival time                                                 -0.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/bound_min_out_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/cout_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  array_shared_pipe  wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_7
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_7_DW01_add_8
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/bound_min_out_reg[1]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00 #     0.00 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/bound_min_out_reg[1]/QN (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.03       0.03 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U771/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.04 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U772/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.05 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U776/Z (C12T28SOI_LL_AOI222X4_P0)
+                                                          0.03       0.08 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U778/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.09 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U780/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.11 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U782/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.12 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U784/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.13 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U786/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.14 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U788/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.16 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U790/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.17 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U792/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.19 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U794/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.20 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U796/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.22 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U798/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.23 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U800/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.25 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U802/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.26 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U804/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.28 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U806/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.29 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U370/Z (C12T28SOI_LL_AO212X8_P0)
+                                                          0.04       0.33 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U807/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.34 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U14/Z (C12T28SOI_LL_BFX25_P0)
+                                                          0.03       0.36 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U90/Z (C12T28SOI_LL_IVX17_P0)
+                                                          0.01       0.37 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U292/Z (C12T28SOI_LL_OA12X8_P0)
+                                                          0.03       0.41 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U23/Z (C12T28SOI_LL_AOI222X4_P0)
+                                                          0.03       0.44 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U872/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.45 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/B[11] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_7_DW01_add_8)
+                                                          0.00       0.45 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U111/Z (C12T28SOI_LL_OR2X8_P0)
+                                                          0.03       0.47 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U71/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.49 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U69/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.50 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U67/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.02       0.51 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U219/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.52 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U52/Z (C12T28SOI_LL_NAND4ABX6_P0)
+                                                          0.04       0.56 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U58/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.01       0.57 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U56/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.02       0.59 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U65/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.01       0.60 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U63/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.62 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U198/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.62 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U62/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.64 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U195/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.64 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U60/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.66 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U192/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.66 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U61/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.68 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U190/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.69 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U59/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.70 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U187/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.71 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U104/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.72 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U183/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.72 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U106/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.73 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U180/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.74 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U178/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.75 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/U176/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.77 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/add_52018/SUM[31] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_7_DW01_add_8)
+                                                          0.00       0.77 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/U293/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.79 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/cout_reg[31]/D (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.79 f
+  data arrival time                                                  0.79
+
+  clock clk (rise edge)                                   0.80       0.80
+  clock network delay (ideal)                             0.00       0.80
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_7/cout_reg[31]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.80 r
+  library setup time                                     -0.01       0.79
+  data required time                                                 0.79
+  --------------------------------------------------------------------------
+  data required time                                                 0.79
+  data arrival time                                                 -0.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/bound_min_out_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/cout_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  array_shared_pipe  wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_5
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_5_DW01_add_8
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/bound_min_out_reg[1]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00 #     0.00 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/bound_min_out_reg[1]/QN (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.03       0.03 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U769/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.04 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U770/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.05 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U774/Z (C12T28SOI_LL_AOI222X4_P0)
+                                                          0.03       0.08 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U776/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.09 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U778/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.11 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U780/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.12 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U782/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.13 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U784/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.14 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U786/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.16 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U788/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.17 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U790/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.19 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U792/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.20 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U794/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.22 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U796/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.23 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U798/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.25 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U800/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.26 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U802/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.02       0.28 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U804/Z (C12T28SOI_LL_AOI211X4_P0)
+                                                          0.01       0.29 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U289/Z (C12T28SOI_LL_AO212X8_P0)
+                                                          0.04       0.33 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U805/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.34 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U21/Z (C12T28SOI_LL_BFX25_P0)
+                                                          0.03       0.36 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U97/Z (C12T28SOI_LL_IVX17_P0)
+                                                          0.01       0.37 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U223/Z (C12T28SOI_LL_OA12X8_P0)
+                                                          0.03       0.41 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U39/Z (C12T28SOI_LL_AOI222X4_P0)
+                                                          0.03       0.44 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U870/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.45 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/B[11] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_5_DW01_add_8)
+                                                          0.00       0.45 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U111/Z (C12T28SOI_LL_OR2X8_P0)
+                                                          0.03       0.47 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U71/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.49 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U69/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.50 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U67/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.02       0.51 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U219/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.52 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U52/Z (C12T28SOI_LL_NAND4ABX6_P0)
+                                                          0.04       0.56 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U58/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.01       0.57 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U56/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.02       0.59 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U65/Z (C12T28SOI_LL_NAND3X6_P0)
+                                                          0.01       0.60 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U63/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.62 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U198/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.62 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U62/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.64 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U195/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.64 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U60/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.66 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U192/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.66 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U61/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.68 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U190/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.69 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U59/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.70 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U187/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.71 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U104/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.72 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U183/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.72 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U106/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.73 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U180/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.74 r
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U178/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.75 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/U176/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.77 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/add_51440/SUM[31] (array_shared_pipe.sa.SystolicDelay.SystolicDelay.Tile.Tile_7.BoundedPE_5_DW01_add_8)
+                                                          0.00       0.77 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/U224/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.79 f
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/cout_reg[31]/D (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.79 f
+  data arrival time                                                  0.79
+
+  clock clk (rise edge)                                   0.80       0.80
+  clock network delay (ideal)                             0.00       0.80
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_5/cout_reg[31]/CP (C12T28SOI_LL_DFPQNX8_P0)
+                                                          0.00       0.80 r
+  library setup time                                     -0.01       0.79
+  data required time                                                 0.79
+  --------------------------------------------------------------------------
+  data required time                                                 0.79
+  data arrival time                                                 -0.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

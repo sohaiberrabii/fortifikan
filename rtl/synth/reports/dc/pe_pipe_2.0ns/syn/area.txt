@@ -1,0 +1,59 @@
+ 
+****************************************
+Report : area
+Design : pe_pipe
+Version: W-2024.09
+Date   : Mon Dec  7 00:03:36 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
+
+Number of ports:                         1132
+Number of nets:                          2703
+Number of cells:                         1517
+Number of combinational cells:           1327
+Number of sequential cells:               159
+Number of macros/black boxes:               0
+Number of buf/inv:                        308
+Number of references:                       9
+
+Combinational area:               1415.760032
+Buf/Inv area:                      102.652804
+Noncombinational area:             363.283208
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  1779.043241
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------
+pe_pipe                           1779.0432    100.0   194.3712   363.2832  0.0000  pe_pipe
+adder                               82.4160      4.6     0.0000     0.0000  0.0000  pe_pipe.adder
+adder/add_283                       82.4160      4.6    82.4160     0.0000  0.0000  pe_pipe.adder_DW01_add_0
+idx_mux                            188.0064     10.6   188.0064     0.0000  0.0000  pe_pipe.idx_mux
+simd_mac                           950.9664     53.5     0.0000     0.0000  0.0000  pe_pipe.simd_mac
+simd_mac/add_0_root_add_394         48.4704      2.7    48.4704     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_0
+simd_mac/add_1_root_add_394         45.8592      2.6    45.8592     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_1
+simd_mac/add_2_root_add_394         43.2480      2.4    43.2480     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_2
+simd_mac/mult_389                  203.3472     11.4   176.9088     0.0000  0.0000  pe_pipe.simd_mac_DW02_mult_2
+simd_mac/mult_389/FS_1              26.4384      1.5    26.4384     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_5
+simd_mac/mult_391                  203.3472     11.4   176.9088     0.0000  0.0000  pe_pipe.simd_mac_DW02_mult_1
+simd_mac/mult_391/FS_1              26.4384      1.5    26.4384     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_4
+simd_mac/mult_393                  203.3472     11.4   176.9088     0.0000  0.0000  pe_pipe.simd_mac_DW02_mult_0
+simd_mac/mult_393/FS_1              26.4384      1.5    26.4384     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_3
+simd_mac/mult_395                  203.3472     11.4   176.9088     0.0000  0.0000  pe_pipe.simd_mac_DW02_mult_3
+simd_mac/mult_395/FS_1              26.4384      1.5    26.4384     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_6
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------
+Total                                                 1415.7600   363.2832  0.0000
+
+1

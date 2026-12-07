@@ -1,0 +1,694 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : pe
+Version: W-2024.09
+Date   : Mon Dec  7 00:04:21 2026
+****************************************
+
+Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
+Wire Load Model Mode: enclosed
+
+  Startpoint: bout_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[29]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe                 wl_zero               C28SOI_SC_12_CORE_LL
+  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW02_mult_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_13
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_10
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_9
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.adder_DW01_add_1
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
+  bout_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 f
+  U338/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
+  idx_mux/buf[0] (pe.idx_mux)                             0.00       0.04 r
+  idx_mux/U50/Z (C12T28SOI_LL_IVX8_P0)                    0.01       0.04 f
+  idx_mux/U41/Z (C12T28SOI_LL_NOR2X3_P0)                  0.02       0.06 r
+  idx_mux/U112/Z (C12T28SOI_LL_AOI211X4_P0)               0.01       0.07 f
+  idx_mux/U40/Z (C12T28SOI_LL_MUXI21X5_P0)                0.02       0.09 r
+  idx_mux/port$5$0[0] (pe.idx_mux)                        0.00       0.09 r
+  simd_mac/port$5$0[0] (pe.simd_mac)                      0.00       0.09 r
+  simd_mac/mult_383/A[0] (pe.simd_mac_DW02_mult_0)        0.00       0.09 r
+  simd_mac/mult_383/U25/Z (C12T28SOI_LL_IVX8_P0)          0.02       0.11 f
+  simd_mac/mult_383/U16/Z (C12T28SOI_LL_NOR2X14_P0)       0.02       0.12 r
+  simd_mac/mult_383/U10/Z (C12T28SOI_LL_AND2X16_P0)       0.02       0.14 r
+  simd_mac/mult_383/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.18 f
+  simd_mac/mult_383/S2_3_4/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.23 r
+  simd_mac/mult_383/S2_4_3/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.27 f
+  simd_mac/mult_383/S2_5_2/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.30 f
+  simd_mac/mult_383/S2_6_2/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.35 r
+  simd_mac/mult_383/S4_1/S0 (C12T28SOI_LL_FA1X8_P0)       0.04       0.39 f
+  simd_mac/mult_383/S14_8/S0 (C12T28SOI_LL_FA1X8_P0)      0.05       0.43 r
+  simd_mac/mult_383/FS_1/A[6] (pe.simd_mac_DW01_add_13)
+                                                          0.00       0.43 r
+  simd_mac/mult_383/FS_1/U32/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.46 r
+  simd_mac/mult_383/FS_1/U3/Z (C12T28SOI_LL_IVX8_P0)      0.01       0.46 f
+  simd_mac/mult_383/FS_1/U9/Z (C12T28SOI_LL_OA12X17_P0)
+                                                          0.02       0.49 f
+  simd_mac/mult_383/FS_1/U13/Z (C12T28SOI_LL_OAI12X17_P0)
+                                                          0.01       0.50 r
+  simd_mac/mult_383/FS_1/U5/Z (C12T28SOI_LL_XNOR2X8_P0)
+                                                          0.02       0.52 f
+  simd_mac/mult_383/FS_1/SUM[9] (pe.simd_mac_DW01_add_13)
+                                                          0.00       0.52 f
+  simd_mac/mult_383/PRODUCT[11] (pe.simd_mac_DW02_mult_0)
+                                                          0.00       0.52 f
+  simd_mac/add_1_root_add_384/B[11] (pe.simd_mac_DW01_add_10)
+                                                          0.00       0.52 f
+  simd_mac/add_1_root_add_384/U7/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.54 f
+  simd_mac/add_1_root_add_384/U61/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.55 r
+  simd_mac/add_1_root_add_384/U106/Z (C12T28SOI_LL_OR4X20_P0)
+                                                          0.01       0.56 r
+  simd_mac/add_1_root_add_384/U13/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.57 f
+  simd_mac/add_1_root_add_384/U49/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.58 r
+  simd_mac/add_1_root_add_384/U48/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.59 f
+  simd_mac/add_1_root_add_384/U42/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.60 r
+  simd_mac/add_1_root_add_384/U10/Z (C12T28SOI_LL_IVX4_P0)
+                                                          0.01       0.61 f
+  simd_mac/add_1_root_add_384/U125/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.63 f
+  simd_mac/add_1_root_add_384/SUM[13] (pe.simd_mac_DW01_add_10)
+                                                          0.00       0.63 f
+  simd_mac/add_0_root_add_384/B[13] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.63 f
+  simd_mac/add_0_root_add_384/U46/Z (C12T28SOI_LL_OR2X8_P0)
+                                                          0.03       0.65 f
+  simd_mac/add_0_root_add_384/U122/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.66 r
+  simd_mac/add_0_root_add_384/U41/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.67 f
+  simd_mac/add_0_root_add_384/U19/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.68 r
+  simd_mac/add_0_root_add_384/U18/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.69 f
+  simd_mac/add_0_root_add_384/U121/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.71 f
+  simd_mac/add_0_root_add_384/SUM[15] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.71 f
+  simd_mac/cout[15] (pe.simd_mac)                         0.00       0.71 f
+  adder/a[15] (pe.adder)                                  0.00       0.71 f
+  adder/add_273/A[15] (pe.adder_DW01_add_1)               0.00       0.71 f
+  adder/add_273/U134/Z (C12T28SOI_LL_OR2X8_P0)            0.02       0.74 f
+  adder/add_273/U14/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)      0.01       0.75 r
+  adder/add_273/U33/Z (C12T28SOI_LL_OA12X8_P0)            0.02       0.76 r
+  adder/add_273/U17/Z (C12T28SOI_LL_OA12X8_P0)            0.02       0.78 r
+  adder/add_273/U55/Z (C12T28SOI_LL_OA12X8_P0)            0.01       0.80 r
+  adder/add_273/U131/Z (C12T28SOI_LL_OAI12X6_P0)          0.01       0.81 f
+  adder/add_273/U130/Z (C12T28SOI_LL_NAND2X7_P0)          0.01       0.81 r
+  adder/add_273/U29/Z (C12T28SOI_LL_NAND2AX13_P0)         0.01       0.82 f
+  adder/add_273/U4/Z (C12T28SOI_LL_AOI21X6_P0)            0.02       0.84 r
+  adder/add_273/U35/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.85 f
+  adder/add_273/U218/Z (C12T28SOI_LLS_XNOR2X6_P0)         0.02       0.87 f
+  adder/add_273/SUM[29] (pe.adder_DW01_add_1)             0.00       0.87 f
+  adder/c[29] (pe.adder)                                  0.00       0.87 f
+  U333/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.89 f
+  cout_reg[29]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.89 f
+  data arrival time                                                  0.89
+
+  clock clk (rise edge)                                   0.90       0.90
+  clock network delay (ideal)                             0.00       0.90
+  cout_reg[29]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.90 r
+  library setup time                                     -0.01       0.89
+  data required time                                                 0.89
+  --------------------------------------------------------------------------
+  data required time                                                 0.89
+  data arrival time                                                 -0.89
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: bout_reg[42]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe                 wl_zero               C28SOI_SC_12_CORE_LL
+  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW02_mult_2
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_11
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_8
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_9
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.adder_DW01_add_1
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[42]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[42]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
+  U580/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
+  idx_mux/buf[42] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/U258/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.05 f
+  idx_mux/U259/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.06 r
+  idx_mux/U261/Z (C12T28SOI_LL_AOI211X4_P0)               0.01       0.07 f
+  idx_mux/U11/Z (C12T28SOI_LL_MUXI21X3_P0)                0.03       0.10 r
+  idx_mux/port$3$0[2] (pe.idx_mux)                        0.00       0.10 r
+  simd_mac/port$3$0[2] (pe.simd_mac)                      0.00       0.10 r
+  simd_mac/mult_379/A[2] (pe.simd_mac_DW02_mult_2)        0.00       0.10 r
+  simd_mac/mult_379/U59/Z (C12T28SOI_LL_IVX8_P0)          0.02       0.12 f
+  simd_mac/mult_379/U60/Z (C12T28SOI_LL_NOR2X7_P0)        0.02       0.14 r
+  simd_mac/mult_379/S3_2_6/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.19 f
+  simd_mac/mult_379/S2_3_5/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.23 r
+  simd_mac/mult_379/S2_4_4/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.27 f
+  simd_mac/mult_379/S2_5_3/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.32 r
+  simd_mac/mult_379/S2_6_2/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.36 f
+  simd_mac/mult_379/S4_1/S0 (C12T28SOI_LL_FA1X8_P0)       0.05       0.40 r
+  simd_mac/mult_379/U25/Z (C12T28SOI_LLS_XOR2X6_P0)       0.02       0.43 r
+  simd_mac/mult_379/FS_1/A[6] (pe.simd_mac_DW01_add_11)
+                                                          0.00       0.43 r
+  simd_mac/mult_379/FS_1/U31/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.03       0.45 r
+  simd_mac/mult_379/FS_1/U8/Z (C12T28SOI_LL_IVX17_P0)     0.01       0.46 f
+  simd_mac/mult_379/FS_1/U7/Z (C12T28SOI_LL_OAI12X17_P0)
+                                                          0.01       0.47 r
+  simd_mac/mult_379/FS_1/U46/Z (C12T28SOI_LL_IVX8_P0)     0.01       0.48 f
+  simd_mac/mult_379/FS_1/U2/Z (C12T28SOI_LL_OAI21X11_P0)
+                                                          0.02       0.49 r
+  simd_mac/mult_379/FS_1/U6/Z (C12T28SOI_LL_IVX8_P0)      0.01       0.50 f
+  simd_mac/mult_379/FS_1/U5/Z (C12T28SOI_LL_OA12X8_P0)
+                                                          0.02       0.52 f
+  simd_mac/mult_379/FS_1/U3/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.02       0.54 r
+  simd_mac/mult_379/FS_1/U19/Z (C12T28SOI_LL_IVX8_P0)     0.01       0.54 f
+  simd_mac/mult_379/FS_1/U4/Z (C12T28SOI_LL_OA12X8_P0)
+                                                          0.02       0.56 f
+  simd_mac/mult_379/FS_1/U22/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.58 r
+  simd_mac/mult_379/FS_1/U35/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.60 r
+  simd_mac/mult_379/FS_1/SUM[13] (pe.simd_mac_DW01_add_11)
+                                                          0.00       0.60 r
+  simd_mac/mult_379/PRODUCT[15] (pe.simd_mac_DW02_mult_2)
+                                                          0.00       0.60 r
+  simd_mac/add_2_root_add_384/B[16] (pe.simd_mac_DW01_add_8)
+                                                          0.00       0.60 r
+  simd_mac/add_2_root_add_384/U61/Z (C12T28SOI_LL_OR2X8_P0)
+                                                          0.02       0.62 r
+  simd_mac/add_2_root_add_384/U62/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.63 f
+  simd_mac/add_2_root_add_384/U46/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.65 f
+  simd_mac/add_2_root_add_384/SUM[15] (pe.simd_mac_DW01_add_8)
+                                                          0.00       0.65 f
+  simd_mac/add_0_root_add_384/A[15] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.65 f
+  simd_mac/add_0_root_add_384/U16/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.67 f
+  simd_mac/add_0_root_add_384/U45/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.68 f
+  simd_mac/add_0_root_add_384/U22/Z (C12T28SOI_LL_OAI21X5_P0)
+                                                          0.01       0.69 r
+  simd_mac/add_0_root_add_384/U43/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.71 f
+  simd_mac/add_0_root_add_384/U9/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.71 r
+  simd_mac/add_0_root_add_384/U68/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.72 f
+  simd_mac/add_0_root_add_384/U69/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.01       0.73 r
+  simd_mac/add_0_root_add_384/SUM[18] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.73 r
+  simd_mac/cout[18] (pe.simd_mac)                         0.00       0.73 r
+  adder/a[18] (pe.adder)                                  0.00       0.73 r
+  adder/add_273/A[31] (pe.adder_DW01_add_1)               0.00       0.73 r
+  adder/add_273/U34/Z (C12T28SOI_LL_BFX8_P0)              0.02       0.76 r
+  adder/add_273/U26/Z (C12T28SOI_LL_IVX17_P0)             0.01       0.76 f
+  adder/add_273/U73/Z (C12T28SOI_LL_IVX8_P0)              0.02       0.78 r
+  adder/add_273/U39/Z (C12T28SOI_LL_NAND2X3_P0)           0.01       0.79 f
+  adder/add_273/U131/Z (C12T28SOI_LL_OAI12X6_P0)          0.01       0.80 r
+  adder/add_273/U130/Z (C12T28SOI_LL_NAND2X7_P0)          0.01       0.82 f
+  adder/add_273/U29/Z (C12T28SOI_LL_NAND2AX13_P0)         0.01       0.82 r
+  adder/add_273/U4/Z (C12T28SOI_LL_AOI21X6_P0)            0.01       0.84 f
+  adder/add_273/U128/Z (C12T28SOI_LL_OAI22X5_P0)          0.02       0.85 r
+  adder/add_273/U214/Z (C12T28SOI_LLS_XNOR2X6_P0)         0.02       0.87 r
+  adder/add_273/SUM[31] (pe.adder_DW01_add_1)             0.00       0.87 r
+  adder/c[31] (pe.adder)                                  0.00       0.87 r
+  U291/Z (C12T28SOI_LL_AND2X16_P0)                        0.02       0.89 r
+  cout_reg[31]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.89 r
+  data arrival time                                                  0.89
+
+  clock clk (rise edge)                                   0.90       0.90
+  clock network delay (ideal)                             0.00       0.90
+  cout_reg[31]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.90 r
+  library setup time                                     -0.01       0.89
+  data required time                                                 0.89
+  --------------------------------------------------------------------------
+  data required time                                                 0.89
+  data arrival time                                                 -0.89
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: bout_reg[41]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[25]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe                 wl_zero               C28SOI_SC_12_CORE_LL
+  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW02_mult_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_13
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_10
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_9
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.adder_DW01_add_1
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[41]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[41]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
+  U329/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
+  idx_mux/buf[41] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/U104/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.05 f
+  idx_mux/U23/Z (C12T28SOI_LL_OAI21X5_P0)                 0.01       0.06 r
+  idx_mux/U26/Z (C12T28SOI_LL_AOI211X4_P0)                0.01       0.07 f
+  idx_mux/U4/Z (C12T28SOI_LL_MUXI21X5_P0)                 0.02       0.09 r
+  idx_mux/port$5$0[1] (pe.idx_mux)                        0.00       0.09 r
+  simd_mac/port$5$0[1] (pe.simd_mac)                      0.00       0.09 r
+  simd_mac/mult_383/A[1] (pe.simd_mac_DW02_mult_0)        0.00       0.09 r
+  simd_mac/mult_383/U2/Z (C12T28SOI_LL_IVX6_P0)           0.01       0.10 f
+  simd_mac/mult_383/U8/Z (C12T28SOI_LL_NOR2X7_P0)         0.01       0.11 r
+  simd_mac/mult_383/U4/Z (C12T28SOI_LL_XOR2X8_P0)         0.03       0.14 f
+  simd_mac/mult_383/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.19 r
+  simd_mac/mult_383/S2_3_4/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.23 f
+  simd_mac/mult_383/S2_4_3/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.26 f
+  simd_mac/mult_383/S2_5_3/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.31 r
+  simd_mac/mult_383/S2_6_2/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.35 f
+  simd_mac/mult_383/S4_1/S0 (C12T28SOI_LL_FA1X8_P0)       0.05       0.40 r
+  simd_mac/mult_383/S14_8/S0 (C12T28SOI_LL_FA1X8_P0)      0.04       0.44 f
+  simd_mac/mult_383/FS_1/A[6] (pe.simd_mac_DW01_add_13)
+                                                          0.00       0.44 f
+  simd_mac/mult_383/FS_1/U32/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.46 f
+  simd_mac/mult_383/FS_1/U3/Z (C12T28SOI_LL_IVX8_P0)      0.01       0.47 r
+  simd_mac/mult_383/FS_1/U9/Z (C12T28SOI_LL_OA12X17_P0)
+                                                          0.02       0.48 r
+  simd_mac/mult_383/FS_1/U13/Z (C12T28SOI_LL_OAI12X17_P0)
+                                                          0.01       0.49 f
+  simd_mac/mult_383/FS_1/U5/Z (C12T28SOI_LL_XNOR2X8_P0)
+                                                          0.03       0.52 r
+  simd_mac/mult_383/FS_1/SUM[9] (pe.simd_mac_DW01_add_13)
+                                                          0.00       0.52 r
+  simd_mac/mult_383/PRODUCT[11] (pe.simd_mac_DW02_mult_0)
+                                                          0.00       0.52 r
+  simd_mac/add_1_root_add_384/B[11] (pe.simd_mac_DW01_add_10)
+                                                          0.00       0.52 r
+  simd_mac/add_1_root_add_384/U7/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.53 r
+  simd_mac/add_1_root_add_384/U61/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.54 f
+  simd_mac/add_1_root_add_384/U106/Z (C12T28SOI_LL_OR4X20_P0)
+                                                          0.02       0.56 f
+  simd_mac/add_1_root_add_384/U13/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.57 r
+  simd_mac/add_1_root_add_384/U49/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.58 f
+  simd_mac/add_1_root_add_384/U48/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.59 r
+  simd_mac/add_1_root_add_384/U42/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.60 f
+  simd_mac/add_1_root_add_384/U40/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.61 r
+  simd_mac/add_1_root_add_384/U122/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.61 f
+  simd_mac/add_1_root_add_384/U46/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.63 r
+  simd_mac/add_1_root_add_384/U45/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.65 r
+  simd_mac/add_1_root_add_384/SUM[15] (pe.simd_mac_DW01_add_10)
+                                                          0.00       0.65 r
+  simd_mac/add_0_root_add_384/B[15] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.65 r
+  simd_mac/add_0_root_add_384/U16/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.67 r
+  simd_mac/add_0_root_add_384/U45/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.68 r
+  simd_mac/add_0_root_add_384/U22/Z (C12T28SOI_LL_OAI21X5_P0)
+                                                          0.01       0.69 f
+  simd_mac/add_0_root_add_384/U43/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.70 r
+  simd_mac/add_0_root_add_384/U9/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.71 f
+  simd_mac/add_0_root_add_384/U68/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.72 r
+  simd_mac/add_0_root_add_384/U69/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.01       0.73 f
+  simd_mac/add_0_root_add_384/SUM[18] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.73 f
+  simd_mac/cout[18] (pe.simd_mac)                         0.00       0.73 f
+  adder/a[18] (pe.adder)                                  0.00       0.73 f
+  adder/add_273/A[31] (pe.adder_DW01_add_1)               0.00       0.73 f
+  adder/add_273/U34/Z (C12T28SOI_LL_BFX8_P0)              0.02       0.75 f
+  adder/add_273/U26/Z (C12T28SOI_LL_IVX17_P0)             0.01       0.76 r
+  adder/add_273/U23/Z (C12T28SOI_LL_IVX6_P0)              0.01       0.77 f
+  adder/add_273/U20/Z (C12T28SOI_LL_NAND2X5_P0)           0.01       0.78 r
+  adder/add_273/U133/Z (C12T28SOI_LL_NAND2X7_P0)          0.01       0.79 f
+  adder/add_273/U79/Z (C12T28SOI_LL_IVX8_P0)              0.01       0.80 r
+  adder/add_273/U10/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)      0.01       0.81 f
+  adder/add_273/U78/Z (C12T28SOI_LL_NAND4ABX6_P0)         0.03       0.83 f
+  adder/add_273/U196/Z (C12T28SOI_LL_AOI12X6_P0)          0.02       0.85 r
+  adder/add_273/U81/Z (C12T28SOI_LLS_XOR2X6_P0)           0.02       0.87 r
+  adder/add_273/SUM[25] (pe.adder_DW01_add_1)             0.00       0.87 r
+  adder/c[25] (pe.adder)                                  0.00       0.87 r
+  U287/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.89 r
+  cout_reg[25]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.89 r
+  data arrival time                                                  0.89
+
+  clock clk (rise edge)                                   0.90       0.90
+  clock network delay (ideal)                             0.00       0.90
+  cout_reg[25]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.90 r
+  library setup time                                     -0.01       0.89
+  data required time                                                 0.89
+  --------------------------------------------------------------------------
+  data required time                                                 0.89
+  data arrival time                                                 -0.89
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: bout_reg[41]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[24]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe                 wl_zero               C28SOI_SC_12_CORE_LL
+  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW02_mult_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_13
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_10
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_9
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.adder_DW01_add_1
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[41]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[41]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
+  U329/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
+  idx_mux/buf[41] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/U104/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.05 f
+  idx_mux/U23/Z (C12T28SOI_LL_OAI21X5_P0)                 0.01       0.06 r
+  idx_mux/U26/Z (C12T28SOI_LL_AOI211X4_P0)                0.01       0.07 f
+  idx_mux/U4/Z (C12T28SOI_LL_MUXI21X5_P0)                 0.02       0.09 r
+  idx_mux/port$5$0[1] (pe.idx_mux)                        0.00       0.09 r
+  simd_mac/port$5$0[1] (pe.simd_mac)                      0.00       0.09 r
+  simd_mac/mult_383/A[1] (pe.simd_mac_DW02_mult_0)        0.00       0.09 r
+  simd_mac/mult_383/U2/Z (C12T28SOI_LL_IVX6_P0)           0.01       0.10 f
+  simd_mac/mult_383/U8/Z (C12T28SOI_LL_NOR2X7_P0)         0.01       0.11 r
+  simd_mac/mult_383/U4/Z (C12T28SOI_LL_XOR2X8_P0)         0.03       0.14 f
+  simd_mac/mult_383/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.19 r
+  simd_mac/mult_383/S2_3_4/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.23 f
+  simd_mac/mult_383/S2_4_3/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.26 f
+  simd_mac/mult_383/S2_5_3/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.31 r
+  simd_mac/mult_383/S2_6_2/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.35 f
+  simd_mac/mult_383/S4_1/S0 (C12T28SOI_LL_FA1X8_P0)       0.05       0.40 r
+  simd_mac/mult_383/S14_8/S0 (C12T28SOI_LL_FA1X8_P0)      0.04       0.44 f
+  simd_mac/mult_383/FS_1/A[6] (pe.simd_mac_DW01_add_13)
+                                                          0.00       0.44 f
+  simd_mac/mult_383/FS_1/U32/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.46 f
+  simd_mac/mult_383/FS_1/U3/Z (C12T28SOI_LL_IVX8_P0)      0.01       0.47 r
+  simd_mac/mult_383/FS_1/U9/Z (C12T28SOI_LL_OA12X17_P0)
+                                                          0.02       0.48 r
+  simd_mac/mult_383/FS_1/U13/Z (C12T28SOI_LL_OAI12X17_P0)
+                                                          0.01       0.49 f
+  simd_mac/mult_383/FS_1/U5/Z (C12T28SOI_LL_XNOR2X8_P0)
+                                                          0.03       0.52 r
+  simd_mac/mult_383/FS_1/SUM[9] (pe.simd_mac_DW01_add_13)
+                                                          0.00       0.52 r
+  simd_mac/mult_383/PRODUCT[11] (pe.simd_mac_DW02_mult_0)
+                                                          0.00       0.52 r
+  simd_mac/add_1_root_add_384/B[11] (pe.simd_mac_DW01_add_10)
+                                                          0.00       0.52 r
+  simd_mac/add_1_root_add_384/U7/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.53 r
+  simd_mac/add_1_root_add_384/U61/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.54 f
+  simd_mac/add_1_root_add_384/U106/Z (C12T28SOI_LL_OR4X20_P0)
+                                                          0.02       0.56 f
+  simd_mac/add_1_root_add_384/U13/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.57 r
+  simd_mac/add_1_root_add_384/U49/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.58 f
+  simd_mac/add_1_root_add_384/U48/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.59 r
+  simd_mac/add_1_root_add_384/U42/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.60 f
+  simd_mac/add_1_root_add_384/U40/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.61 r
+  simd_mac/add_1_root_add_384/U122/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.61 f
+  simd_mac/add_1_root_add_384/U46/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.63 r
+  simd_mac/add_1_root_add_384/U45/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.65 r
+  simd_mac/add_1_root_add_384/SUM[15] (pe.simd_mac_DW01_add_10)
+                                                          0.00       0.65 r
+  simd_mac/add_0_root_add_384/B[15] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.65 r
+  simd_mac/add_0_root_add_384/U16/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.67 r
+  simd_mac/add_0_root_add_384/U45/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.68 r
+  simd_mac/add_0_root_add_384/U22/Z (C12T28SOI_LL_OAI21X5_P0)
+                                                          0.01       0.69 f
+  simd_mac/add_0_root_add_384/U43/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.70 r
+  simd_mac/add_0_root_add_384/U9/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.71 f
+  simd_mac/add_0_root_add_384/U68/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.72 r
+  simd_mac/add_0_root_add_384/U69/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.01       0.73 f
+  simd_mac/add_0_root_add_384/SUM[18] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.73 f
+  simd_mac/cout[18] (pe.simd_mac)                         0.00       0.73 f
+  adder/a[18] (pe.adder)                                  0.00       0.73 f
+  adder/add_273/A[31] (pe.adder_DW01_add_1)               0.00       0.73 f
+  adder/add_273/U34/Z (C12T28SOI_LL_BFX8_P0)              0.02       0.75 f
+  adder/add_273/U26/Z (C12T28SOI_LL_IVX17_P0)             0.01       0.76 r
+  adder/add_273/U23/Z (C12T28SOI_LL_IVX6_P0)              0.01       0.77 f
+  adder/add_273/U20/Z (C12T28SOI_LL_NAND2X5_P0)           0.01       0.78 r
+  adder/add_273/U133/Z (C12T28SOI_LL_NAND2X7_P0)          0.01       0.79 f
+  adder/add_273/U79/Z (C12T28SOI_LL_IVX8_P0)              0.01       0.80 r
+  adder/add_273/U10/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)      0.01       0.81 f
+  adder/add_273/U78/Z (C12T28SOI_LL_NAND4ABX6_P0)         0.03       0.83 f
+  adder/add_273/U195/Z (C12T28SOI_LL_AOI12X6_P0)          0.02       0.85 r
+  adder/add_273/U82/Z (C12T28SOI_LLS_XOR2X6_P0)           0.02       0.87 r
+  adder/add_273/SUM[24] (pe.adder_DW01_add_1)             0.00       0.87 r
+  adder/c[24] (pe.adder)                                  0.00       0.87 r
+  U286/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.89 r
+  cout_reg[24]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.89 r
+  data arrival time                                                  0.89
+
+  clock clk (rise edge)                                   0.90       0.90
+  clock network delay (ideal)                             0.00       0.90
+  cout_reg[24]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.90 r
+  library setup time                                     -0.01       0.89
+  data required time                                                 0.89
+  --------------------------------------------------------------------------
+  data required time                                                 0.89
+  data arrival time                                                 -0.89
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: bout_reg[41]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[26]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe                 wl_zero               C28SOI_SC_12_CORE_LL
+  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW02_mult_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_13
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_10
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.simd_mac_DW01_add_9
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe.adder_DW01_add_1
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[41]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[41]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
+  U329/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
+  idx_mux/buf[41] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/U104/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.05 f
+  idx_mux/U23/Z (C12T28SOI_LL_OAI21X5_P0)                 0.01       0.06 r
+  idx_mux/U26/Z (C12T28SOI_LL_AOI211X4_P0)                0.01       0.07 f
+  idx_mux/U4/Z (C12T28SOI_LL_MUXI21X5_P0)                 0.02       0.09 r
+  idx_mux/port$5$0[1] (pe.idx_mux)                        0.00       0.09 r
+  simd_mac/port$5$0[1] (pe.simd_mac)                      0.00       0.09 r
+  simd_mac/mult_383/A[1] (pe.simd_mac_DW02_mult_0)        0.00       0.09 r
+  simd_mac/mult_383/U2/Z (C12T28SOI_LL_IVX6_P0)           0.01       0.10 f
+  simd_mac/mult_383/U8/Z (C12T28SOI_LL_NOR2X7_P0)         0.01       0.11 r
+  simd_mac/mult_383/U4/Z (C12T28SOI_LL_XOR2X8_P0)         0.03       0.14 f
+  simd_mac/mult_383/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.19 r
+  simd_mac/mult_383/S2_3_4/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.23 f
+  simd_mac/mult_383/S2_4_3/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.26 f
+  simd_mac/mult_383/S2_5_3/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.31 r
+  simd_mac/mult_383/S2_6_2/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.35 f
+  simd_mac/mult_383/S4_1/S0 (C12T28SOI_LL_FA1X8_P0)       0.05       0.40 r
+  simd_mac/mult_383/S14_8/S0 (C12T28SOI_LL_FA1X8_P0)      0.04       0.44 f
+  simd_mac/mult_383/FS_1/A[6] (pe.simd_mac_DW01_add_13)
+                                                          0.00       0.44 f
+  simd_mac/mult_383/FS_1/U32/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.46 f
+  simd_mac/mult_383/FS_1/U3/Z (C12T28SOI_LL_IVX8_P0)      0.01       0.47 r
+  simd_mac/mult_383/FS_1/U9/Z (C12T28SOI_LL_OA12X17_P0)
+                                                          0.02       0.48 r
+  simd_mac/mult_383/FS_1/U13/Z (C12T28SOI_LL_OAI12X17_P0)
+                                                          0.01       0.49 f
+  simd_mac/mult_383/FS_1/U5/Z (C12T28SOI_LL_XNOR2X8_P0)
+                                                          0.03       0.52 r
+  simd_mac/mult_383/FS_1/SUM[9] (pe.simd_mac_DW01_add_13)
+                                                          0.00       0.52 r
+  simd_mac/mult_383/PRODUCT[11] (pe.simd_mac_DW02_mult_0)
+                                                          0.00       0.52 r
+  simd_mac/add_1_root_add_384/B[11] (pe.simd_mac_DW01_add_10)
+                                                          0.00       0.52 r
+  simd_mac/add_1_root_add_384/U7/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.53 r
+  simd_mac/add_1_root_add_384/U61/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.54 f
+  simd_mac/add_1_root_add_384/U106/Z (C12T28SOI_LL_OR4X20_P0)
+                                                          0.02       0.56 f
+  simd_mac/add_1_root_add_384/U13/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.57 r
+  simd_mac/add_1_root_add_384/U49/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.58 f
+  simd_mac/add_1_root_add_384/U48/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.59 r
+  simd_mac/add_1_root_add_384/U42/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.60 f
+  simd_mac/add_1_root_add_384/U40/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.61 r
+  simd_mac/add_1_root_add_384/U122/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.61 f
+  simd_mac/add_1_root_add_384/U46/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.63 r
+  simd_mac/add_1_root_add_384/U45/Z (C12T28SOI_LLS_XNOR2X6_P0)
+                                                          0.02       0.65 r
+  simd_mac/add_1_root_add_384/SUM[15] (pe.simd_mac_DW01_add_10)
+                                                          0.00       0.65 r
+  simd_mac/add_0_root_add_384/B[15] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.65 r
+  simd_mac/add_0_root_add_384/U16/Z (C12T28SOI_LL_OR2X16_P0)
+                                                          0.02       0.67 r
+  simd_mac/add_0_root_add_384/U45/Z (C12T28SOI_LL_AND2X8_P0)
+                                                          0.02       0.68 r
+  simd_mac/add_0_root_add_384/U22/Z (C12T28SOI_LL_OAI21X5_P0)
+                                                          0.01       0.69 f
+  simd_mac/add_0_root_add_384/U43/Z (C12T28SOI_LL_NAND2X7_P0)
+                                                          0.01       0.70 r
+  simd_mac/add_0_root_add_384/U9/Z (C12T28SOI_LL_IVX8_P0)
+                                                          0.01       0.71 f
+  simd_mac/add_0_root_add_384/U68/Z (C12T28SOI_LL_OAI12X6_P0)
+                                                          0.01       0.72 r
+  simd_mac/add_0_root_add_384/U69/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.01       0.73 f
+  simd_mac/add_0_root_add_384/SUM[18] (pe.simd_mac_DW01_add_9)
+                                                          0.00       0.73 f
+  simd_mac/cout[18] (pe.simd_mac)                         0.00       0.73 f
+  adder/a[18] (pe.adder)                                  0.00       0.73 f
+  adder/add_273/A[31] (pe.adder_DW01_add_1)               0.00       0.73 f
+  adder/add_273/U34/Z (C12T28SOI_LL_BFX8_P0)              0.02       0.75 f
+  adder/add_273/U26/Z (C12T28SOI_LL_IVX17_P0)             0.01       0.76 r
+  adder/add_273/U23/Z (C12T28SOI_LL_IVX6_P0)              0.01       0.77 f
+  adder/add_273/U20/Z (C12T28SOI_LL_NAND2X5_P0)           0.01       0.78 r
+  adder/add_273/U133/Z (C12T28SOI_LL_NAND2X7_P0)          0.01       0.79 f
+  adder/add_273/U79/Z (C12T28SOI_LL_IVX8_P0)              0.01       0.80 r
+  adder/add_273/U10/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)      0.01       0.81 f
+  adder/add_273/U78/Z (C12T28SOI_LL_NAND4ABX6_P0)         0.03       0.83 f
+  adder/add_273/U201/Z (C12T28SOI_LL_AOI12X6_P0)          0.02       0.85 r
+  adder/add_273/U80/Z (C12T28SOI_LLS_XOR2X6_P0)           0.02       0.87 r
+  adder/add_273/SUM[26] (pe.adder_DW01_add_1)             0.00       0.87 r
+  adder/c[26] (pe.adder)                                  0.00       0.87 r
+  U288/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.89 r
+  cout_reg[26]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.89 r
+  data arrival time                                                  0.89
+
+  clock clk (rise edge)                                   0.90       0.90
+  clock network delay (ideal)                             0.00       0.90
+  cout_reg[26]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.90 r
+  library setup time                                     -0.01       0.89
+  data required time                                                 0.89
+  --------------------------------------------------------------------------
+  data required time                                                 0.89
+  data arrival time                                                 -0.89
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

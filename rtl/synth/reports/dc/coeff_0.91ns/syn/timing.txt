@@ -1,0 +1,556 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : coeff
+Version: W-2024.09
+Date   : Mon Dec  7 00:05:31 2026
+****************************************
+
+Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
+Wire Load Model Mode: enclosed
+
+  Startpoint: bout_reg[39]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[30]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  coeff              wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW02_mult_1  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_37  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_35  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_14  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_44  wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[39]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[39]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 r
+  U1569/Z (C12T28SOI_LL_IVX17_P0)                         0.01       0.04 f
+  U1247/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                 0.01       0.05 r
+  U1797/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.06 f
+  U1570/Z (C12T28SOI_LL_AOI211X4_P0)                      0.02       0.07 r
+  U1255/Z (C12T28SOI_LL_MUXI21X5_P0)                      0.01       0.09 f
+  mult_165/B[7] (coeff_DW02_mult_1)                       0.00       0.09 f
+  mult_165/U167/Z (C12T28SOI_LL_AND2X16_P0)               0.02       0.10 f
+  mult_165/U102/Z (C12T28SOI_LL_NAND2X5_P0)               0.01       0.11 r
+  mult_165/U7/Z (C12T28SOI_LL_IVX13_P0)                   0.01       0.12 f
+  mult_165/S3_2_6/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.17 r
+  mult_165/U119/Z (C12T28SOI_LL_XOR3X17_P0)               0.04       0.21 f
+  mult_165/U55/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.22 r
+  mult_165/U16/Z (C12T28SOI_LL_NAND3X18_P0)               0.01       0.24 f
+  mult_165/S2_5_4/CO (C12T28SOI_LL_FA1X8_P0)              0.04       0.27 f
+  mult_165/S2_6_4/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.32 r
+  mult_165/S4_3/S0 (C12T28SOI_LL_FA1X8_P0)                0.04       0.36 f
+  mult_165/U199/Z (C12T28SOI_LL_XOR2X16_P0)               0.02       0.38 f
+  mult_165/FS_1/A[8] (coeff_DW01_add_37)                  0.00       0.38 f
+  mult_165/FS_1/U22/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.40 r
+  mult_165/FS_1/U40/Z (C12T28SOI_LL_NAND4ABX12_P0)        0.02       0.42 r
+  mult_165/FS_1/U6/Z (C12T28SOI_LL_NOR2AX13_P0)           0.02       0.44 r
+  mult_165/FS_1/U29/Z (C12T28SOI_LL_NOR2X14_P0)           0.01       0.44 f
+  mult_165/FS_1/U5/Z (C12T28SOI_LL_NOR2X14_P0)            0.01       0.45 r
+  mult_165/FS_1/U37/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.48 f
+  mult_165/FS_1/SUM[11] (coeff_DW01_add_37)               0.00       0.48 f
+  mult_165/PRODUCT[13] (coeff_DW02_mult_1)                0.00       0.48 f
+  add_2_root_add_170/B[13] (coeff_DW01_add_35)            0.00       0.48 f
+  add_2_root_add_170/U95/Z (C12T28SOI_LL_OR2X33_P0)       0.02       0.50 f
+  add_2_root_add_170/U10/Z (C12T28SOI_LL_IVX33_P0)        0.01       0.50 r
+  add_2_root_add_170/U48/Z (C12T28SOI_LL_NAND4ABX18_P0)
+                                                          0.01       0.52 r
+  add_2_root_add_170/U99/Z (C12T28SOI_LL_NAND2AX13_P0)
+                                                          0.01       0.53 f
+  add_2_root_add_170/U90/Z (C12T28SOI_LL_CBI4I6X16_P0)
+                                                          0.01       0.54 r
+  add_2_root_add_170/U61/Z (C12T28SOI_LLS_XNOR2X6_P0)     0.02       0.56 r
+  add_2_root_add_170/SUM[14] (coeff_DW01_add_35)          0.00       0.56 r
+  add_0_root_add_170/A[14] (coeff_DW01_add_14)            0.00       0.56 r
+  add_0_root_add_170/U98/Z (C12T28SOI_LL_OR2X16_P0)       0.02       0.58 r
+  add_0_root_add_170/U84/Z (C12T28SOI_LL_IVX13_P0)        0.01       0.59 f
+  add_0_root_add_170/U25/Z (C12T28SOI_LL_AOI21X16_P0)     0.01       0.60 r
+  add_0_root_add_170/U83/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)
+                                                          0.01       0.60 f
+  add_0_root_add_170/U82/Z (C12T28SOI_LL_AND2X16_P0)      0.01       0.62 f
+  add_0_root_add_170/U99/Z (C12T28SOI_LL_OAI12X17_P0)     0.01       0.63 r
+  add_0_root_add_170/U67/Z (C12T28SOI_LLS_XNOR2X6_P0)     0.02       0.65 r
+  add_0_root_add_170/SUM[17] (coeff_DW01_add_14)          0.00       0.65 r
+  U673/Z (C12T28SOI_LL_IVX13_P0)                          0.01       0.65 f
+  U920/Z (C12T28SOI_LL_NAND2X13_P0)                       0.01       0.66 r
+  U661/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.67 f
+  U1615/Z (C12T28SOI_LL_NOR2X14_P0)                       0.01       0.68 r
+  U1226/Z (C12T28SOI_LL_OAI211X5_P0)                      0.02       0.69 f
+  U890/Z (C12T28SOI_LL_NAND2AX13_P0)                      0.01       0.70 r
+  U1530/Z (C12T28SOI_LL_AND2X33_P0)                       0.02       0.72 r
+  U1484/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                 0.01       0.73 f
+  U897/Z (C12T28SOI_LL_NOR2X7_P0)                         0.02       0.75 r
+  add_146/B[1] (coeff_DW01_add_44)                        0.00       0.75 r
+  add_146/U21/Z (C12T28SOI_LL_OR2X16_P0)                  0.02       0.76 r
+  add_146/U22/Z (C12T28SOI_LL_IVX17_P0)                   0.00       0.77 f
+  add_146/U340/Z (C12T28SOI_LL_NAND3ABX7_P0)              0.02       0.79 f
+  add_146/U176/Z (C12T28SOI_LL_NAND3AX12_P0)              0.01       0.80 r
+  add_146/U248/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.81 f
+  add_146/U106/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.82 r
+  add_146/U107/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.83 f
+  add_146/U89/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)           0.01       0.84 r
+  add_146/U182/Z (C12T28SOI_LL_OAI12X17_P0)               0.01       0.85 f
+  add_146/U78/Z (C12T28SOI_LL_NAND2AX13_P0)               0.01       0.85 r
+  add_146/U268/Z (C12T28SOI_LL_AOI12X6_P0)                0.01       0.86 f
+  add_146/U120/Z (C12T28SOI_LL_XOR2X8_P0)                 0.02       0.89 r
+  add_146/SUM[30] (coeff_DW01_add_44)                     0.00       0.89 r
+  U1191/Z (C12T28SOI_LL_IVX8_P0)                          0.00       0.89 f
+  U1190/Z (C12T28SOI_LL_NOR2X7_P0)                        0.01       0.90 r
+  cout_reg[30]/D (C12T28SOI_LL_DFPQX33_P0)                0.00       0.90 r
+  data arrival time                                                  0.90
+
+  clock clk (rise edge)                                   0.91       0.91
+  clock network delay (ideal)                             0.00       0.91
+  cout_reg[30]/CP (C12T28SOI_LL_DFPQX33_P0)               0.00       0.91 r
+  library setup time                                     -0.01       0.90
+  data required time                                                 0.90
+  --------------------------------------------------------------------------
+  data required time                                                 0.90
+  data arrival time                                                 -0.90
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: bout_reg[44]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[15]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  coeff              wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW02_mult_4  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_43  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_44  wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[44]/CP (C12T28SOI_LL_DFPQNX17_P0)              0.00       0.00 r
+  bout_reg[44]/QN (C12T28SOI_LL_DFPQNX17_P0)              0.04       0.04 f
+  U1094/Z (C12T28SOI_LL_XOR2X8_P0)                        0.03       0.06 r
+  U1272/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.08 f
+  U2121/Z (C12T28SOI_LL_NAND4ABX6_P0)                     0.03       0.10 f
+  U1203/Z (C12T28SOI_LL_NAND2X13_P0)                      0.01       0.11 r
+  U1204/Z (C12T28SOI_LL_IVX33_P0)                         0.01       0.12 f
+  U1343/Z (C12T28SOI_LL_MUX21X17_P0)                      0.03       0.15 r
+  U666/Z (C12T28SOI_LL_IVX13_P0)                          0.00       0.15 f
+  U1102/Z (C12T28SOI_LL_NAND2X3_P0)                       0.01       0.16 r
+  U1104/Z (C12T28SOI_LL_AND2X16_P0)                       0.02       0.18 r
+  U1590/Z (C12T28SOI_LL_CBI4I6X16_P0)                     0.01       0.19 f
+  U1081/Z (C12T28SOI_LL_NOR3X16_P0)                       0.02       0.21 r
+  U1080/Z (C12T28SOI_LLS_NOR2X41_P0)                      0.01       0.22 f
+  U815/Z (C12T28SOI_LL_MUX21X17_P0)                       0.02       0.24 f
+  U796/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.25 r
+  U1164/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)                  0.01       0.26 f
+  U709/Z (C12T28SOI_LL_AOI222X8_P0)                       0.03       0.29 r
+  U1422/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.30 f
+  U1838/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.31 r
+  U1837/Z (C12T28SOI_LL_NAND2X7_P0)                       0.01       0.32 f
+  U1053/Z (C12T28SOI_LL_NAND2X13_P0)                      0.01       0.33 r
+  U1231/Z (C12T28SOI_LL_IVX17_P0)                         0.01       0.34 f
+  U977/Z (C12T28SOI_LL_MUX21X17_P0)                       0.03       0.36 r
+  U862/Z (C12T28SOI_LL_IVX33_P0)                          0.01       0.37 f
+  mult_203/B[1] (coeff_DW02_mult_4)                       0.00       0.37 f
+  mult_203/U23/Z (C12T28SOI_LL_AND2X25_P0)                0.01       0.38 f
+  mult_203/S2_7_1/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.43 r
+  mult_203/U20/Z (C12T28SOI_LL_XOR2X8_P0)                 0.02       0.45 f
+  mult_203/FS_1/A[6] (coeff_DW01_add_43)                  0.00       0.45 f
+  mult_203/FS_1/U15/Z (C12T28SOI_LL_NAND2AX13_P0)         0.02       0.47 f
+  mult_203/FS_1/U25/Z (C12T28SOI_LL_NAND2X7_P0)           0.01       0.48 r
+  mult_203/FS_1/U43/Z (C12T28SOI_LL_IVX8_P0)              0.01       0.48 f
+  mult_203/FS_1/SUM[6] (coeff_DW01_add_43)                0.00       0.48 f
+  mult_203/PRODUCT[8] (coeff_DW02_mult_4)                 0.00       0.48 f
+  U1447/Z (C12T28SOI_LL_NAND2X13_P0)                      0.01       0.49 r
+  U2191/Z (C12T28SOI_LLS_XOR2X6_P0)                       0.02       0.52 r
+  U2216/Z (C12T28SOI_LL_OAI12X6_P0)                       0.01       0.53 f
+  U2217/Z (C12T28SOI_LL_AOI13X5_P0)                       0.02       0.54 r
+  U855/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)                   0.01       0.55 f
+  U1168/Z (C12T28SOI_LL_IVX8_P0)                          0.01       0.56 r
+  U1205/Z (C12T28SOI_LL_NOR3AX6_P0)                       0.01       0.57 f
+  U2218/Z (C12T28SOI_LL_AOI211X4_P0)                      0.02       0.58 r
+  U1520/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.60 f
+  U892/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)                   0.01       0.61 r
+  U934/Z (C12T28SOI_LL_AOI211X4_P0)                       0.01       0.62 f
+  U2221/Z (C12T28SOI_LL_AOI13X5_P0)                       0.02       0.64 r
+  U2223/Z (C12T28SOI_LL_OAI12X6_P0)                       0.01       0.64 f
+  U1220/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.65 r
+  U1221/Z (C12T28SOI_LL_IVX8_P0)                          0.01       0.66 f
+  U1480/Z (C12T28SOI_LL_NOR2X14_P0)                       0.01       0.67 r
+  U902/Z (C12T28SOI_LL_NAND2X5_P0)                        0.01       0.68 f
+  U908/Z (C12T28SOI_LL_IVX13_P0)                          0.01       0.69 r
+  U1512/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                 0.01       0.70 f
+  U1530/Z (C12T28SOI_LL_AND2X33_P0)                       0.01       0.71 f
+  U631/Z (C12T28SOI_LL_NAND2X24_P0)                       0.01       0.72 r
+  U654/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.72 f
+  U1563/Z (C12T28SOI_LL_AO222X17_P0)                      0.04       0.77 f
+  add_146/B[7] (coeff_DW01_add_44)                        0.00       0.77 f
+  add_146/U4/Z (C12T28SOI_LL_OAI211X5_P0)                 0.02       0.78 r
+  add_146/U164/Z (C12T28SOI_LL_OAI211X5_P0)               0.02       0.80 f
+  add_146/U8/Z (C12T28SOI_LL_IVX6_P0)                     0.01       0.81 r
+  add_146/U100/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)           0.01       0.82 f
+  add_146/U104/Z (C12T28SOI_LL_IVX17_P0)                  0.01       0.83 r
+  add_146/U59/Z (C12T28SOI_LL_OAI12X17_P0)                0.01       0.84 f
+  add_146/U7/Z (C12T28SOI_LL_IVX25_P0)                    0.01       0.85 r
+  add_146/U152/Z (C12T28SOI_LL_OAI12X17_P0)               0.01       0.85 f
+  add_146/U23/Z (C12T28SOI_LL_AOI12X17_P0)                0.01       0.86 r
+  add_146/U54/Z (C12T28SOI_LLS_XNOR2X6_P0)                0.02       0.88 r
+  add_146/SUM[15] (coeff_DW01_add_44)                     0.00       0.88 r
+  U1529/Z (C12T28SOI_LL_AND2X16_P0)                       0.02       0.90 r
+  cout_reg[15]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 r
+  data arrival time                                                  0.90
+
+  clock clk (rise edge)                                   0.91       0.91
+  clock network delay (ideal)                             0.00       0.91
+  cout_reg[15]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.91 r
+  library setup time                                     -0.01       0.90
+  data required time                                                 0.90
+  --------------------------------------------------------------------------
+  data required time                                                 0.90
+  data arrival time                                                 -0.90
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: bout_reg[39]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[27]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  coeff              wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW02_mult_1  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_37  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_35  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_14  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_44  wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[39]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[39]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 r
+  U1569/Z (C12T28SOI_LL_IVX17_P0)                         0.01       0.04 f
+  U1247/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                 0.01       0.05 r
+  U1797/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.06 f
+  U1570/Z (C12T28SOI_LL_AOI211X4_P0)                      0.02       0.07 r
+  U1255/Z (C12T28SOI_LL_MUXI21X5_P0)                      0.01       0.09 f
+  mult_165/B[7] (coeff_DW02_mult_1)                       0.00       0.09 f
+  mult_165/U167/Z (C12T28SOI_LL_AND2X16_P0)               0.02       0.10 f
+  mult_165/U102/Z (C12T28SOI_LL_NAND2X5_P0)               0.01       0.11 r
+  mult_165/U7/Z (C12T28SOI_LL_IVX13_P0)                   0.01       0.12 f
+  mult_165/S3_2_6/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.17 r
+  mult_165/U119/Z (C12T28SOI_LL_XOR3X17_P0)               0.04       0.21 f
+  mult_165/U55/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.22 r
+  mult_165/U16/Z (C12T28SOI_LL_NAND3X18_P0)               0.01       0.24 f
+  mult_165/S2_5_4/CO (C12T28SOI_LL_FA1X8_P0)              0.04       0.27 f
+  mult_165/S2_6_4/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.32 r
+  mult_165/S4_3/S0 (C12T28SOI_LL_FA1X8_P0)                0.04       0.36 f
+  mult_165/U199/Z (C12T28SOI_LL_XOR2X16_P0)               0.02       0.38 f
+  mult_165/FS_1/A[8] (coeff_DW01_add_37)                  0.00       0.38 f
+  mult_165/FS_1/U22/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.40 r
+  mult_165/FS_1/U40/Z (C12T28SOI_LL_NAND4ABX12_P0)        0.02       0.42 r
+  mult_165/FS_1/U6/Z (C12T28SOI_LL_NOR2AX13_P0)           0.02       0.44 r
+  mult_165/FS_1/U29/Z (C12T28SOI_LL_NOR2X14_P0)           0.01       0.44 f
+  mult_165/FS_1/U5/Z (C12T28SOI_LL_NOR2X14_P0)            0.01       0.45 r
+  mult_165/FS_1/U37/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.48 f
+  mult_165/FS_1/SUM[11] (coeff_DW01_add_37)               0.00       0.48 f
+  mult_165/PRODUCT[13] (coeff_DW02_mult_1)                0.00       0.48 f
+  add_2_root_add_170/B[13] (coeff_DW01_add_35)            0.00       0.48 f
+  add_2_root_add_170/U95/Z (C12T28SOI_LL_OR2X33_P0)       0.02       0.50 f
+  add_2_root_add_170/U10/Z (C12T28SOI_LL_IVX33_P0)        0.01       0.50 r
+  add_2_root_add_170/U48/Z (C12T28SOI_LL_NAND4ABX18_P0)
+                                                          0.01       0.52 r
+  add_2_root_add_170/U99/Z (C12T28SOI_LL_NAND2AX13_P0)
+                                                          0.01       0.53 f
+  add_2_root_add_170/U90/Z (C12T28SOI_LL_CBI4I6X16_P0)
+                                                          0.01       0.54 r
+  add_2_root_add_170/U61/Z (C12T28SOI_LLS_XNOR2X6_P0)     0.02       0.56 r
+  add_2_root_add_170/SUM[14] (coeff_DW01_add_35)          0.00       0.56 r
+  add_0_root_add_170/A[14] (coeff_DW01_add_14)            0.00       0.56 r
+  add_0_root_add_170/U98/Z (C12T28SOI_LL_OR2X16_P0)       0.02       0.58 r
+  add_0_root_add_170/U84/Z (C12T28SOI_LL_IVX13_P0)        0.01       0.59 f
+  add_0_root_add_170/U25/Z (C12T28SOI_LL_AOI21X16_P0)     0.01       0.60 r
+  add_0_root_add_170/U83/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)
+                                                          0.01       0.60 f
+  add_0_root_add_170/U82/Z (C12T28SOI_LL_AND2X16_P0)      0.01       0.62 f
+  add_0_root_add_170/U99/Z (C12T28SOI_LL_OAI12X17_P0)     0.01       0.63 r
+  add_0_root_add_170/U67/Z (C12T28SOI_LLS_XNOR2X6_P0)     0.02       0.65 r
+  add_0_root_add_170/SUM[17] (coeff_DW01_add_14)          0.00       0.65 r
+  U673/Z (C12T28SOI_LL_IVX13_P0)                          0.01       0.65 f
+  U920/Z (C12T28SOI_LL_NAND2X13_P0)                       0.01       0.66 r
+  U661/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.67 f
+  U1615/Z (C12T28SOI_LL_NOR2X14_P0)                       0.01       0.68 r
+  U1227/Z (C12T28SOI_LL_OAI211X5_P0)                      0.02       0.69 f
+  U1172/Z (C12T28SOI_LL_NAND2AX13_P0)                     0.01       0.70 r
+  U1827/Z (C12T28SOI_LL_NAND2X13_P0)                      0.01       0.71 f
+  U712/Z (C12T28SOI_LL_OAI12X6_P0)                        0.02       0.73 r
+  add_146/B[31] (coeff_DW01_add_44)                       0.00       0.73 r
+  add_146/U185/Z (C12T28SOI_LL_BFX50_P0)                  0.02       0.75 r
+  add_146/U75/Z (C12T28SOI_LL_IVX33_P0)                   0.01       0.75 f
+  add_146/U161/Z (C12T28SOI_LL_IVX58_P0)                  0.01       0.76 r
+  add_146/U14/Z (C12T28SOI_LL_OR2X50_P0)                  0.01       0.77 r
+  add_146/U136/Z (C12T28SOI_LLBR0P6_NAND3X18_P0)          0.01       0.78 f
+  add_146/U135/Z (C12T28SOI_LL_IVX17_P0)                  0.01       0.79 r
+  add_146/U114/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)          0.01       0.80 f
+  add_146/U126/Z (C12T28SOI_LL_NAND2AX27_P0)              0.02       0.81 f
+  add_146/U48/Z (C12T28SOI_LL_NAND2AX13_P0)               0.02       0.83 f
+  add_146/U186/Z (C12T28SOI_LL_OAI12X17_P0)               0.02       0.85 r
+  add_146/U67/Z (C12T28SOI_LL_IVX13_P0)                   0.01       0.85 f
+  add_146/U245/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.87 r
+  add_146/U322/Z (C12T28SOI_LLS_XNOR2X6_P0)               0.02       0.89 r
+  add_146/SUM[27] (coeff_DW01_add_44)                     0.00       0.89 r
+  U1181/Z (C12T28SOI_LL_NAND2AX7_P0)                      0.01       0.89 f
+  U1184/Z (C12T28SOI_LL_IVX8_P0)                          0.01       0.90 r
+  cout_reg[27]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 r
+  data arrival time                                                  0.90
+
+  clock clk (rise edge)                                   0.91       0.91
+  clock network delay (ideal)                             0.00       0.91
+  cout_reg[27]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.91 r
+  library setup time                                     -0.01       0.90
+  data required time                                                 0.90
+  --------------------------------------------------------------------------
+  data required time                                                 0.90
+  data arrival time                                                 -0.90
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: bout_reg[39]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[29]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  coeff              wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW02_mult_1  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_37  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_35  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_14  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_44  wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[39]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[39]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 r
+  U1569/Z (C12T28SOI_LL_IVX17_P0)                         0.01       0.04 f
+  U1247/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                 0.01       0.05 r
+  U1797/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.06 f
+  U1570/Z (C12T28SOI_LL_AOI211X4_P0)                      0.02       0.07 r
+  U1255/Z (C12T28SOI_LL_MUXI21X5_P0)                      0.01       0.09 f
+  mult_165/B[7] (coeff_DW02_mult_1)                       0.00       0.09 f
+  mult_165/U167/Z (C12T28SOI_LL_AND2X16_P0)               0.02       0.10 f
+  mult_165/U102/Z (C12T28SOI_LL_NAND2X5_P0)               0.01       0.11 r
+  mult_165/U7/Z (C12T28SOI_LL_IVX13_P0)                   0.01       0.12 f
+  mult_165/S3_2_6/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.17 r
+  mult_165/U119/Z (C12T28SOI_LL_XOR3X17_P0)               0.04       0.21 f
+  mult_165/U55/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.22 r
+  mult_165/U16/Z (C12T28SOI_LL_NAND3X18_P0)               0.01       0.24 f
+  mult_165/S2_5_4/CO (C12T28SOI_LL_FA1X8_P0)              0.04       0.27 f
+  mult_165/S2_6_4/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.32 r
+  mult_165/S4_3/S0 (C12T28SOI_LL_FA1X8_P0)                0.04       0.36 f
+  mult_165/U199/Z (C12T28SOI_LL_XOR2X16_P0)               0.02       0.38 f
+  mult_165/FS_1/A[8] (coeff_DW01_add_37)                  0.00       0.38 f
+  mult_165/FS_1/U22/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.40 r
+  mult_165/FS_1/U40/Z (C12T28SOI_LL_NAND4ABX12_P0)        0.02       0.42 r
+  mult_165/FS_1/U6/Z (C12T28SOI_LL_NOR2AX13_P0)           0.02       0.44 r
+  mult_165/FS_1/U29/Z (C12T28SOI_LL_NOR2X14_P0)           0.01       0.44 f
+  mult_165/FS_1/U5/Z (C12T28SOI_LL_NOR2X14_P0)            0.01       0.45 r
+  mult_165/FS_1/U37/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.48 f
+  mult_165/FS_1/SUM[11] (coeff_DW01_add_37)               0.00       0.48 f
+  mult_165/PRODUCT[13] (coeff_DW02_mult_1)                0.00       0.48 f
+  add_2_root_add_170/B[13] (coeff_DW01_add_35)            0.00       0.48 f
+  add_2_root_add_170/U95/Z (C12T28SOI_LL_OR2X33_P0)       0.02       0.50 f
+  add_2_root_add_170/U10/Z (C12T28SOI_LL_IVX33_P0)        0.01       0.50 r
+  add_2_root_add_170/U48/Z (C12T28SOI_LL_NAND4ABX18_P0)
+                                                          0.01       0.52 r
+  add_2_root_add_170/U99/Z (C12T28SOI_LL_NAND2AX13_P0)
+                                                          0.01       0.53 f
+  add_2_root_add_170/U90/Z (C12T28SOI_LL_CBI4I6X16_P0)
+                                                          0.01       0.54 r
+  add_2_root_add_170/U61/Z (C12T28SOI_LLS_XNOR2X6_P0)     0.02       0.56 r
+  add_2_root_add_170/SUM[14] (coeff_DW01_add_35)          0.00       0.56 r
+  add_0_root_add_170/A[14] (coeff_DW01_add_14)            0.00       0.56 r
+  add_0_root_add_170/U98/Z (C12T28SOI_LL_OR2X16_P0)       0.02       0.58 r
+  add_0_root_add_170/U84/Z (C12T28SOI_LL_IVX13_P0)        0.01       0.59 f
+  add_0_root_add_170/U25/Z (C12T28SOI_LL_AOI21X16_P0)     0.01       0.60 r
+  add_0_root_add_170/U83/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)
+                                                          0.01       0.60 f
+  add_0_root_add_170/U82/Z (C12T28SOI_LL_AND2X16_P0)      0.01       0.62 f
+  add_0_root_add_170/U99/Z (C12T28SOI_LL_OAI12X17_P0)     0.01       0.63 r
+  add_0_root_add_170/U67/Z (C12T28SOI_LLS_XNOR2X6_P0)     0.02       0.65 r
+  add_0_root_add_170/SUM[17] (coeff_DW01_add_14)          0.00       0.65 r
+  U673/Z (C12T28SOI_LL_IVX13_P0)                          0.01       0.65 f
+  U920/Z (C12T28SOI_LL_NAND2X13_P0)                       0.01       0.66 r
+  U661/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.67 f
+  U1615/Z (C12T28SOI_LL_NOR2X14_P0)                       0.01       0.68 r
+  U1227/Z (C12T28SOI_LL_OAI211X5_P0)                      0.02       0.69 f
+  U1172/Z (C12T28SOI_LL_NAND2AX13_P0)                     0.01       0.70 r
+  U1588/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                 0.01       0.71 f
+  U913/Z (C12T28SOI_LL_IVX25_P0)                          0.01       0.72 r
+  U1225/Z (C12T28SOI_LL_IVX8_P0)                          0.01       0.73 f
+  U914/Z (C12T28SOI_LL_NAND2X5_P0)                        0.01       0.74 r
+  U966/Z (C12T28SOI_LL_NAND3X12_P0)                       0.02       0.75 f
+  add_146/B[14] (coeff_DW01_add_44)                       0.00       0.75 f
+  add_146/U202/Z (C12T28SOI_LL_OR2X16_P0)                 0.02       0.78 f
+  add_146/U156/Z (C12T28SOI_LL_NAND3X6_P0)                0.01       0.79 r
+  add_146/U124/Z (C12T28SOI_LLBR0P6_NAND3X12_P0)          0.01       0.79 f
+  add_146/U160/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)          0.01       0.80 r
+  add_146/U106/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.81 f
+  add_146/U107/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.82 r
+  add_146/U89/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)           0.01       0.83 f
+  add_146/U182/Z (C12T28SOI_LL_OAI12X17_P0)               0.01       0.84 r
+  add_146/U79/Z (C12T28SOI_LL_NAND2AX7_P0)                0.01       0.85 f
+  add_146/U269/Z (C12T28SOI_LL_AOI12X6_P0)                0.01       0.87 r
+  add_146/U122/Z (C12T28SOI_LL_XOR2X8_P0)                 0.02       0.89 f
+  add_146/SUM[29] (coeff_DW01_add_44)                     0.00       0.89 f
+  U1192/Z (C12T28SOI_LL_IVX8_P0)                          0.01       0.89 r
+  U635/Z (C12T28SOI_LL_NOR2X7_P0)                         0.00       0.90 f
+  cout_reg[29]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 f
+  data arrival time                                                  0.90
+
+  clock clk (rise edge)                                   0.91       0.91
+  clock network delay (ideal)                             0.00       0.91
+  cout_reg[29]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.91 r
+  library setup time                                     -0.01       0.90
+  data required time                                                 0.90
+  --------------------------------------------------------------------------
+  data required time                                                 0.90
+  data arrival time                                                 -0.90
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: bout_reg[39]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[23]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  coeff              wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW02_mult_1  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_37  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_35  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_14  wl_zero               C28SOI_SC_12_CORE_LL
+  coeff_DW01_add_44  wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[39]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[39]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 r
+  U1569/Z (C12T28SOI_LL_IVX17_P0)                         0.01       0.04 f
+  U1247/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                 0.01       0.05 r
+  U1797/Z (C12T28SOI_LL_OAI21X5_P0)                       0.01       0.06 f
+  U1570/Z (C12T28SOI_LL_AOI211X4_P0)                      0.02       0.07 r
+  U1255/Z (C12T28SOI_LL_MUXI21X5_P0)                      0.01       0.09 f
+  mult_165/B[7] (coeff_DW02_mult_1)                       0.00       0.09 f
+  mult_165/U167/Z (C12T28SOI_LL_AND2X16_P0)               0.02       0.10 f
+  mult_165/U102/Z (C12T28SOI_LL_NAND2X5_P0)               0.01       0.11 r
+  mult_165/U7/Z (C12T28SOI_LL_IVX13_P0)                   0.01       0.12 f
+  mult_165/S3_2_6/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.17 r
+  mult_165/U119/Z (C12T28SOI_LL_XOR3X17_P0)               0.04       0.21 f
+  mult_165/U55/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.22 r
+  mult_165/U16/Z (C12T28SOI_LL_NAND3X18_P0)               0.01       0.24 f
+  mult_165/S2_5_4/CO (C12T28SOI_LL_FA1X8_P0)              0.04       0.27 f
+  mult_165/S2_6_4/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.32 r
+  mult_165/S4_3/S0 (C12T28SOI_LL_FA1X8_P0)                0.04       0.36 f
+  mult_165/U199/Z (C12T28SOI_LL_XOR2X16_P0)               0.02       0.38 f
+  mult_165/FS_1/A[8] (coeff_DW01_add_37)                  0.00       0.38 f
+  mult_165/FS_1/U22/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.40 r
+  mult_165/FS_1/U40/Z (C12T28SOI_LL_NAND4ABX12_P0)        0.02       0.42 r
+  mult_165/FS_1/U6/Z (C12T28SOI_LL_NOR2AX13_P0)           0.02       0.44 r
+  mult_165/FS_1/U29/Z (C12T28SOI_LL_NOR2X14_P0)           0.01       0.44 f
+  mult_165/FS_1/U5/Z (C12T28SOI_LL_NOR2X14_P0)            0.01       0.45 r
+  mult_165/FS_1/U37/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.48 f
+  mult_165/FS_1/SUM[11] (coeff_DW01_add_37)               0.00       0.48 f
+  mult_165/PRODUCT[13] (coeff_DW02_mult_1)                0.00       0.48 f
+  add_2_root_add_170/B[13] (coeff_DW01_add_35)            0.00       0.48 f
+  add_2_root_add_170/U95/Z (C12T28SOI_LL_OR2X33_P0)       0.02       0.50 f
+  add_2_root_add_170/U10/Z (C12T28SOI_LL_IVX33_P0)        0.01       0.50 r
+  add_2_root_add_170/U48/Z (C12T28SOI_LL_NAND4ABX18_P0)
+                                                          0.01       0.52 r
+  add_2_root_add_170/U99/Z (C12T28SOI_LL_NAND2AX13_P0)
+                                                          0.01       0.53 f
+  add_2_root_add_170/U90/Z (C12T28SOI_LL_CBI4I6X16_P0)
+                                                          0.01       0.54 r
+  add_2_root_add_170/U61/Z (C12T28SOI_LLS_XNOR2X6_P0)     0.02       0.56 r
+  add_2_root_add_170/SUM[14] (coeff_DW01_add_35)          0.00       0.56 r
+  add_0_root_add_170/A[14] (coeff_DW01_add_14)            0.00       0.56 r
+  add_0_root_add_170/U98/Z (C12T28SOI_LL_OR2X16_P0)       0.02       0.58 r
+  add_0_root_add_170/U84/Z (C12T28SOI_LL_IVX13_P0)        0.01       0.59 f
+  add_0_root_add_170/U25/Z (C12T28SOI_LL_AOI21X16_P0)     0.01       0.60 r
+  add_0_root_add_170/U83/Z (C12T28SOI_LLBR0D8_NAND2X7_P0)
+                                                          0.01       0.60 f
+  add_0_root_add_170/U82/Z (C12T28SOI_LL_AND2X16_P0)      0.01       0.62 f
+  add_0_root_add_170/U99/Z (C12T28SOI_LL_OAI12X17_P0)     0.01       0.63 r
+  add_0_root_add_170/U67/Z (C12T28SOI_LLS_XNOR2X6_P0)     0.02       0.65 r
+  add_0_root_add_170/SUM[17] (coeff_DW01_add_14)          0.00       0.65 r
+  U673/Z (C12T28SOI_LL_IVX13_P0)                          0.01       0.65 f
+  U920/Z (C12T28SOI_LL_NAND2X13_P0)                       0.01       0.66 r
+  U661/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.67 f
+  U1615/Z (C12T28SOI_LL_NOR2X14_P0)                       0.01       0.68 r
+  U1227/Z (C12T28SOI_LL_OAI211X5_P0)                      0.02       0.69 f
+  U1172/Z (C12T28SOI_LL_NAND2AX13_P0)                     0.01       0.70 r
+  U1827/Z (C12T28SOI_LL_NAND2X13_P0)                      0.01       0.71 f
+  U712/Z (C12T28SOI_LL_OAI12X6_P0)                        0.02       0.73 r
+  add_146/B[31] (coeff_DW01_add_44)                       0.00       0.73 r
+  add_146/U185/Z (C12T28SOI_LL_BFX50_P0)                  0.02       0.75 r
+  add_146/U75/Z (C12T28SOI_LL_IVX33_P0)                   0.01       0.75 f
+  add_146/U161/Z (C12T28SOI_LL_IVX58_P0)                  0.01       0.76 r
+  add_146/U14/Z (C12T28SOI_LL_OR2X50_P0)                  0.01       0.77 r
+  add_146/U136/Z (C12T28SOI_LLBR0P6_NAND3X18_P0)          0.01       0.78 f
+  add_146/U135/Z (C12T28SOI_LL_IVX17_P0)                  0.01       0.79 r
+  add_146/U114/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)          0.01       0.80 f
+  add_146/U126/Z (C12T28SOI_LL_NAND2AX27_P0)              0.02       0.81 f
+  add_146/U48/Z (C12T28SOI_LL_NAND2AX13_P0)               0.02       0.83 f
+  add_146/U186/Z (C12T28SOI_LL_OAI12X17_P0)               0.02       0.85 r
+  add_146/U67/Z (C12T28SOI_LL_IVX13_P0)                   0.01       0.85 f
+  add_146/U247/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.87 r
+  add_146/U329/Z (C12T28SOI_LLS_XNOR2X6_P0)               0.02       0.89 r
+  add_146/SUM[23] (coeff_DW01_add_44)                     0.00       0.89 r
+  U1180/Z (C12T28SOI_LL_NAND2AX7_P0)                      0.01       0.89 f
+  U1183/Z (C12T28SOI_LL_IVX8_P0)                          0.01       0.90 r
+  cout_reg[23]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 r
+  data arrival time                                                  0.90
+
+  clock clk (rise edge)                                   0.91       0.91
+  clock network delay (ideal)                             0.00       0.91
+  cout_reg[23]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.91 r
+  library setup time                                     -0.01       0.90
+  data required time                                                 0.90
+  --------------------------------------------------------------------------
+  data required time                                                 0.90
+  data arrival time                                                 -0.90
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

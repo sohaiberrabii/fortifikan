@@ -1,0 +1,60 @@
+ 
+****************************************
+Report : area
+Design : coeff
+Version: W-2024.09
+Date   : Mon Dec  7 00:06:47 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
+
+Number of ports:                         1024
+Number of nets:                          5114
+Number of cells:                         4256
+Number of combinational cells:           4074
+Number of sequential cells:               140
+Number of macros/black boxes:               0
+Number of buf/inv:                       1104
+Number of references:                     117
+
+Combinational area:               3187.459237
+Buf/Inv area:                      423.830410
+Noncombinational area:             327.705604
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  3515.164841
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  -----------------
+coeff                             3515.1648    100.0  1070.9184   327.7056  0.0000  coeff
+add_0_root_add_170                 106.5696      3.0   106.5696     0.0000  0.0000  coeff_DW01_add_14
+add_146                            248.8800      7.1   248.8800     0.0000  0.0000  coeff_DW01_add_41
+add_1_root_add_170                 127.2960      3.6   127.2960     0.0000  0.0000  coeff_DW01_add_61
+add_2_root_add_170                 124.1952      3.5   124.1952     0.0000  0.0000  coeff_DW01_add_65
+mult_163                           332.1120      9.4   275.1552     0.0000  0.0000  coeff_DW02_mult_0
+mult_163/FS_1                       56.9568      1.6    56.9568     0.0000  0.0000  coeff_DW01_add_46
+mult_165                           342.5568      9.7   285.6000     0.0000  0.0000  coeff_DW02_mult_1
+mult_165/FS_1                       56.9568      1.6    56.9568     0.0000  0.0000  coeff_DW01_add_49
+mult_167                           317.4240      9.0   265.2000     0.0000  0.0000  coeff_DW02_mult_2
+mult_167/FS_1                       52.2240      1.5    52.2240     0.0000  0.0000  coeff_DW01_add_59
+mult_169                           288.2112      8.2   237.2928     0.0000  0.0000  coeff_DW02_mult_3
+mult_169/FS_1                       50.9184      1.4    50.9184     0.0000  0.0000  coeff_DW01_add_56
+mult_200                           107.2224      3.1    69.1968     0.0000  0.0000  coeff_DW02_mult_5
+mult_200/FS_1                       38.0256      1.1    38.0256     0.0000  0.0000  coeff_DW01_add_67
+mult_203                           122.0736      3.5    81.4368     0.0000  0.0000  coeff_DW02_mult_4
+mult_203/FS_1                       40.6368      1.2    40.6368     0.0000  0.0000  coeff_DW01_add_31
+--------------------------------  ---------  -------  ---------  ---------  ------  -----------------
+Total                                                 3187.4592   327.7056  0.0000
+
+1

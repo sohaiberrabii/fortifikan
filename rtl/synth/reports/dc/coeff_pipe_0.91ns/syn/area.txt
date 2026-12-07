@@ -1,0 +1,60 @@
+ 
+****************************************
+Report : area
+Design : coeff_pipe
+Version: W-2024.09
+Date   : Mon Dec  7 00:04:10 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
+
+Number of ports:                         1024
+Number of nets:                          3531
+Number of cells:                         2552
+Number of combinational cells:           2305
+Number of sequential cells:               185
+Number of macros/black boxes:               0
+Number of buf/inv:                        546
+Number of references:                      84
+
+Combinational area:               2165.500838
+Buf/Inv area:                      193.392006
+Noncombinational area:             423.340810
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  2588.841648
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------
+coeff_pipe                        2588.8416    100.0   869.0400   423.3408  0.0000  coeff_pipe
+add_0_root_add_185                  52.0608      2.0    52.0608     0.0000  0.0000  coeff_pipe_DW01_add_2
+add_155                            152.1024      5.9   152.1024     0.0000  0.0000  coeff_pipe_DW01_add_11
+add_1_root_add_185                  47.8176      1.8    47.8176     0.0000  0.0000  coeff_pipe_DW01_add_4
+add_2_root_add_185                  43.4112      1.7    43.4112     0.0000  0.0000  coeff_pipe_DW01_add_3
+mult_178                           204.6528      7.9   178.2144     0.0000  0.0000  coeff_pipe_DW02_mult_0
+mult_178/FS_1                       26.4384      1.0    26.4384     0.0000  0.0000  coeff_pipe_DW01_add_5
+mult_180                           204.1632      7.9   177.7248     0.0000  0.0000  coeff_pipe_DW02_mult_1
+mult_180/FS_1                       26.4384      1.0    26.4384     0.0000  0.0000  coeff_pipe_DW01_add_6
+mult_182                           204.9792      7.9   178.5408     0.0000  0.0000  coeff_pipe_DW02_mult_2
+mult_182/FS_1                       26.4384      1.0    26.4384     0.0000  0.0000  coeff_pipe_DW01_add_7
+mult_184                           205.4688      7.9   179.0304     0.0000  0.0000  coeff_pipe_DW02_mult_3
+mult_184/FS_1                       26.4384      1.0    26.4384     0.0000  0.0000  coeff_pipe_DW01_add_8
+mult_215                            95.1456      3.7    63.8112     0.0000  0.0000  coeff_pipe_DW02_mult_4
+mult_215/FS_1                       31.3344      1.2    31.3344     0.0000  0.0000  coeff_pipe_DW01_add_9
+mult_218                            86.6592      3.3    57.2832     0.0000  0.0000  coeff_pipe_DW02_mult_5
+mult_218/FS_1                       29.3760      1.1    29.3760     0.0000  0.0000  coeff_pipe_DW01_add_10
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------
+Total                                                 2165.5008   423.3408  0.0000
+
+1

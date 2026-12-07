@@ -1,0 +1,56 @@
+ 
+****************************************
+Report : area
+Design : constant
+Version: W-2024.09
+Date   : Mon Dec  7 00:07:58 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
+
+Number of ports:                          860
+Number of nets:                          3855
+Number of cells:                         3073
+Number of combinational cells:           2905
+Number of sequential cells:               140
+Number of macros/black boxes:               0
+Number of buf/inv:                        708
+Number of references:                      59
+
+Combinational area:               2337.350434
+Buf/Inv area:                      267.484807
+Noncombinational area:             323.952007
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  2661.302441
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  --------------------
+constant                          2661.3024    100.0   487.1520   323.9520  0.0000  constant
+add_0_root_add_122                 137.5776      5.2   137.5776     0.0000  0.0000  constant_DW01_add_51
+add_125                            249.0432      9.4   249.0432     0.0000  0.0000  constant_DW01_add_11
+add_1_root_add_122                 123.0528      4.6   123.0528     0.0000  0.0000  constant_DW01_add_24
+add_2_root_add_122                 128.1120      4.8   128.1120     0.0000  0.0000  constant_DW01_add_17
+mult_115                           282.9888     10.6   238.9248     0.0000  0.0000  constant_DW02_mult_0
+mult_115/FS_1                       44.0640      1.7    44.0640     0.0000  0.0000  constant_DW01_add_23
+mult_117                           309.2640     11.6   261.2832     0.0000  0.0000  constant_DW02_mult_1
+mult_117/FS_1                       47.9808      1.8    47.9808     0.0000  0.0000  constant_DW01_add_40
+mult_119                           297.0240     11.2   242.6784     0.0000  0.0000  constant_DW02_mult_2
+mult_119/FS_1                       54.3456      2.0    54.3456     0.0000  0.0000  constant_DW01_add_27
+mult_121                           323.1360     12.1   268.9536     0.0000  0.0000  constant_DW02_mult_3
+mult_121/FS_1                       54.1824      2.0    54.1824     0.0000  0.0000  constant_DW01_add_35
+--------------------------------  ---------  -------  ---------  ---------  ------  --------------------
+Total                                                 2337.3504   323.9520  0.0000
+
+1

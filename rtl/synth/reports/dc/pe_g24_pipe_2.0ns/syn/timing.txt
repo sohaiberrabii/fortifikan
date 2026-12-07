@@ -1,0 +1,412 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : pe_g24_pipe
+Version: W-2024.09
+Date   : Mon Dec  7 01:30:24 2026
+****************************************
+
+Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
+Wire Load Model Mode: enclosed
+
+  Startpoint: a$19_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_g24_pipe        wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.adder_DW01_add_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  a$19_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
+  a$19_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 r
+  U705/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.03 f
+  adder/a[0] (pe_g24_pipe.adder)                          0.00       0.03 f
+  adder/add_435/A[0] (pe_g24_pipe.adder_DW01_add_0)       0.00       0.03 f
+  adder/add_435/U1/Z (C12T28SOI_LL_AND2X8_P0)             0.02       0.05 f
+  adder/add_435/U1_1/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.08 f
+  adder/add_435/U1_2/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.12 f
+  adder/add_435/U1_3/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.15 f
+  adder/add_435/U1_4/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.18 f
+  adder/add_435/U1_5/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.21 f
+  adder/add_435/U1_6/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.24 f
+  adder/add_435/U1_7/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.28 f
+  adder/add_435/U1_8/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.31 f
+  adder/add_435/U1_9/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.34 f
+  adder/add_435/U1_10/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.37 f
+  adder/add_435/U1_11/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.41 f
+  adder/add_435/U1_12/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.44 f
+  adder/add_435/U1_13/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.47 f
+  adder/add_435/U1_14/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.50 f
+  adder/add_435/U1_15/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.53 f
+  adder/add_435/U1_16/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.57 f
+  adder/add_435/U1_17/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.60 f
+  adder/add_435/U1_18/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.63 f
+  adder/add_435/U1_19/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.66 f
+  adder/add_435/U1_20/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.70 f
+  adder/add_435/U1_21/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.73 f
+  adder/add_435/U1_22/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.76 f
+  adder/add_435/U1_23/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.79 f
+  adder/add_435/U1_24/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.83 f
+  adder/add_435/U1_25/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.86 f
+  adder/add_435/U1_26/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.89 f
+  adder/add_435/U1_27/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.92 f
+  adder/add_435/U1_28/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.96 f
+  adder/add_435/U1_29/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.99 f
+  adder/add_435/U1_30/CO (C12T28SOI_LL_FA1X8_P0)          0.03       1.02 f
+  adder/add_435/U1_31/Z (C12T28SOI_LL_XOR3X8_P0)          0.04       1.06 r
+  adder/add_435/SUM[31] (pe_g24_pipe.adder_DW01_add_0)
+                                                          0.00       1.06 r
+  adder/c[31] (pe_g24_pipe.adder)                         0.00       1.06 r
+  U706/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       1.08 r
+  cout_reg[31]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       1.08 r
+  data arrival time                                                  1.08
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  cout_reg[31]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -1.08
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.91
+
+
+  Startpoint: a$19_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[30]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_g24_pipe        wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.adder_DW01_add_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  a$19_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
+  a$19_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 r
+  U705/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.03 f
+  adder/a[0] (pe_g24_pipe.adder)                          0.00       0.03 f
+  adder/add_435/A[0] (pe_g24_pipe.adder_DW01_add_0)       0.00       0.03 f
+  adder/add_435/U1/Z (C12T28SOI_LL_AND2X8_P0)             0.02       0.05 f
+  adder/add_435/U1_1/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.08 f
+  adder/add_435/U1_2/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.12 f
+  adder/add_435/U1_3/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.15 f
+  adder/add_435/U1_4/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.18 f
+  adder/add_435/U1_5/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.21 f
+  adder/add_435/U1_6/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.24 f
+  adder/add_435/U1_7/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.28 f
+  adder/add_435/U1_8/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.31 f
+  adder/add_435/U1_9/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.34 f
+  adder/add_435/U1_10/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.37 f
+  adder/add_435/U1_11/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.41 f
+  adder/add_435/U1_12/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.44 f
+  adder/add_435/U1_13/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.47 f
+  adder/add_435/U1_14/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.50 f
+  adder/add_435/U1_15/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.53 f
+  adder/add_435/U1_16/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.57 f
+  adder/add_435/U1_17/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.60 f
+  adder/add_435/U1_18/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.63 f
+  adder/add_435/U1_19/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.66 f
+  adder/add_435/U1_20/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.70 f
+  adder/add_435/U1_21/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.73 f
+  adder/add_435/U1_22/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.76 f
+  adder/add_435/U1_23/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.79 f
+  adder/add_435/U1_24/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.83 f
+  adder/add_435/U1_25/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.86 f
+  adder/add_435/U1_26/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.89 f
+  adder/add_435/U1_27/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.92 f
+  adder/add_435/U1_28/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.96 f
+  adder/add_435/U1_29/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.99 f
+  adder/add_435/U1_30/S0 (C12T28SOI_LL_FA1X8_P0)          0.04       1.03 r
+  adder/add_435/SUM[30] (pe_g24_pipe.adder_DW01_add_0)
+                                                          0.00       1.03 r
+  adder/c[30] (pe_g24_pipe.adder)                         0.00       1.03 r
+  U707/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       1.05 r
+  cout_reg[30]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       1.05 r
+  data arrival time                                                  1.05
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  cout_reg[30]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -1.05
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.94
+
+
+  Startpoint: a$19_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[29]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_g24_pipe        wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.adder_DW01_add_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  a$19_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
+  a$19_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 r
+  U705/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.03 f
+  adder/a[0] (pe_g24_pipe.adder)                          0.00       0.03 f
+  adder/add_435/A[0] (pe_g24_pipe.adder_DW01_add_0)       0.00       0.03 f
+  adder/add_435/U1/Z (C12T28SOI_LL_AND2X8_P0)             0.02       0.05 f
+  adder/add_435/U1_1/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.08 f
+  adder/add_435/U1_2/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.12 f
+  adder/add_435/U1_3/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.15 f
+  adder/add_435/U1_4/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.18 f
+  adder/add_435/U1_5/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.21 f
+  adder/add_435/U1_6/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.24 f
+  adder/add_435/U1_7/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.28 f
+  adder/add_435/U1_8/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.31 f
+  adder/add_435/U1_9/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.34 f
+  adder/add_435/U1_10/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.37 f
+  adder/add_435/U1_11/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.41 f
+  adder/add_435/U1_12/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.44 f
+  adder/add_435/U1_13/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.47 f
+  adder/add_435/U1_14/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.50 f
+  adder/add_435/U1_15/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.53 f
+  adder/add_435/U1_16/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.57 f
+  adder/add_435/U1_17/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.60 f
+  adder/add_435/U1_18/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.63 f
+  adder/add_435/U1_19/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.66 f
+  adder/add_435/U1_20/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.70 f
+  adder/add_435/U1_21/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.73 f
+  adder/add_435/U1_22/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.76 f
+  adder/add_435/U1_23/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.79 f
+  adder/add_435/U1_24/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.83 f
+  adder/add_435/U1_25/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.86 f
+  adder/add_435/U1_26/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.89 f
+  adder/add_435/U1_27/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.92 f
+  adder/add_435/U1_28/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.96 f
+  adder/add_435/U1_29/S0 (C12T28SOI_LL_FA1X8_P0)          0.04       1.00 r
+  adder/add_435/SUM[29] (pe_g24_pipe.adder_DW01_add_0)
+                                                          0.00       1.00 r
+  adder/c[29] (pe_g24_pipe.adder)                         0.00       1.00 r
+  U708/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       1.02 r
+  cout_reg[29]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       1.02 r
+  data arrival time                                                  1.02
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  cout_reg[29]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -1.02
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.97
+
+
+  Startpoint: a$19_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cout_reg[28]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_g24_pipe        wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.adder_DW01_add_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  a$19_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
+  a$19_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 r
+  U705/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.03 f
+  adder/a[0] (pe_g24_pipe.adder)                          0.00       0.03 f
+  adder/add_435/A[0] (pe_g24_pipe.adder_DW01_add_0)       0.00       0.03 f
+  adder/add_435/U1/Z (C12T28SOI_LL_AND2X8_P0)             0.02       0.05 f
+  adder/add_435/U1_1/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.08 f
+  adder/add_435/U1_2/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.12 f
+  adder/add_435/U1_3/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.15 f
+  adder/add_435/U1_4/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.18 f
+  adder/add_435/U1_5/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.21 f
+  adder/add_435/U1_6/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.24 f
+  adder/add_435/U1_7/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.28 f
+  adder/add_435/U1_8/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.31 f
+  adder/add_435/U1_9/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.34 f
+  adder/add_435/U1_10/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.37 f
+  adder/add_435/U1_11/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.41 f
+  adder/add_435/U1_12/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.44 f
+  adder/add_435/U1_13/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.47 f
+  adder/add_435/U1_14/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.50 f
+  adder/add_435/U1_15/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.53 f
+  adder/add_435/U1_16/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.57 f
+  adder/add_435/U1_17/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.60 f
+  adder/add_435/U1_18/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.63 f
+  adder/add_435/U1_19/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.66 f
+  adder/add_435/U1_20/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.70 f
+  adder/add_435/U1_21/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.73 f
+  adder/add_435/U1_22/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.76 f
+  adder/add_435/U1_23/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.79 f
+  adder/add_435/U1_24/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.83 f
+  adder/add_435/U1_25/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.86 f
+  adder/add_435/U1_26/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.89 f
+  adder/add_435/U1_27/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.92 f
+  adder/add_435/U1_28/S0 (C12T28SOI_LL_FA1X8_P0)          0.04       0.97 r
+  adder/add_435/SUM[28] (pe_g24_pipe.adder_DW01_add_0)
+                                                          0.00       0.97 r
+  adder/c[28] (pe_g24_pipe.adder)                         0.00       0.97 r
+  U709/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       0.98 r
+  cout_reg[28]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.98 r
+  data arrival time                                                  0.98
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  cout_reg[28]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -0.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.01
+
+
+  Startpoint: bout_reg[47]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: a$19_reg[18]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_g24_pipe        wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.idx_mux
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.simd_mac_DW02_mult_3
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.simd_mac_DW01_add_6
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.simd_mac
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.simd_mac_DW01_add_2
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  pe_g24_pipe.simd_mac_DW01_add_0
+                     wl_zero               C28SOI_SC_12_CORE_LL
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  bout_reg[47]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
+  bout_reg[47]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 r
+  U710/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 f
+  idx_mux/buf[47] (pe_g24_pipe.idx_mux)                   0.00       0.04 f
+  idx_mux/U38/Z (C12T28SOI_LL_AOI22X4_P0)                 0.02       0.06 r
+  idx_mux/U37/Z (C12T28SOI_LL_AND2X8_P0)                  0.02       0.07 r
+  idx_mux/U34/Z (C12T28SOI_LL_AOI13X5_P0)                 0.01       0.09 f
+  idx_mux/U33/Z (C12T28SOI_LL_NOR2X7_P0)                  0.01       0.10 r
+  idx_mux/U30/Z (C12T28SOI_LL_OAI211X5_P0)                0.02       0.12 f
+  idx_mux/port$2$0[7] (pe_g24_pipe.idx_mux)               0.00       0.12 f
+  simd_mac/port$2$0[7] (pe_g24_pipe.simd_mac)             0.00       0.12 f
+  simd_mac/mult_585/B[7] (pe_g24_pipe.simd_mac_DW02_mult_3)
+                                                          0.00       0.12 f
+  simd_mac/mult_585/U10/Z (C12T28SOI_LL_IVX8_P0)          0.03       0.15 r
+  simd_mac/mult_585/U103/Z (C12T28SOI_LL_NOR2X3_P0)       0.02       0.17 f
+  simd_mac/mult_585/U46/Z (C12T28SOI_LLS_XOR2X6_P0)       0.02       0.19 r
+  simd_mac/mult_585/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.23 f
+  simd_mac/mult_585/S2_3_4/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.28 r
+  simd_mac/mult_585/S2_4_3/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.31 f
+  simd_mac/mult_585/S2_5_2/S0 (C12T28SOI_LL_FA1X8_P0)     0.05       0.36 r
+  simd_mac/mult_585/S2_6_1/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.40 f
+  simd_mac/mult_585/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)       0.05       0.45 r
+  simd_mac/mult_585/S14_7_0/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.02       0.47 r
+  simd_mac/mult_585/FS_1/B[6] (pe_g24_pipe.simd_mac_DW01_add_6)
+                                                          0.00       0.47 r
+  simd_mac/mult_585/FS_1/U8/Z (C12T28SOI_LL_IVX8_P0)      0.01       0.48 f
+  simd_mac/mult_585/FS_1/U33/Z (C12T28SOI_LL_NOR2X3_P0)
+                                                          0.04       0.51 r
+  simd_mac/mult_585/FS_1/U14/Z (C12T28SOI_LL_AOI12X6_P0)
+                                                          0.02       0.53 f
+  simd_mac/mult_585/FS_1/SUM[6] (pe_g24_pipe.simd_mac_DW01_add_6)
+                                                          0.00       0.53 f
+  simd_mac/mult_585/PRODUCT[8] (pe_g24_pipe.simd_mac_DW02_mult_3)
+                                                          0.00       0.53 f
+  simd_mac/add_2_root_add_584/A[8] (pe_g24_pipe.simd_mac_DW01_add_2)
+                                                          0.00       0.53 f
+  simd_mac/add_2_root_add_584/U1_8/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.04       0.57 f
+  simd_mac/add_2_root_add_584/U1_9/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.03       0.60 f
+  simd_mac/add_2_root_add_584/U1_10/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.03       0.63 f
+  simd_mac/add_2_root_add_584/U1_11/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.03       0.66 f
+  simd_mac/add_2_root_add_584/U1_12/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.03       0.70 f
+  simd_mac/add_2_root_add_584/U1_13/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.03       0.73 f
+  simd_mac/add_2_root_add_584/U1_14/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.03       0.76 f
+  simd_mac/add_2_root_add_584/U1_15/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.03       0.79 f
+  simd_mac/add_2_root_add_584/U1_16/Z (C12T28SOI_LL_XOR3X8_P0)
+                                                          0.06       0.85 f
+  simd_mac/add_2_root_add_584/SUM[16] (pe_g24_pipe.simd_mac_DW01_add_2)
+                                                          0.00       0.85 f
+  simd_mac/add_0_root_add_584/A[16] (pe_g24_pipe.simd_mac_DW01_add_0)
+                                                          0.00       0.85 f
+  simd_mac/add_0_root_add_584/U1_16/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.04       0.89 f
+  simd_mac/add_0_root_add_584/U1_17/CO (C12T28SOI_LL_FA1X8_P0)
+                                                          0.03       0.92 f
+  simd_mac/add_0_root_add_584/U1_18/Z (C12T28SOI_LL_XOR3X8_P0)
+                                                          0.04       0.96 r
+  simd_mac/add_0_root_add_584/SUM[18] (pe_g24_pipe.simd_mac_DW01_add_0)
+                                                          0.00       0.96 r
+  simd_mac/cout[18] (pe_g24_pipe.simd_mac)                0.00       0.96 r
+  U711/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       0.97 r
+  a$19_reg[18]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.97 r
+  data arrival time                                                  0.97
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  a$19_reg[18]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       2.00 r
+  library setup time                                     -0.01       1.99
+  data required time                                                 1.99
+  --------------------------------------------------------------------------
+  data required time                                                 1.99
+  data arrival time                                                 -0.97
+  --------------------------------------------------------------------------
+  slack (MET)                                                        1.02
+
+
+1

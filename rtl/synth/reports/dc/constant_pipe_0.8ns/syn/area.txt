@@ -1,0 +1,56 @@
+ 
+****************************************
+Report : area
+Design : constant_pipe
+Version: W-2024.09
+Date   : Mon Dec  7 00:05:31 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
+
+Number of ports:                          860
+Number of nets:                          3224
+Number of cells:                         2409
+Number of combinational cells:           2222
+Number of sequential cells:               159
+Number of macros/black boxes:               0
+Number of buf/inv:                        469
+Number of references:                      30
+
+Combinational area:               1657.296041
+Buf/Inv area:                      156.182405
+Noncombinational area:             363.283208
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  2020.579250
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  -------------------------
+constant_pipe                     2020.5792    100.0   417.3024   363.2832  0.0000  constant_pipe
+add_0_root_add_124                  94.0032      4.7    94.0032     0.0000  0.0000  constant_pipe_DW01_add_11
+add_127                            150.1440      7.4   150.1440     0.0000  0.0000  constant_pipe_DW01_add_8
+add_1_root_add_124                  84.3744      4.2    84.3744     0.0000  0.0000  constant_pipe_DW01_add_12
+add_2_root_add_124                  85.0272      4.2    85.0272     0.0000  0.0000  constant_pipe_DW01_add_10
+mult_117                           206.7744     10.2   178.3776     0.0000  0.0000  constant_pipe_DW02_mult_0
+mult_117/FS_1                       28.3968      1.4    28.3968     0.0000  0.0000  constant_pipe_DW01_add_9
+mult_119                           205.9584     10.2   177.2352     0.0000  0.0000  constant_pipe_DW02_mult_1
+mult_119/FS_1                       28.7232      1.4    28.7232     0.0000  0.0000  constant_pipe_DW01_add_13
+mult_121                           207.1008     10.2   178.7040     0.0000  0.0000  constant_pipe_DW02_mult_2
+mult_121/FS_1                       28.3968      1.4    28.3968     0.0000  0.0000  constant_pipe_DW01_add_14
+mult_123                           206.6112     10.2   177.3984     0.0000  0.0000  constant_pipe_DW02_mult_3
+mult_123/FS_1                       29.2128      1.4    29.2128     0.0000  0.0000  constant_pipe_DW01_add_15
+--------------------------------  ---------  -------  ---------  ---------  ------  -------------------------
+Total                                                 1657.2960   363.2832  0.0000
+
+1

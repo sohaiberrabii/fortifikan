@@ -1,0 +1,56 @@
+ 
+****************************************
+Report : area
+Design : spline
+Version: W-2024.09
+Date   : Mon Dec  7 00:05:00 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
+
+Number of ports:                          924
+Number of nets:                          4148
+Number of cells:                         3360
+Number of combinational cells:           3160
+Number of sequential cells:               172
+Number of macros/black boxes:               0
+Number of buf/inv:                        734
+Number of references:                      74
+
+Combinational area:               2460.403235
+Buf/Inv area:                      269.116807
+Noncombinational area:             393.801609
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  2854.204844
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ------------------
+spline                            2854.2048    100.0   656.7168   393.8016  0.0000  spline
+add_0_root_add_138                 112.4448      3.9   112.4448     0.0000  0.0000  spline_DW01_add_11
+add_143                            251.4912      8.8   251.4912     0.0000  0.0000  spline_DW01_add_12
+add_1_root_add_138                 133.0080      4.7   133.0080     0.0000  0.0000  spline_DW01_add_18
+add_2_root_add_138                 118.9728      4.2   118.9728     0.0000  0.0000  spline_DW01_add_45
+mult_131                           302.7360     10.6   250.8384     0.0000  0.0000  spline_DW02_mult_0
+mult_131/FS_1                       51.8976      1.8    51.8976     0.0000  0.0000  spline_DW01_add_47
+mult_133                           310.7328     10.9   265.2000     0.0000  0.0000  spline_DW02_mult_1
+mult_133/FS_1                       45.5328      1.6    45.5328     0.0000  0.0000  spline_DW01_add_56
+mult_135                           290.4960     10.2   251.0016     0.0000  0.0000  spline_DW02_mult_2
+mult_135/FS_1                       39.4944      1.4    39.4944     0.0000  0.0000  spline_DW01_add_28
+mult_137                           283.8048      9.9   244.9632     0.0000  0.0000  spline_DW02_mult_3
+mult_137/FS_1                       38.8416      1.4    38.8416     0.0000  0.0000  spline_DW01_add_15
+--------------------------------  ---------  -------  ---------  ---------  ------  ------------------
+Total                                                 2460.4032   393.8016  0.0000
+
+1

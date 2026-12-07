@@ -18,9 +18,9 @@ Code and data for *FortifiKAN: Low-cost Fault Tolerance for Systolic-array KAN H
 pip install -r requirements.txt
 ```
 
-Extract the model checkpoints, [`fortifikan_checkpoints.tar.gz`](https://github.com/sohaiberrabii/fortifikan/releases/download/v0.1/fortifikan_checkpoints.tar.gz), at the repository root and check them with `sha256sum -c checkpoints.sha256`. MNIST and CIFAR-10 download on first use.
+Extract the model checkpoints, [`fortifikan_checkpoints.tar.gz`](https://github.com/sohaiberrabii/fortifikan/releases/download/v0.1/fortifikan_checkpoints.tar.gz), at the repository root and check them with `sha256sum -c checkpoints.sha256`. MNIST and CIFAR-10 download on first use. KAT-T reads the 2,000 ImageNet validation images of `inputs/kat_tiny_images.txt` from the folder given by `IMAGENET_VAL`, flat or with one folder per class.
 
-The RTL tests need Verilator 5 and `pip install -e "rtl[test]"`. Synthesis needs Vivado 2024.2 (FPGA) or Design Compiler with the ST 28 nm FD-SOI libraries (ASIC, not included).
+The RTL tests need `pip install -e "rtl[test]"`. Synthesis needs Vivado 2024.2 (FPGA) or Design Compiler with the ST 28 nm FD-SOI libraries (ASIC, not included, set `LIB` to the `.db` file), with `vivado` or `dc_shell` on the `PATH`. Synthesis runs go to `rtl/synth/out/`, and `rtl/synth/reports/` holds ours.
 
 ## Simulator
 
@@ -45,13 +45,21 @@ for clip in ("unprotected", "spline"):
 | Result | Command |
 |---|---|
 | Figs. 9 and 10 | `python irradiation/analyze.py` |
-| Tables III and IV, Figs. 11, 12, 15 and 16, Sec. V-C | `python results/report.py` |
+| Tables III, IV and IX, Figs. 11, 12, 15 and 16, Sec. V-C | `python results/report.py` |
+| Figs. 4, 5, 13 and 14 | `python results/splines.py` |
+| Table I | `python results/sw_clipping_cost.py` (GPU) |
 | Table IV, Fig. 15 | `python sim/campaign.py MODEL` for `kanmlp`, `lekan`, `cnn3`, `cnn4`, `reskan18` |
 | Fig. 16 | `python sim/campaign.py MODEL --method fat ranger` |
 | Fig. 11, Table III | `python sim/campaign.py kanmlp --method unprotected --target multiplier --sites inputs/kanmlp_multiplier_sites.csv` |
 | Fig. 12 | `python sim/campaign.py slenet --method unprotected --target accumulator` |
 | Sec. V-C | `python sim/layer_bounds.py` |
-| Tables V and VI | `rtl/synth/gen_verilog.py`, `rtl/synth/sweep.sh`, `rtl/synth/asic/sweep.sh`; reports in `rtl/synth/results/` |
-| Tables VII and VIII | `rtl/synth/kansa/gen_verilog.py`, `rtl/synth/kansa/sweep.sh`; reports in `rtl/synth/kansa/results/` |
+| Table IX | `python sim/campaign.py MODEL --method unprotected spline --target phi --sites inputs/kat_tiny_sites.csv` for `kat_tiny_fc1`, `kat_tiny_fc2`, `kat_tiny` |
+| Table V | `python rtl/synth/run.py vivado pe constant coeff spline --periods 15 12 10` and `python rtl/synth/run.py vivado pe_pipe constant_pipe coeff_pipe spline_pipe --periods 10` |
+| Table VI | `python rtl/synth/run.py dc pe constant coeff spline pe_pipe constant_pipe coeff_pipe spline_pipe --periods 2 0.91 0.9 0.8 0.7 0.6` |
+| Table VII | `python rtl/synth/run.py vivado array array_shared array_pipe array_shared_pipe --periods 13 12 11 10` |
+| Table VIII | `python rtl/synth/run.py dc array array_shared array_pipe array_shared_pipe --periods 2 1.0 0.9 0.8 0.7` |
+| Table X | `python rtl/synth/run.py vivado pe_g24_pipe spline4_g24_pipe --periods 10` and `python rtl/synth/run.py dc pe_g24_pipe spline4_g24_pipe --periods 2` |
 
-Campaigns write to `out/` and resume if interrupted; `--pes N` limits a campaign to N PEs. `python results/report.py --results out` rebuilds the tables and figures from your campaigns, and `--compare` checks each fault against `results/paper/`.
+Campaigns write to `out/` and resume if interrupted. `--pes N` limits a campaign to N PEs. `python results/report.py --results out` rebuilds the tables and figures from your campaigns, and `--compare` checks each fault against `results/paper/`.
+
+`kat_tiny_fc1` and `kat_tiny_fc2` inject faults into the first or the second KAN layer of each KAT-T block only and clip with one spline min/max pair, and `kat_tiny` injects into both and clips with four pairs, one per region of each input. KAT-T runs attention and normalization in float32, so its results can differ slightly between GPU models. The paper's KAT-T campaigns ran on several GPUs, which classify 1,416 or 1,421 of the 2,000 images correctly without faults, and `results/paper/` keeps the fault-free count of each fault's GPU. A KAT-T fault takes about 7 s on an A40.

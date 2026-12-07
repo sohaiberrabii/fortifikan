@@ -1,0 +1,59 @@
+ 
+****************************************
+Report : area
+Design : pe
+Version: W-2024.09
+Date   : Mon Dec  7 00:07:48 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
+
+Number of ports:                         1132
+Number of nets:                          4138
+Number of cells:                         3107
+Number of combinational cells:           2935
+Number of sequential cells:               140
+Number of macros/black boxes:               0
+Number of buf/inv:                        663
+Number of references:                      19
+
+Combinational area:               2312.870433
+Buf/Inv area:                      247.411206
+Noncombinational area:             325.584007
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  2638.454440
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  -----------------------
+pe                                2638.4544    100.0   185.3952   325.5840  0.0000  pe
+adder                              239.7408      9.1     0.0000     0.0000  0.0000  pe.adder
+adder/add_273                      239.7408      9.1   239.7408     0.0000  0.0000  pe.adder_DW01_add_4
+idx_mux                            243.4944      9.2   243.4944     0.0000  0.0000  pe.idx_mux
+simd_mac                          1644.2400     62.3     0.0000     0.0000  0.0000  pe.simd_mac
+simd_mac/add_0_root_add_384        151.4496      5.7   151.4496     0.0000  0.0000  pe.simd_mac_DW01_add_16
+simd_mac/add_1_root_add_384        121.2576      4.6   121.2576     0.0000  0.0000  pe.simd_mac_DW01_add_31
+simd_mac/add_2_root_add_384        124.3584      4.7   124.3584     0.0000  0.0000  pe.simd_mac_DW01_add_15
+simd_mac/mult_379                  304.5312     11.5   248.3904     0.0000  0.0000  pe.simd_mac_DW02_mult_2
+simd_mac/mult_379/FS_1              56.1408      2.1    56.1408     0.0000  0.0000  pe.simd_mac_DW01_add_38
+simd_mac/mult_381                  315.3024     12.0   251.4912     0.0000  0.0000  pe.simd_mac_DW02_mult_1
+simd_mac/mult_381/FS_1              63.8112      2.4    63.8112     0.0000  0.0000  pe.simd_mac_DW01_add_37
+simd_mac/mult_383                  314.4864     11.9   259.4880     0.0000  0.0000  pe.simd_mac_DW02_mult_0
+simd_mac/mult_383/FS_1              54.9984      2.1    54.9984     0.0000  0.0000  pe.simd_mac_DW01_add_40
+simd_mac/mult_385                  312.8544     11.9   254.5920     0.0000  0.0000  pe.simd_mac_DW02_mult_3
+simd_mac/mult_385/FS_1              58.2624      2.2    58.2624     0.0000  0.0000  pe.simd_mac_DW01_add_26
+--------------------------------  ---------  -------  ---------  ---------  ------  -----------------------
+Total                                                 2312.8704   325.5840  0.0000
+
+1
