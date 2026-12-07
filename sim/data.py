@@ -1,15 +1,19 @@
 import gzip
+import os
 import urllib.request
 from pathlib import Path
 
 import numpy as np
 import torch
 import torchvision
+import torchvision.transforms as T
+from PIL import Image
 
-from models import MODELS
+from models import INPUTS, MODELS
 
 DATA = Path(__file__).resolve().parent / "data"
 CIFAR10 = "https://github.com/sohaiberrabii/fortifikan/releases/download/v0.1/cifar-10-python.tar.gz"
+IMAGENET_VAL = Path(os.environ.get("IMAGENET_VAL", DATA / "imagenet_val"))
 
 
 def mnist():
@@ -38,6 +42,17 @@ def cifar10():
         arrays += [np.asarray(split.data).transpose(0, 3, 1, 2).astype(np.float32) / 255.0, np.asarray(split.targets)]
     return arrays
 
+def imagenet():
+    transform = T.Compose([T.Resize(256, T.InterpolationMode.BICUBIC), T.CenterCrop(224), T.ToTensor(),
+                           T.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))])
+    images, labels = [], []
+    for line in (INPUTS / "kat_tiny_images.txt").read_text().splitlines():
+        path, label = line.split()
+        file = IMAGENET_VAL / path if (IMAGENET_VAL / path).exists() else IMAGENET_VAL / Path(path).name
+        images.append(transform(Image.open(file).convert("RGB")))
+        labels.append(int(label))
+    return torch.stack(images), np.array(labels)
+
 def _dataset(name):
     return mnist() if MODELS[name]["dataset"] == "mnist" else cifar10()
 
@@ -45,6 +60,8 @@ def _normalize(name, x):
     return torch.from_numpy(MODELS[name]["normalize"](x))
 
 def test_set(name):
+    if MODELS[name]["dataset"] == "imagenet":
+        return imagenet()
     _, _, x, y = _dataset(name)
     n = MODELS[name]["test_images"]
     if n < len(y):

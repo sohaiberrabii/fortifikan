@@ -1,5 +1,6 @@
 torch>=2.6
 torchvision
+timm
 numpy>=2.2
 scipy
 matplotlib

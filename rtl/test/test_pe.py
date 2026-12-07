@@ -92,3 +92,40 @@ def test_spline_bounds_move_down_a_column_with_the_weights():
             assert (ctx.get(pe.bound_min_out), ctx.get(pe.bound_max_out)) == (lower, upper)
 
     simulate(dut, testbench)
+
+@pytest.mark.parametrize("pipeline", [False, True])
+def test_region_selects_the_spline_bound_pair(pipeline):
+    dut = BoundedPE(*SHAPES, 4, 8, "spline", mac_pipeline=pipeline, regions=4)
+    pairs = BOUND_PAIRS[2:]
+    rng = random.Random(0)
+
+    async def testbench(ctx):
+        weights = [rng.randint(-128, 127) for _ in range(8)]
+        ctx.set(dut.load, 1)
+        for i, w in enumerate(weights):
+            ctx.set(dut.b[i], w)
+        for r, (lower, upper) in enumerate(pairs):
+            ctx.set(dut.bound_min[r], lower)
+            ctx.set(dut.bound_max[r], upper)
+        await ctx.tick()
+        ctx.set(dut.load, 0)
+        previous = None
+        for _ in range(200):
+            a = [rng.randint(-128, 127) for _ in range(4)]
+            idx = [rng.randrange(8) for _ in range(4)]
+            region, c = rng.randrange(4), rng.randint(-100000, 100000)
+            for i in range(4):
+                ctx.set(dut.a[i], a[i])
+                ctx.set(dut.idx[i], idx[i])
+            ctx.set(dut.region, region)
+            ctx.set(dut.c, c)
+            current = sum(x * weights[j] for x, j in zip(a, idx)), region
+            checked = previous if pipeline else current
+            await ctx.tick()
+            if checked is not None:
+                lower, upper = pairs[checked[1]]
+                assert ctx.get(dut.cout) == c + min(max(checked[0], lower), upper)
+            assert ctx.get(dut.region_out) == region
+            previous = current
+
+    simulate(dut, testbench)

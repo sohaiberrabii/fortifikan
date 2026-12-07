@@ -36,7 +36,7 @@ def fault_sites(name, target, pes=None, sites=None):
     return np.array([(c // dim, c % dim, lane, bit) for c in cells for lane in lanes for bit in range(FAULT_BITS[target])])
 
 def correct(logits, labels):
-    order = np.argsort(-logits.astype(np.int16), axis=1, kind="stable")
+    order = np.argsort(-logits.astype(np.float32), axis=1, kind="stable")
     return [int((order[:, :k] == labels[:, None]).any(axis=1).sum()) for k in (1, 3)]
 
 def run(model, target, sites, x, labels, out):
@@ -55,7 +55,8 @@ def run(model, target, sites, x, labels, out):
         model.fault = Fault(target, row, col, bit, lane)
         logits = infer(model, x)
         counts.append(correct(logits, labels))
-        hists.append(np.bincount(np.abs(logits.astype(np.int16) - clean).ravel(), minlength=256))
+        if logits.dtype == np.int8:
+            hists.append(np.bincount(np.abs(logits.astype(np.int16) - clean).ravel(), minlength=256))
         if (i + 1) % 50 == 0 or i + 1 == len(sites):
             result.update(correct=np.array(counts), hist=np.array(hists))
             np.savez_compressed(out.with_suffix(".tmp.npz"), **result)

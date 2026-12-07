@@ -1,4 +1,4 @@
-"""Synthesis of the PEs (Tables V, VI) and 8x8 arrays (Tables VII, VIII)
+"""Synthesis of the PEs (Tables V, VI), 8x8 arrays (Tables VII, VIII) and KAT-T PEs with G = 24 (Table X)
 python rtl/synth/run.py vivado|dc DESIGN... --periods NS...
 """
 import argparse
@@ -19,21 +19,25 @@ from tpu.kansa import KANSA
 from tpu.pe import PE
 from tpu.pe_bounded import BoundedPE
 
-PE_ARGS = am.signed(8), am.signed(8), am.signed(32), 4, 8
+def pe_args(grid_size):
+    return am.signed(8), am.signed(8), am.signed(32), 4, grid_size + 3
+
 ARRAY_ARGS = 8, 8, 5, 3, am.signed(6), am.signed(8), am.signed(8), am.signed(32)
 DESIGNS = {
-    "pe":                lambda: PE(*PE_ARGS),
-    "pe_pipe":           lambda: PE(*PE_ARGS, phi_pipeline=True),
-    "constant":          lambda: BoundedPE(*PE_ARGS, "constant"),
-    "constant_pipe":     lambda: BoundedPE(*PE_ARGS, "constant", mac_pipeline=True),
-    "coeff":             lambda: BoundedPE(*PE_ARGS, "coeff"),
-    "coeff_pipe":        lambda: BoundedPE(*PE_ARGS, "coeff", mac_pipeline=True),
-    "spline":            lambda: BoundedPE(*PE_ARGS, "spline"),
-    "spline_pipe":       lambda: BoundedPE(*PE_ARGS, "spline", mac_pipeline=True),
+    "pe":                lambda: PE(*pe_args(5)),
+    "pe_pipe":           lambda: PE(*pe_args(5), phi_pipeline=True),
+    "constant":          lambda: BoundedPE(*pe_args(5), "constant"),
+    "constant_pipe":     lambda: BoundedPE(*pe_args(5), "constant", mac_pipeline=True),
+    "coeff":             lambda: BoundedPE(*pe_args(5), "coeff"),
+    "coeff_pipe":        lambda: BoundedPE(*pe_args(5), "coeff", mac_pipeline=True),
+    "spline":            lambda: BoundedPE(*pe_args(5), "spline"),
+    "spline_pipe":       lambda: BoundedPE(*pe_args(5), "spline", mac_pipeline=True),
     "array":             lambda: KANSA(*ARRAY_ARGS, depth=64),
     "array_pipe":        lambda: KANSA(*ARRAY_ARGS, depth=64, pipelined=True),
     "array_shared":      lambda: KANSA(*ARRAY_ARGS, depth=64, shared_bounds=True),
     "array_shared_pipe": lambda: KANSA(*ARRAY_ARGS, depth=64, shared_bounds=True, pipelined=True),
+    "pe_g24_pipe":       lambda: PE(*pe_args(24), phi_pipeline=True),
+    "spline4_g24_pipe":  lambda: BoundedPE(*pe_args(24), "spline", mac_pipeline=True, regions=4),
 }
 
 

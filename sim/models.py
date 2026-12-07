@@ -7,6 +7,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 import kansa
+import kat
 import quant
 from kan import KANConv2d, KANLinear
 
@@ -26,6 +27,12 @@ MODELS = {
         dataset="cifar10", test_images=2000, array_dim=16, grid_range=(0, 2), normalize=lambda x: 2 * x),
     "slenet": dict(dataset="mnist", test_images=2000, array_dim=15,
         normalize=lambda x: np.clip(np.round(resize(x[:, 0]) / np.float32(1 / 255)) - 128, -128, 127).astype(np.int8)[:, None]),
+    "kat_tiny": dict(checkpoint="kat_tiny_int8.pth", dataset="imagenet", array_dim=16, faulty_layers=("fc1", "fc2"),
+        bound_pairs=4),
+    "kat_tiny_fc1": dict(checkpoint="kat_tiny_int8.pth", dataset="imagenet", array_dim=16, faulty_layers=("fc1",),
+        bound_pairs=1),
+    "kat_tiny_fc2": dict(checkpoint="kat_tiny_int8.pth", dataset="imagenet", array_dim=16, faulty_layers=("fc2",),
+        bound_pairs=1),
 }
 
 def max_pool(x):
@@ -168,6 +175,8 @@ def load(name, checkpoint=None, calibration=None, device=kansa.DEVICE):
     spec = MODELS[name]
     if name == "slenet":
         model = SLeNet(np.load(INPUTS / "slenet_int8.npz"))
+    elif spec["dataset"] == "imagenet":
+        model = kat.load(CHECKPOINTS / spec["checkpoint"], spec["faulty_layers"], spec["bound_pairs"])
     else:
         ranges = json.loads(Path(calibration or INPUTS / "calibration" / f"{name}.json").read_text())
         model = quant.convert(build(name, checkpoint or spec["checkpoint"]), ranges["stats"], spec["grid_range"],

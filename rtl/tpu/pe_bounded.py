@@ -3,7 +3,7 @@ import operator
 import amaranth as am
 from amaranth.lib import data
 from amaranth.lib.wiring import Component, In, Out
-from amaranth.utils import exact_log2
+from amaranth.utils import ceil_log2, exact_log2
 
 from tpu.pe import Tile, idx_ports, pe_ports
 
@@ -28,19 +28,22 @@ def coeff_bounds(m, coeffs, b_sum_max, width):
     return lower, upper
 
 class BoundedPE(Component):
-    def __init__(self, a_shape, b_shape, c_shape, simd_width, buffer_width, bounds, mac_pipeline=False, spline_degree=3):
-        assert bounds in ("constant", "coeff", "spline", "shared")
+    def __init__(self, a_shape, b_shape, c_shape, simd_width, buffer_width, bounds, mac_pipeline=False, spline_degree=3,
+                 regions=1):
+        assert bounds in ("constant", "coeff", "spline", "shared") and (regions == 1 or bounds == "spline")
         self.a_shape, self.b_shape, self.c_shape = a_shape, b_shape, c_shape
         self.simd_width, self.buffer_width = simd_width, buffer_width
-        self.bounds, self.mac_pipeline, self.spline_degree = bounds, mac_pipeline, spline_degree
+        self.bounds, self.mac_pipeline, self.spline_degree, self.regions = bounds, mac_pipeline, spline_degree, regions
         self.b_sum_max = B_SUM_MAX[spline_degree]
         self.phi_width = a_shape.width + b_shape.width + exact_log2(simd_width) + 1
         self.bound_width = (self.b_sum_max * 128).bit_length() + 1 if bounds == "spline" else self.phi_width
         members = pe_ports(a_shape, b_shape, c_shape, simd_width, buffer_width) \
                 | {"phi_clipped": Out(1), "fault_inject": In(1)} | idx_ports(simd_width, buffer_width)
         if bounds in ("spline", "shared"):
-            bound = am.signed(self.bound_width)
+            bound = am.signed(self.bound_width) if regions == 1 else data.ArrayLayout(am.signed(self.bound_width), regions)
             members |= {"bound_min": In(bound), "bound_max": In(bound), "bound_min_out": Out(bound), "bound_max_out": Out(bound)}
+        if regions > 1:
+            members |= {"region": In(ceil_log2(regions)), "region_out": Out(ceil_log2(regions))}
         super().__init__(members)
 
     def elaborate(self, _):
@@ -68,11 +71,14 @@ class BoundedPE(Component):
                 m.d.sync += [lower_reg.eq(lower), upper_reg.eq(upper)]
                 lower, upper = lower_reg, upper_reg
         else:
-            lower = am.Signal(am.signed(self.bound_width))
-            upper = am.Signal(am.signed(self.bound_width))
+            lower = am.Signal(self.bound_min.shape())
+            upper = am.Signal(self.bound_max.shape())
             with m.If(self.load):
                 m.d.sync += [lower.eq(self.bound_min), upper.eq(self.bound_max)]
             m.d.comb += [self.bound_min_out.eq(lower), self.bound_max_out.eq(upper)]
+            if self.regions > 1:
+                region = self.region_out if self.mac_pipeline else self.region
+                lower, upper = lower[region], upper[region]
         if self.bounds != "constant":
             phi_check = am.Signal(am.signed(self.phi_width))
             m.d.comb += phi_check.eq(am.Mux(self.fault_inject, upper + 1000, phi))
@@ -86,17 +92,22 @@ class BoundedPE(Component):
         with m.Else():
             m.d.comb += [phi_clipped.eq(phi), self.phi_clipped.eq(0)]
         m.d.sync += [self.cout.eq(self.c.as_signed() + phi_clipped), self.aout.eq(self.a), self.idxout.eq(self.idx)]
+        if self.regions > 1:
+            m.d.sync += self.region_out.eq(self.region)
         return m
 
     def copy(self):
         return BoundedPE(self.a_shape, self.b_shape, self.c_shape, self.simd_width, self.buffer_width, self.bounds,
-                self.mac_pipeline, self.spline_degree)
+                self.mac_pipeline, self.spline_degree, self.regions)
 
     def tile(self, rows, cols):
+        horizontal = [("a", "aout"), ("idx", "idxout")]
         vertical = [("b", "bout"), ("c", "cout"), ("load", "loadout")]
         columns = ["b", "bout", "c", "cout", "load", "loadout", "phi_clipped", "fault_inject"]
         if self.bounds in ("spline", "shared"):
             vertical += [("bound_min", "bound_min_out"), ("bound_max", "bound_max_out")]
             columns += ["bound_min", "bound_min_out", "bound_max", "bound_max_out"]
-        row = Tile(self, cols, [("a", "aout"), ("idx", "idxout")], columns)
-        return Tile(row, rows, vertical, ["a", "aout", "phi_clipped", "fault_inject", "idx", "idxout"])
+        if self.regions > 1:
+            horizontal.append(("region", "region_out"))
+        row = Tile(self, cols, horizontal, columns)
+        return Tile(row, rows, vertical, ["phi_clipped", "fault_inject"] + [port for pair in horizontal for port in pair])

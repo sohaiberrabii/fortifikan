@@ -1,4 +1,4 @@
-"""Tables III and IV, Figs. 11, 12, 15 and 16 and the Sec. V numbers, from per-fault results"""
+"""Tables III, IV and IX, Figs. 11, 12, 15 and 16 and the Sec. V numbers, from per-fault results"""
 import argparse
 from pathlib import Path
 
@@ -45,6 +45,13 @@ def table_iv(results):
     for method in ("unprotected", "spline"):
         drop, w = faults(results, "reskan18", method)
         print(f"ResKAN18 {method}: P(drop >= 80%) = {100 * w[drop[:, 0] >= 80].sum():.2f}%")
+
+def table_ix(results):
+    print("Table IX, KAT-T, Max Avg drop (%): bound pairs, unprotected, Spline Min/Max")
+    for model, pairs, label in (("kat_tiny_fc1", 1, "First layer of each block"), ("kat_tiny_fc2", 1, "Second layer of each block"),
+                                ("kat_tiny", 4, "Both layers")):
+        drops = [load(results, f"{model}_{m}_phi")[0][:, 0] for m in ("unprotected", "spline")]
+        print(f"{label:27s}{pairs:2d}" + "".join(f"{v:8.2f}" for d in drops for v in (d.max(), d.mean())))
 
 def violins(results, methods, path, height):
     with plt.rc_context({"font.family": "serif", "font.size": 19, "axes.labelsize": 20, "xtick.labelsize": 20,
@@ -135,8 +142,9 @@ def compare(results):
     for path in sorted(results.glob("*.npz")):
         new, ref = np.load(path), np.load(PAPER / path.name)
         row = {tuple(site): i for i, site in enumerate(ref["sites"])}
-        expected = ref["correct"][[row[tuple(site)] for site in new["sites"]]]
-        same = (new["correct"][:, :expected.shape[1]] == expected).all(axis=1)
+        known = [i for i, site in enumerate(new["sites"]) if tuple(site) in row]
+        expected = ref["correct"][[row[tuple(new["sites"][i])] for i in known]]
+        same = (new["correct"][known, :expected.shape[1]] == expected).all(axis=1)
         print(f"{path.stem}: {same.sum()} of {len(same)} faults match the reference counts")
 
 
@@ -163,3 +171,4 @@ if __name__ == "__main__":
             f"{clip} {load(results, f'reskan18_{clip}_multiplier')[0][:, 0].mean():.2f}%"
             for clip in ("unprotected", "layer_multiplier", "layer_phi", "spline")))
         fault_models(results)
+        table_ix(results)

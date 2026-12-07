@@ -49,7 +49,16 @@ def flip(value, bit, width):
 def clamp(value, lo, hi):
     return torch.where(value < lo, lo, torch.where(value > hi, hi, value))
 
-def clip_bounds(q, clip, fault, weights):
+def basis(q, codes):
+    return q.table[codes.long()] if q.table.dim() == 2 else q.table[q.group, codes.long()]
+
+def region_bounds(phi, starts):
+    region = (torch.arange(len(phi), device=phi.device)[:, None, None] >= starts).sum(-1)[:, :, None].expand_as(phi)
+    lo = torch.stack([torch.where(region == r, phi, phi.max()).amin(0) for r in range(starts.shape[-1] + 1)])
+    hi = torch.stack([torch.where(region == r, phi, phi.min()).amax(0) for r in range(starts.shape[-1] + 1)])
+    return lo.gather(0, region), hi.gather(0, region)
+
+def clip_bounds(q, clip, fault, codes, rows, weights):
     if clip == "layer_phi":
         return q.layer_bounds
     if clip == "constant":
@@ -58,13 +67,19 @@ def clip_bounds(q, clip, fault, weights):
                 torch.tensor(MAX_BASIS_SUM * 127, dtype=torch.int32, device=dev))
     if clip == "coeff":
         return MAX_BASIS_SUM * weights.min(dim=1).values.clamp(max=0), MAX_BASIS_SUM * weights.max(dim=1).values.clamp(min=0)
+    starts = getattr(q, "region_starts", None)
     if getattr(q, "bounds_pe", None) != (fault.row, fault.col):
-        phi = einsum("xg,kgn->xkn", q.table.to(torch.int32), weights)
-        q.bounds, q.bounds_pe = (phi.min(dim=0).values, phi.max(dim=0).values), (fault.row, fault.col)
-    return q.bounds
+        every_code = torch.arange(256, device=rows.device)[:, None].expand(-1, codes.shape[1])
+        phi = einsum("xkg,kgn->xkn", basis(q, every_code)[:, rows].to(torch.int32), weights)
+        q.bounds = (phi.min(dim=0).values, phi.max(dim=0).values) if starts is None else region_bounds(phi, starts[rows])
+        q.bounds_pe = fault.row, fault.col
+    if starts is None:
+        return q.bounds
+    index = codes[:, rows].long(), torch.arange(len(rows), device=rows.device)
+    return q.bounds[0][index], q.bounds[1][index]
 
 def kan_layer(codes, q, model):
-    x = q.table[codes.long()].reshape(len(codes), -1)
+    x = basis(q, codes).reshape(len(codes), -1)
     acc = matmul(x, q.w) + q.b.to(torch.int32)
     f = model.fault
     k, n = codes.shape[1], q.w.shape[1]
@@ -73,7 +88,7 @@ def kan_layer(codes, q, model):
     rows = torch.arange(f.row, k, model.dim, device=x.device)
     cols = torch.arange(f.col, n, model.dim, device=x.device)
     weights = q.w.to(torch.int32).reshape(k, q.gp, n)[rows][:, :, cols]
-    phi = einsum("mkg,kgn->mkn", x.to(torch.int32).reshape(len(x), k, q.gp)[:, rows, :], weights)
+    phi = einsum("mkg,kgn->mkn", x.reshape(len(x), k, q.gp)[:, rows].to(torch.int32), weights)
     if f.target == "phi":
         faulty = flip(phi, f.bit, 19)
     elif f.target == "multiplier":
@@ -88,7 +103,7 @@ def kan_layer(codes, q, model):
     else:
         faulty = phi
     if model.clip not in ("unprotected", "layer_multiplier"):
-        lo, hi = clip_bounds(q, model.clip, f, weights)
+        lo, hi = clip_bounds(q, model.clip, f, codes, rows, weights)
         if f.target == "bound_min":
             lo = flip(lo, f.bit, 16)
         if f.target == "bound_max":
