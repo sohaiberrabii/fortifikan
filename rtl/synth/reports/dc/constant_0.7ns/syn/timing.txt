@@ -4,9 +4,9 @@ Report : timing
         -path full
         -delay max
         -max_paths 5
-Design : constant
+Design : ConstBoundedPE
 Version: W-2024.09
-Date   : Mon Dec  7 00:07:17 2026
+Date   : Mon Dec  7 08:09:01 2026
 ****************************************
 
 Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
@@ -21,16 +21,16 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  constant           wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW02_mult_2
+  ConstBoundedPE     wl_zero               C28SOI_SC_12_CORE_LL
+  ConstBoundedPE_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_33
+  ConstBoundedPE_DW01_add_33
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_20
+  ConstBoundedPE_DW01_add_20
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_24
+  ConstBoundedPE_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_43
+  ConstBoundedPE_DW01_add_43
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -44,7 +44,7 @@ Wire Load Model Mode: enclosed
   U601/Z (C12T28SOI_LL_OAI21X5_P0)                        0.01       0.05 r
   U938/Z (C12T28SOI_LL_AOI211X4_P0)                       0.01       0.06 f
   U548/Z (C12T28SOI_LL_MUXI21X5_P0)                       0.02       0.08 r
-  mult_119/B[3] (constant_DW02_mult_2)                    0.00       0.08 r
+  mult_119/B[3] (ConstBoundedPE_DW02_mult_2)              0.00       0.08 r
   mult_119/U48/Z (C12T28SOI_LL_IVX17_P0)                  0.01       0.09 f
   mult_119/U76/Z (C12T28SOI_LL_NOR2X14_P0)                0.01       0.10 r
   mult_119/U142/Z (C12T28SOI_LL_IVX8_P0)                  0.01       0.11 f
@@ -59,14 +59,15 @@ Wire Load Model Mode: enclosed
   mult_119/S1_6_0/CO (C12T28SOI_LLS1_FA1X8_P0)            0.03       0.30 f
   mult_119/S4_0/S0 (C12T28SOI_LLS1_FA1X8_P0)              0.05       0.35 r
   mult_119/S14_7_0/CO (C12T28SOI_LLS1_FA1X8_P0)           0.02       0.37 r
-  mult_119/FS_1/B[6] (constant_DW01_add_33)               0.00       0.37 r
+  mult_119/FS_1/B[6] (ConstBoundedPE_DW01_add_33)         0.00       0.37 r
   mult_119/FS_1/U54/Z (C12T28SOI_LL_BFX42_P0)             0.02       0.39 r
   mult_119/FS_1/U11/Z (C12T28SOI_LL_NAND2X7_P0)           0.01       0.40 f
   mult_119/FS_1/U16/Z (C12T28SOI_LL_OAI12X6_P0)           0.02       0.42 r
   mult_119/FS_1/U42/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.44 f
-  mult_119/FS_1/SUM[9] (constant_DW01_add_33)             0.00       0.44 f
-  mult_119/PRODUCT[11] (constant_DW02_mult_2)             0.00       0.44 f
-  add_1_root_add_122/A[11] (constant_DW01_add_20)         0.00       0.44 f
+  mult_119/FS_1/SUM[9] (ConstBoundedPE_DW01_add_33)       0.00       0.44 f
+  mult_119/PRODUCT[11] (ConstBoundedPE_DW02_mult_2)       0.00       0.44 f
+  add_1_root_add_122/A[11] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.44 f
   add_1_root_add_122/U30/Z (C12T28SOI_LL_OR2X50_P0)       0.02       0.47 f
   add_1_root_add_122/U40/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)
                                                           0.01       0.48 r
@@ -76,8 +77,10 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.50 f
   add_1_root_add_122/U131/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.51 r
   add_1_root_add_122/U104/Z (C12T28SOI_LL_XOR2X16_P0)     0.03       0.54 f
-  add_1_root_add_122/SUM[14] (constant_DW01_add_20)       0.00       0.54 f
-  add_0_root_add_122/B[14] (constant_DW01_add_24)         0.00       0.54 f
+  add_1_root_add_122/SUM[14] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.54 f
+  add_0_root_add_122/B[14] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.54 f
   add_0_root_add_122/U67/Z (C12T28SOI_LL_NOR2X7_P0)       0.02       0.56 r
   add_0_root_add_122/U115/Z (C12T28SOI_LL_NOR2X5_P0)      0.01       0.56 f
   add_0_root_add_122/U137/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.57 r
@@ -87,12 +90,13 @@ Wire Load Model Mode: enclosed
   add_0_root_add_122/U12/Z (C12T28SOI_LL_NAND2AX13_P0)
                                                           0.01       0.61 f
   add_0_root_add_122/U65/Z (C12T28SOI_LL_NAND2X13_P0)     0.01       0.62 r
-  add_0_root_add_122/SUM[17] (constant_DW01_add_24)       0.00       0.62 r
+  add_0_root_add_122/SUM[17] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.62 r
   U582/Z (C12T28SOI_LL_NAND3AX12_P0)                      0.01       0.63 f
   U1002/Z (C12T28SOI_LL_OAI12X6_P0)                       0.02       0.64 r
   U671/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                  0.01       0.66 f
   U342/Z (C12T28SOI_LL_NOR2X7_P0)                         0.02       0.68 r
-  add_125/B[3] (constant_DW01_add_43)                     0.00       0.68 r
+  add_125/B[3] (ConstBoundedPE_DW01_add_43)               0.00       0.68 r
   add_125/U74/Z (C12T28SOI_LL_NAND2X7_P0)                 0.01       0.69 f
   add_125/U368/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.70 r
   add_125/U272/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.71 f
@@ -102,7 +106,7 @@ Wire Load Model Mode: enclosed
   add_125/U354/Z (C12T28SOI_LL_NAND4ABX18_P0)             0.02       0.77 r
   add_125/U328/Z (C12T28SOI_LL_AOI12X6_P0)                0.01       0.78 f
   add_125/U194/Z (C12T28SOI_LL_XOR2X8_P0)                 0.02       0.80 r
-  add_125/SUM[25] (constant_DW01_add_43)                  0.00       0.80 r
+  add_125/SUM[25] (ConstBoundedPE_DW01_add_43)            0.00       0.80 r
   U409/Z (C12T28SOI_LL_NAND2AX7_P0)                       0.01       0.81 f
   U428/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.81 r
   cout_reg[25]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.81 r
@@ -129,16 +133,16 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  constant           wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW02_mult_2
+  ConstBoundedPE     wl_zero               C28SOI_SC_12_CORE_LL
+  ConstBoundedPE_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_33
+  ConstBoundedPE_DW01_add_33
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_20
+  ConstBoundedPE_DW01_add_20
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_24
+  ConstBoundedPE_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_43
+  ConstBoundedPE_DW01_add_43
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -152,7 +156,7 @@ Wire Load Model Mode: enclosed
   U601/Z (C12T28SOI_LL_OAI21X5_P0)                        0.01       0.05 r
   U938/Z (C12T28SOI_LL_AOI211X4_P0)                       0.01       0.06 f
   U548/Z (C12T28SOI_LL_MUXI21X5_P0)                       0.02       0.08 r
-  mult_119/B[3] (constant_DW02_mult_2)                    0.00       0.08 r
+  mult_119/B[3] (ConstBoundedPE_DW02_mult_2)              0.00       0.08 r
   mult_119/U48/Z (C12T28SOI_LL_IVX17_P0)                  0.01       0.09 f
   mult_119/U76/Z (C12T28SOI_LL_NOR2X14_P0)                0.01       0.10 r
   mult_119/U142/Z (C12T28SOI_LL_IVX8_P0)                  0.01       0.11 f
@@ -167,14 +171,15 @@ Wire Load Model Mode: enclosed
   mult_119/S1_6_0/CO (C12T28SOI_LLS1_FA1X8_P0)            0.03       0.30 f
   mult_119/S4_0/S0 (C12T28SOI_LLS1_FA1X8_P0)              0.05       0.35 r
   mult_119/S14_7_0/CO (C12T28SOI_LLS1_FA1X8_P0)           0.02       0.37 r
-  mult_119/FS_1/B[6] (constant_DW01_add_33)               0.00       0.37 r
+  mult_119/FS_1/B[6] (ConstBoundedPE_DW01_add_33)         0.00       0.37 r
   mult_119/FS_1/U54/Z (C12T28SOI_LL_BFX42_P0)             0.02       0.39 r
   mult_119/FS_1/U11/Z (C12T28SOI_LL_NAND2X7_P0)           0.01       0.40 f
   mult_119/FS_1/U16/Z (C12T28SOI_LL_OAI12X6_P0)           0.02       0.42 r
   mult_119/FS_1/U42/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.44 f
-  mult_119/FS_1/SUM[9] (constant_DW01_add_33)             0.00       0.44 f
-  mult_119/PRODUCT[11] (constant_DW02_mult_2)             0.00       0.44 f
-  add_1_root_add_122/A[11] (constant_DW01_add_20)         0.00       0.44 f
+  mult_119/FS_1/SUM[9] (ConstBoundedPE_DW01_add_33)       0.00       0.44 f
+  mult_119/PRODUCT[11] (ConstBoundedPE_DW02_mult_2)       0.00       0.44 f
+  add_1_root_add_122/A[11] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.44 f
   add_1_root_add_122/U30/Z (C12T28SOI_LL_OR2X50_P0)       0.02       0.47 f
   add_1_root_add_122/U40/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)
                                                           0.01       0.48 r
@@ -184,8 +189,10 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.50 f
   add_1_root_add_122/U131/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.51 r
   add_1_root_add_122/U104/Z (C12T28SOI_LL_XOR2X16_P0)     0.03       0.54 f
-  add_1_root_add_122/SUM[14] (constant_DW01_add_20)       0.00       0.54 f
-  add_0_root_add_122/B[14] (constant_DW01_add_24)         0.00       0.54 f
+  add_1_root_add_122/SUM[14] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.54 f
+  add_0_root_add_122/B[14] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.54 f
   add_0_root_add_122/U67/Z (C12T28SOI_LL_NOR2X7_P0)       0.02       0.56 r
   add_0_root_add_122/U115/Z (C12T28SOI_LL_NOR2X5_P0)      0.01       0.56 f
   add_0_root_add_122/U137/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.57 r
@@ -195,12 +202,13 @@ Wire Load Model Mode: enclosed
   add_0_root_add_122/U12/Z (C12T28SOI_LL_NAND2AX13_P0)
                                                           0.01       0.61 f
   add_0_root_add_122/U65/Z (C12T28SOI_LL_NAND2X13_P0)     0.01       0.62 r
-  add_0_root_add_122/SUM[17] (constant_DW01_add_24)       0.00       0.62 r
+  add_0_root_add_122/SUM[17] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.62 r
   U582/Z (C12T28SOI_LL_NAND3AX12_P0)                      0.01       0.63 f
   U1002/Z (C12T28SOI_LL_OAI12X6_P0)                       0.02       0.64 r
   U671/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                  0.01       0.66 f
   U342/Z (C12T28SOI_LL_NOR2X7_P0)                         0.02       0.68 r
-  add_125/B[3] (constant_DW01_add_43)                     0.00       0.68 r
+  add_125/B[3] (ConstBoundedPE_DW01_add_43)               0.00       0.68 r
   add_125/U74/Z (C12T28SOI_LL_NAND2X7_P0)                 0.01       0.69 f
   add_125/U368/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.70 r
   add_125/U272/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.71 f
@@ -210,7 +218,7 @@ Wire Load Model Mode: enclosed
   add_125/U354/Z (C12T28SOI_LL_NAND4ABX18_P0)             0.02       0.77 r
   add_125/U329/Z (C12T28SOI_LL_AOI12X6_P0)                0.01       0.78 f
   add_125/U193/Z (C12T28SOI_LL_XOR2X8_P0)                 0.02       0.80 r
-  add_125/SUM[27] (constant_DW01_add_43)                  0.00       0.80 r
+  add_125/SUM[27] (ConstBoundedPE_DW01_add_43)            0.00       0.80 r
   U407/Z (C12T28SOI_LL_NAND2AX7_P0)                       0.01       0.81 f
   U427/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.81 r
   cout_reg[27]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.81 r
@@ -237,16 +245,16 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  constant           wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW02_mult_2
+  ConstBoundedPE     wl_zero               C28SOI_SC_12_CORE_LL
+  ConstBoundedPE_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_33
+  ConstBoundedPE_DW01_add_33
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_20
+  ConstBoundedPE_DW01_add_20
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_24
+  ConstBoundedPE_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_43
+  ConstBoundedPE_DW01_add_43
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -260,7 +268,7 @@ Wire Load Model Mode: enclosed
   U601/Z (C12T28SOI_LL_OAI21X5_P0)                        0.01       0.05 r
   U938/Z (C12T28SOI_LL_AOI211X4_P0)                       0.01       0.06 f
   U548/Z (C12T28SOI_LL_MUXI21X5_P0)                       0.02       0.08 r
-  mult_119/B[3] (constant_DW02_mult_2)                    0.00       0.08 r
+  mult_119/B[3] (ConstBoundedPE_DW02_mult_2)              0.00       0.08 r
   mult_119/U48/Z (C12T28SOI_LL_IVX17_P0)                  0.01       0.09 f
   mult_119/U76/Z (C12T28SOI_LL_NOR2X14_P0)                0.01       0.10 r
   mult_119/U142/Z (C12T28SOI_LL_IVX8_P0)                  0.01       0.11 f
@@ -275,14 +283,15 @@ Wire Load Model Mode: enclosed
   mult_119/S1_6_0/CO (C12T28SOI_LLS1_FA1X8_P0)            0.03       0.30 f
   mult_119/S4_0/S0 (C12T28SOI_LLS1_FA1X8_P0)              0.05       0.35 r
   mult_119/S14_7_0/CO (C12T28SOI_LLS1_FA1X8_P0)           0.02       0.37 r
-  mult_119/FS_1/B[6] (constant_DW01_add_33)               0.00       0.37 r
+  mult_119/FS_1/B[6] (ConstBoundedPE_DW01_add_33)         0.00       0.37 r
   mult_119/FS_1/U54/Z (C12T28SOI_LL_BFX42_P0)             0.02       0.39 r
   mult_119/FS_1/U11/Z (C12T28SOI_LL_NAND2X7_P0)           0.01       0.40 f
   mult_119/FS_1/U16/Z (C12T28SOI_LL_OAI12X6_P0)           0.02       0.42 r
   mult_119/FS_1/U42/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.44 f
-  mult_119/FS_1/SUM[9] (constant_DW01_add_33)             0.00       0.44 f
-  mult_119/PRODUCT[11] (constant_DW02_mult_2)             0.00       0.44 f
-  add_1_root_add_122/A[11] (constant_DW01_add_20)         0.00       0.44 f
+  mult_119/FS_1/SUM[9] (ConstBoundedPE_DW01_add_33)       0.00       0.44 f
+  mult_119/PRODUCT[11] (ConstBoundedPE_DW02_mult_2)       0.00       0.44 f
+  add_1_root_add_122/A[11] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.44 f
   add_1_root_add_122/U30/Z (C12T28SOI_LL_OR2X50_P0)       0.02       0.47 f
   add_1_root_add_122/U40/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)
                                                           0.01       0.48 r
@@ -292,8 +301,10 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.50 f
   add_1_root_add_122/U131/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.51 r
   add_1_root_add_122/U104/Z (C12T28SOI_LL_XOR2X16_P0)     0.03       0.54 f
-  add_1_root_add_122/SUM[14] (constant_DW01_add_20)       0.00       0.54 f
-  add_0_root_add_122/B[14] (constant_DW01_add_24)         0.00       0.54 f
+  add_1_root_add_122/SUM[14] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.54 f
+  add_0_root_add_122/B[14] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.54 f
   add_0_root_add_122/U67/Z (C12T28SOI_LL_NOR2X7_P0)       0.02       0.56 r
   add_0_root_add_122/U115/Z (C12T28SOI_LL_NOR2X5_P0)      0.01       0.56 f
   add_0_root_add_122/U137/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.57 r
@@ -303,12 +314,13 @@ Wire Load Model Mode: enclosed
   add_0_root_add_122/U12/Z (C12T28SOI_LL_NAND2AX13_P0)
                                                           0.01       0.61 f
   add_0_root_add_122/U65/Z (C12T28SOI_LL_NAND2X13_P0)     0.01       0.62 r
-  add_0_root_add_122/SUM[17] (constant_DW01_add_24)       0.00       0.62 r
+  add_0_root_add_122/SUM[17] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.62 r
   U582/Z (C12T28SOI_LL_NAND3AX12_P0)                      0.01       0.63 f
   U1002/Z (C12T28SOI_LL_OAI12X6_P0)                       0.02       0.64 r
   U671/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                  0.01       0.66 f
   U342/Z (C12T28SOI_LL_NOR2X7_P0)                         0.02       0.68 r
-  add_125/B[3] (constant_DW01_add_43)                     0.00       0.68 r
+  add_125/B[3] (ConstBoundedPE_DW01_add_43)               0.00       0.68 r
   add_125/U74/Z (C12T28SOI_LL_NAND2X7_P0)                 0.01       0.69 f
   add_125/U368/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.70 r
   add_125/U272/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.71 f
@@ -318,7 +330,7 @@ Wire Load Model Mode: enclosed
   add_125/U354/Z (C12T28SOI_LL_NAND4ABX18_P0)             0.02       0.77 r
   add_125/U331/Z (C12T28SOI_LL_AOI12X6_P0)                0.01       0.78 f
   add_125/U191/Z (C12T28SOI_LL_XOR2X8_P0)                 0.02       0.80 r
-  add_125/SUM[24] (constant_DW01_add_43)                  0.00       0.80 r
+  add_125/SUM[24] (ConstBoundedPE_DW01_add_43)            0.00       0.80 r
   U404/Z (C12T28SOI_LL_NAND2AX7_P0)                       0.01       0.81 f
   U425/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.81 r
   cout_reg[24]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.81 r
@@ -345,16 +357,16 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  constant           wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW02_mult_2
+  ConstBoundedPE     wl_zero               C28SOI_SC_12_CORE_LL
+  ConstBoundedPE_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_33
+  ConstBoundedPE_DW01_add_33
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_20
+  ConstBoundedPE_DW01_add_20
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_24
+  ConstBoundedPE_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_43
+  ConstBoundedPE_DW01_add_43
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -368,7 +380,7 @@ Wire Load Model Mode: enclosed
   U601/Z (C12T28SOI_LL_OAI21X5_P0)                        0.01       0.05 r
   U938/Z (C12T28SOI_LL_AOI211X4_P0)                       0.01       0.06 f
   U548/Z (C12T28SOI_LL_MUXI21X5_P0)                       0.02       0.08 r
-  mult_119/B[3] (constant_DW02_mult_2)                    0.00       0.08 r
+  mult_119/B[3] (ConstBoundedPE_DW02_mult_2)              0.00       0.08 r
   mult_119/U48/Z (C12T28SOI_LL_IVX17_P0)                  0.01       0.09 f
   mult_119/U76/Z (C12T28SOI_LL_NOR2X14_P0)                0.01       0.10 r
   mult_119/U142/Z (C12T28SOI_LL_IVX8_P0)                  0.01       0.11 f
@@ -383,14 +395,15 @@ Wire Load Model Mode: enclosed
   mult_119/S1_6_0/CO (C12T28SOI_LLS1_FA1X8_P0)            0.03       0.30 f
   mult_119/S4_0/S0 (C12T28SOI_LLS1_FA1X8_P0)              0.05       0.35 r
   mult_119/S14_7_0/CO (C12T28SOI_LLS1_FA1X8_P0)           0.02       0.37 r
-  mult_119/FS_1/B[6] (constant_DW01_add_33)               0.00       0.37 r
+  mult_119/FS_1/B[6] (ConstBoundedPE_DW01_add_33)         0.00       0.37 r
   mult_119/FS_1/U54/Z (C12T28SOI_LL_BFX42_P0)             0.02       0.39 r
   mult_119/FS_1/U11/Z (C12T28SOI_LL_NAND2X7_P0)           0.01       0.40 f
   mult_119/FS_1/U16/Z (C12T28SOI_LL_OAI12X6_P0)           0.02       0.42 r
   mult_119/FS_1/U42/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.44 f
-  mult_119/FS_1/SUM[9] (constant_DW01_add_33)             0.00       0.44 f
-  mult_119/PRODUCT[11] (constant_DW02_mult_2)             0.00       0.44 f
-  add_1_root_add_122/A[11] (constant_DW01_add_20)         0.00       0.44 f
+  mult_119/FS_1/SUM[9] (ConstBoundedPE_DW01_add_33)       0.00       0.44 f
+  mult_119/PRODUCT[11] (ConstBoundedPE_DW02_mult_2)       0.00       0.44 f
+  add_1_root_add_122/A[11] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.44 f
   add_1_root_add_122/U30/Z (C12T28SOI_LL_OR2X50_P0)       0.02       0.47 f
   add_1_root_add_122/U40/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)
                                                           0.01       0.48 r
@@ -400,8 +413,10 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.50 f
   add_1_root_add_122/U131/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.51 r
   add_1_root_add_122/U104/Z (C12T28SOI_LL_XOR2X16_P0)     0.03       0.54 f
-  add_1_root_add_122/SUM[14] (constant_DW01_add_20)       0.00       0.54 f
-  add_0_root_add_122/B[14] (constant_DW01_add_24)         0.00       0.54 f
+  add_1_root_add_122/SUM[14] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.54 f
+  add_0_root_add_122/B[14] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.54 f
   add_0_root_add_122/U67/Z (C12T28SOI_LL_NOR2X7_P0)       0.02       0.56 r
   add_0_root_add_122/U115/Z (C12T28SOI_LL_NOR2X5_P0)      0.01       0.56 f
   add_0_root_add_122/U137/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.57 r
@@ -411,12 +426,13 @@ Wire Load Model Mode: enclosed
   add_0_root_add_122/U12/Z (C12T28SOI_LL_NAND2AX13_P0)
                                                           0.01       0.61 f
   add_0_root_add_122/U65/Z (C12T28SOI_LL_NAND2X13_P0)     0.01       0.62 r
-  add_0_root_add_122/SUM[17] (constant_DW01_add_24)       0.00       0.62 r
+  add_0_root_add_122/SUM[17] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.62 r
   U582/Z (C12T28SOI_LL_NAND3AX12_P0)                      0.01       0.63 f
   U1002/Z (C12T28SOI_LL_OAI12X6_P0)                       0.02       0.64 r
   U671/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)                  0.01       0.66 f
   U342/Z (C12T28SOI_LL_NOR2X7_P0)                         0.02       0.68 r
-  add_125/B[3] (constant_DW01_add_43)                     0.00       0.68 r
+  add_125/B[3] (ConstBoundedPE_DW01_add_43)               0.00       0.68 r
   add_125/U74/Z (C12T28SOI_LL_NAND2X7_P0)                 0.01       0.69 f
   add_125/U368/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.70 r
   add_125/U272/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.71 f
@@ -426,7 +442,7 @@ Wire Load Model Mode: enclosed
   add_125/U354/Z (C12T28SOI_LL_NAND4ABX18_P0)             0.02       0.77 r
   add_125/U330/Z (C12T28SOI_LL_AOI12X6_P0)                0.01       0.78 f
   add_125/U192/Z (C12T28SOI_LL_XOR2X8_P0)                 0.02       0.80 r
-  add_125/SUM[26] (constant_DW01_add_43)                  0.00       0.80 r
+  add_125/SUM[26] (ConstBoundedPE_DW01_add_43)            0.00       0.80 r
   U406/Z (C12T28SOI_LL_NAND2AX7_P0)                       0.01       0.81 f
   U426/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.81 r
   cout_reg[26]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.81 r
@@ -453,16 +469,16 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  constant           wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW02_mult_2
+  ConstBoundedPE     wl_zero               C28SOI_SC_12_CORE_LL
+  ConstBoundedPE_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_33
+  ConstBoundedPE_DW01_add_33
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_20
+  ConstBoundedPE_DW01_add_20
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_24
+  ConstBoundedPE_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  constant_DW01_add_43
+  ConstBoundedPE_DW01_add_43
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -476,7 +492,7 @@ Wire Load Model Mode: enclosed
   U601/Z (C12T28SOI_LL_OAI21X5_P0)                        0.01       0.05 r
   U938/Z (C12T28SOI_LL_AOI211X4_P0)                       0.01       0.06 f
   U548/Z (C12T28SOI_LL_MUXI21X5_P0)                       0.02       0.08 r
-  mult_119/B[3] (constant_DW02_mult_2)                    0.00       0.08 r
+  mult_119/B[3] (ConstBoundedPE_DW02_mult_2)              0.00       0.08 r
   mult_119/U48/Z (C12T28SOI_LL_IVX17_P0)                  0.01       0.09 f
   mult_119/U76/Z (C12T28SOI_LL_NOR2X14_P0)                0.01       0.10 r
   mult_119/U142/Z (C12T28SOI_LL_IVX8_P0)                  0.01       0.11 f
@@ -491,14 +507,15 @@ Wire Load Model Mode: enclosed
   mult_119/S1_6_0/CO (C12T28SOI_LLS1_FA1X8_P0)            0.03       0.30 f
   mult_119/S4_0/S0 (C12T28SOI_LLS1_FA1X8_P0)              0.05       0.35 r
   mult_119/S14_7_0/CO (C12T28SOI_LLS1_FA1X8_P0)           0.02       0.37 r
-  mult_119/FS_1/B[6] (constant_DW01_add_33)               0.00       0.37 r
+  mult_119/FS_1/B[6] (ConstBoundedPE_DW01_add_33)         0.00       0.37 r
   mult_119/FS_1/U54/Z (C12T28SOI_LL_BFX42_P0)             0.02       0.39 r
   mult_119/FS_1/U11/Z (C12T28SOI_LL_NAND2X7_P0)           0.01       0.40 f
   mult_119/FS_1/U16/Z (C12T28SOI_LL_OAI12X6_P0)           0.02       0.42 r
   mult_119/FS_1/U42/Z (C12T28SOI_LL_XOR2X16_P0)           0.02       0.44 f
-  mult_119/FS_1/SUM[9] (constant_DW01_add_33)             0.00       0.44 f
-  mult_119/PRODUCT[11] (constant_DW02_mult_2)             0.00       0.44 f
-  add_1_root_add_122/A[11] (constant_DW01_add_20)         0.00       0.44 f
+  mult_119/FS_1/SUM[9] (ConstBoundedPE_DW01_add_33)       0.00       0.44 f
+  mult_119/PRODUCT[11] (ConstBoundedPE_DW02_mult_2)       0.00       0.44 f
+  add_1_root_add_122/A[11] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.44 f
   add_1_root_add_122/U30/Z (C12T28SOI_LL_OR2X50_P0)       0.02       0.47 f
   add_1_root_add_122/U40/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)
                                                           0.01       0.48 r
@@ -508,8 +525,10 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.50 f
   add_1_root_add_122/U131/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.51 r
   add_1_root_add_122/U104/Z (C12T28SOI_LL_XOR2X16_P0)     0.03       0.54 f
-  add_1_root_add_122/SUM[14] (constant_DW01_add_20)       0.00       0.54 f
-  add_0_root_add_122/B[14] (constant_DW01_add_24)         0.00       0.54 f
+  add_1_root_add_122/SUM[14] (ConstBoundedPE_DW01_add_20)
+                                                          0.00       0.54 f
+  add_0_root_add_122/B[14] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.54 f
   add_0_root_add_122/U67/Z (C12T28SOI_LL_NOR2X7_P0)       0.02       0.56 r
   add_0_root_add_122/U115/Z (C12T28SOI_LL_NOR2X5_P0)      0.01       0.56 f
   add_0_root_add_122/U137/Z (C12T28SOI_LL_AOI12X6_P0)     0.01       0.57 r
@@ -519,14 +538,15 @@ Wire Load Model Mode: enclosed
   add_0_root_add_122/U12/Z (C12T28SOI_LL_NAND2AX13_P0)
                                                           0.01       0.61 f
   add_0_root_add_122/U65/Z (C12T28SOI_LL_NAND2X13_P0)     0.01       0.62 r
-  add_0_root_add_122/SUM[17] (constant_DW01_add_24)       0.00       0.62 r
+  add_0_root_add_122/SUM[17] (ConstBoundedPE_DW01_add_24)
+                                                          0.00       0.62 r
   U582/Z (C12T28SOI_LL_NAND3AX12_P0)                      0.01       0.63 f
   U584/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.64 r
   U328/Z (C12T28SOI_LL_NAND2X10_P0)                       0.01       0.65 f
   U387/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.65 r
   U331/Z (C12T28SOI_LL_NOR2X14_P0)                        0.01       0.66 f
   U524/Z (C12T28SOI_LL_NOR3X13_P0)                        0.02       0.68 r
-  add_125/B[5] (constant_DW01_add_43)                     0.00       0.68 r
+  add_125/B[5] (ConstBoundedPE_DW01_add_43)               0.00       0.68 r
   add_125/U2/Z (C12T28SOI_LL_IVX8_P0)                     0.01       0.69 f
   add_125/U161/Z (C12T28SOI_LL_AOI12X17_P0)               0.01       0.70 r
   add_125/U210/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)          0.01       0.71 f
@@ -538,7 +558,7 @@ Wire Load Model Mode: enclosed
   add_125/U75/Z (C12T28SOI_LL_NOR2X3_P0)                  0.01       0.76 f
   add_125/U155/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.78 r
   add_125/U341/Z (C12T28SOI_LLS_XNOR2X6_P0)               0.02       0.80 r
-  add_125/SUM[30] (constant_DW01_add_43)                  0.00       0.80 r
+  add_125/SUM[30] (ConstBoundedPE_DW01_add_43)            0.00       0.80 r
   U391/Z (C12T28SOI_LL_AND2X16_P0)                        0.02       0.81 r
   cout_reg[30]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.81 r
   data arrival time                                                  0.81

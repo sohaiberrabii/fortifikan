@@ -1,9 +1,9 @@
  
 ****************************************
 Report : area
-Design : constant
+Design : ConstBoundedPE
 Version: W-2024.09
-Date   : Mon Dec  7 00:07:17 2026
+Date   : Mon Dec  7 08:09:01 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -36,21 +36,21 @@ Hierarchical area distribution
                                   ------------------  ---------------------------- 
 Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
                                   Total      Total    national   national   boxes   Design
---------------------------------  ---------  -------  ---------  ---------  ------  --------------------
-constant                          2961.1008    100.0   488.9472   325.2576  0.0000  constant
-add_0_root_add_122                 166.4640      5.6   166.4640     0.0000  0.0000  constant_DW01_add_24
-add_125                            273.5232      9.2   273.5232     0.0000  0.0000  constant_DW01_add_43
-add_1_root_add_122                 134.9664      4.6   134.9664     0.0000  0.0000  constant_DW01_add_20
-add_2_root_add_122                 138.7200      4.7   138.7200     0.0000  0.0000  constant_DW01_add_44
-mult_115                           336.3552     11.4   283.9680     0.0000  0.0000  constant_DW02_mult_0
-mult_115/FS_1                       52.3872      1.8    52.3872     0.0000  0.0000  constant_DW01_add_47
-mult_117                           366.0576     12.4   310.4064     0.0000  0.0000  constant_DW02_mult_1
-mult_117/FS_1                       55.6512      1.9    55.6512     0.0000  0.0000  constant_DW01_add_46
-mult_119                           347.9424     11.8   280.2144     0.0000  0.0000  constant_DW02_mult_2
-mult_119/FS_1                       67.7280      2.3    67.7280     0.0000  0.0000  constant_DW01_add_33
-mult_121                           382.8672     12.9   314.8128     0.0000  0.0000  constant_DW02_mult_3
-mult_121/FS_1                       68.0544      2.3    68.0544     0.0000  0.0000  constant_DW01_add_32
---------------------------------  ---------  -------  ---------  ---------  ------  --------------------
+--------------------------------  ---------  -------  ---------  ---------  ------  --------------------------
+ConstBoundedPE                    2961.1008    100.0   488.9472   325.2576  0.0000  ConstBoundedPE
+add_0_root_add_122                 166.4640      5.6   166.4640     0.0000  0.0000  ConstBoundedPE_DW01_add_24
+add_125                            273.5232      9.2   273.5232     0.0000  0.0000  ConstBoundedPE_DW01_add_43
+add_1_root_add_122                 134.9664      4.6   134.9664     0.0000  0.0000  ConstBoundedPE_DW01_add_20
+add_2_root_add_122                 138.7200      4.7   138.7200     0.0000  0.0000  ConstBoundedPE_DW01_add_44
+mult_115                           336.3552     11.4   283.9680     0.0000  0.0000  ConstBoundedPE_DW02_mult_0
+mult_115/FS_1                       52.3872      1.8    52.3872     0.0000  0.0000  ConstBoundedPE_DW01_add_47
+mult_117                           366.0576     12.4   310.4064     0.0000  0.0000  ConstBoundedPE_DW02_mult_1
+mult_117/FS_1                       55.6512      1.9    55.6512     0.0000  0.0000  ConstBoundedPE_DW01_add_46
+mult_119                           347.9424     11.8   280.2144     0.0000  0.0000  ConstBoundedPE_DW02_mult_2
+mult_119/FS_1                       67.7280      2.3    67.7280     0.0000  0.0000  ConstBoundedPE_DW01_add_33
+mult_121                           382.8672     12.9   314.8128     0.0000  0.0000  ConstBoundedPE_DW02_mult_3
+mult_121/FS_1                       68.0544      2.3    68.0544     0.0000  0.0000  ConstBoundedPE_DW01_add_32
+--------------------------------  ---------  -------  ---------  ---------  ------  --------------------------
 Total                                                 2635.8432   325.2576  0.0000
 
 1

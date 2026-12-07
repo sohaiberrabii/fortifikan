@@ -4,9 +4,9 @@ Report : timing
         -path full
         -delay max
         -max_paths 5
-Design : pe
+Design : PE
 Version: W-2024.09
-Date   : Mon Dec  7 00:04:00 2026
+Date   : Mon Dec  7 08:10:29 2026
 ****************************************
 
 Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
@@ -21,18 +21,18 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe                 wl_zero               C28SOI_SC_12_CORE_LL
-  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW02_mult_3
+  PE                 wl_zero               C28SOI_SC_12_CORE_LL
+  PE.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW02_mult_3
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_7
+  PE.simd_mac_DW01_add_7
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_8
+  PE.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW01_add_8
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_9
+  PE.simd_mac_DW01_add_9
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.adder_DW01_add_1
+  PE.adder_DW01_add_1
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -42,14 +42,14 @@ Wire Load Model Mode: enclosed
   bout_reg[41]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
   bout_reg[41]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
   U325/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
-  idx_mux/buf[41] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/buf[41] (PE.idx_mux)                            0.00       0.04 r
   idx_mux/U83/Z (C12T28SOI_LL_NAND2X5_P0)                 0.01       0.05 f
   idx_mux/U81/Z (C12T28SOI_LL_OAI21X5_P0)                 0.01       0.06 r
   idx_mux/U297/Z (C12T28SOI_LL_AOI211X4_P0)               0.01       0.07 f
   idx_mux/U5/Z (C12T28SOI_LL_MUXI21X5_P0)                 0.03       0.09 r
-  idx_mux/port$2$0[1] (pe.idx_mux)                        0.00       0.09 r
-  simd_mac/port$2$0[1] (pe.simd_mac)                      0.00       0.09 r
-  simd_mac/mult_385/A[1] (pe.simd_mac_DW02_mult_3)        0.00       0.09 r
+  idx_mux/port$2$0[1] (PE.idx_mux)                        0.00       0.09 r
+  simd_mac/port$2$0[1] (PE.simd_mac)                      0.00       0.09 r
+  simd_mac/mult_385/A[1] (PE.simd_mac_DW02_mult_3)        0.00       0.09 r
   simd_mac/mult_385/U17/Z (C12T28SOI_LL_IVX8_P0)          0.01       0.10 f
   simd_mac/mult_385/U49/Z (C12T28SOI_LL_NOR2X5_P0)        0.02       0.12 r
   simd_mac/mult_385/U19/Z (C12T28SOI_LL_NAND2X3_P0)       0.01       0.14 f
@@ -62,7 +62,7 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_385/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)       0.04       0.40 f
   simd_mac/mult_385/S14_7_0/CO (C12T28SOI_LL_FA1X8_P0)
                                                           0.03       0.43 f
-  simd_mac/mult_385/FS_1/B[6] (pe.simd_mac_DW01_add_7)
+  simd_mac/mult_385/FS_1/B[6] (PE.simd_mac_DW01_add_7)
                                                           0.00       0.43 f
   simd_mac/mult_385/FS_1/U39/Z (C12T28SOI_LL_AND2X8_P0)
                                                           0.02       0.45 f
@@ -73,11 +73,11 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_385/FS_1/U9/Z (C12T28SOI_LL_IVX6_P0)      0.01       0.48 f
   simd_mac/mult_385/FS_1/U41/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.50 f
-  simd_mac/mult_385/FS_1/SUM[8] (pe.simd_mac_DW01_add_7)
+  simd_mac/mult_385/FS_1/SUM[8] (PE.simd_mac_DW01_add_7)
                                                           0.00       0.50 f
-  simd_mac/mult_385/PRODUCT[10] (pe.simd_mac_DW02_mult_3)
+  simd_mac/mult_385/PRODUCT[10] (PE.simd_mac_DW02_mult_3)
                                                           0.00       0.50 f
-  simd_mac/add_2_root_add_384/A[10] (pe.simd_mac_DW01_add_8)
+  simd_mac/add_2_root_add_384/A[10] (PE.simd_mac_DW01_add_8)
                                                           0.00       0.50 f
   simd_mac/add_2_root_add_384/U55/Z (C12T28SOI_LL_OR2X8_P0)
                                                           0.03       0.53 f
@@ -85,9 +85,9 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.54 r
   simd_mac/add_2_root_add_384/U127/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.56 r
-  simd_mac/add_2_root_add_384/SUM[10] (pe.simd_mac_DW01_add_8)
+  simd_mac/add_2_root_add_384/SUM[10] (PE.simd_mac_DW01_add_8)
                                                           0.00       0.56 r
-  simd_mac/add_0_root_add_384/A[10] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/A[10] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.56 r
   simd_mac/add_0_root_add_384/U51/Z (C12T28SOI_LL_OR2X8_P0)
                                                           0.02       0.58 r
@@ -109,11 +109,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.67 r
   simd_mac/add_0_root_add_384/U130/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.69 r
-  simd_mac/add_0_root_add_384/SUM[13] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/SUM[13] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.69 r
-  simd_mac/cout[13] (pe.simd_mac)                         0.00       0.69 r
-  adder/a[13] (pe.adder)                                  0.00       0.69 r
-  adder/add_273/A[13] (pe.adder_DW01_add_1)               0.00       0.69 r
+  simd_mac/cout[13] (PE.simd_mac)                         0.00       0.69 r
+  adder/a[13] (PE.adder)                                  0.00       0.69 r
+  adder/add_273/A[13] (PE.adder_DW01_add_1)               0.00       0.69 r
   adder/add_273/U141/Z (C12T28SOI_LL_OR2X8_P0)            0.02       0.71 r
   adder/add_273/U236/Z (C12T28SOI_LL_IVX8_P0)             0.01       0.72 f
   adder/add_273/U231/Z (C12T28SOI_LL_NAND3ABX7_P0)        0.02       0.74 f
@@ -130,8 +130,8 @@ Wire Load Model Mode: enclosed
   adder/add_273/U16/Z (C12T28SOI_LL_AOI12X17_P0)          0.01       0.85 f
   adder/add_273/U40/Z (C12T28SOI_LL_OAI12X6_P0)           0.02       0.86 r
   adder/add_273/U217/Z (C12T28SOI_LLS_XNOR2X6_P0)         0.02       0.88 r
-  adder/add_273/SUM[28] (pe.adder_DW01_add_1)             0.00       0.88 r
-  adder/c[28] (pe.adder)                                  0.00       0.88 r
+  adder/add_273/SUM[28] (PE.adder_DW01_add_1)             0.00       0.88 r
+  adder/c[28] (PE.adder)                                  0.00       0.88 r
   U330/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.90 r
   cout_reg[28]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 r
   data arrival time                                                  0.90
@@ -157,18 +157,18 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe                 wl_zero               C28SOI_SC_12_CORE_LL
-  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW02_mult_3
+  PE                 wl_zero               C28SOI_SC_12_CORE_LL
+  PE.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW02_mult_3
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_7
+  PE.simd_mac_DW01_add_7
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_8
+  PE.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW01_add_8
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_9
+  PE.simd_mac_DW01_add_9
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.adder_DW01_add_1
+  PE.adder_DW01_add_1
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -178,14 +178,14 @@ Wire Load Model Mode: enclosed
   bout_reg[41]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
   bout_reg[41]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
   U325/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
-  idx_mux/buf[41] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/buf[41] (PE.idx_mux)                            0.00       0.04 r
   idx_mux/U83/Z (C12T28SOI_LL_NAND2X5_P0)                 0.01       0.05 f
   idx_mux/U81/Z (C12T28SOI_LL_OAI21X5_P0)                 0.01       0.06 r
   idx_mux/U297/Z (C12T28SOI_LL_AOI211X4_P0)               0.01       0.07 f
   idx_mux/U5/Z (C12T28SOI_LL_MUXI21X5_P0)                 0.03       0.09 r
-  idx_mux/port$2$0[1] (pe.idx_mux)                        0.00       0.09 r
-  simd_mac/port$2$0[1] (pe.simd_mac)                      0.00       0.09 r
-  simd_mac/mult_385/A[1] (pe.simd_mac_DW02_mult_3)        0.00       0.09 r
+  idx_mux/port$2$0[1] (PE.idx_mux)                        0.00       0.09 r
+  simd_mac/port$2$0[1] (PE.simd_mac)                      0.00       0.09 r
+  simd_mac/mult_385/A[1] (PE.simd_mac_DW02_mult_3)        0.00       0.09 r
   simd_mac/mult_385/U17/Z (C12T28SOI_LL_IVX8_P0)          0.01       0.10 f
   simd_mac/mult_385/U49/Z (C12T28SOI_LL_NOR2X5_P0)        0.02       0.12 r
   simd_mac/mult_385/U19/Z (C12T28SOI_LL_NAND2X3_P0)       0.01       0.14 f
@@ -198,7 +198,7 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_385/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)       0.04       0.40 f
   simd_mac/mult_385/S14_7_0/CO (C12T28SOI_LL_FA1X8_P0)
                                                           0.03       0.43 f
-  simd_mac/mult_385/FS_1/B[6] (pe.simd_mac_DW01_add_7)
+  simd_mac/mult_385/FS_1/B[6] (PE.simd_mac_DW01_add_7)
                                                           0.00       0.43 f
   simd_mac/mult_385/FS_1/U39/Z (C12T28SOI_LL_AND2X8_P0)
                                                           0.02       0.45 f
@@ -209,11 +209,11 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_385/FS_1/U9/Z (C12T28SOI_LL_IVX6_P0)      0.01       0.48 f
   simd_mac/mult_385/FS_1/U41/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.50 f
-  simd_mac/mult_385/FS_1/SUM[8] (pe.simd_mac_DW01_add_7)
+  simd_mac/mult_385/FS_1/SUM[8] (PE.simd_mac_DW01_add_7)
                                                           0.00       0.50 f
-  simd_mac/mult_385/PRODUCT[10] (pe.simd_mac_DW02_mult_3)
+  simd_mac/mult_385/PRODUCT[10] (PE.simd_mac_DW02_mult_3)
                                                           0.00       0.50 f
-  simd_mac/add_2_root_add_384/A[10] (pe.simd_mac_DW01_add_8)
+  simd_mac/add_2_root_add_384/A[10] (PE.simd_mac_DW01_add_8)
                                                           0.00       0.50 f
   simd_mac/add_2_root_add_384/U55/Z (C12T28SOI_LL_OR2X8_P0)
                                                           0.03       0.53 f
@@ -221,9 +221,9 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.54 r
   simd_mac/add_2_root_add_384/U127/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.56 r
-  simd_mac/add_2_root_add_384/SUM[10] (pe.simd_mac_DW01_add_8)
+  simd_mac/add_2_root_add_384/SUM[10] (PE.simd_mac_DW01_add_8)
                                                           0.00       0.56 r
-  simd_mac/add_0_root_add_384/A[10] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/A[10] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.56 r
   simd_mac/add_0_root_add_384/U51/Z (C12T28SOI_LL_OR2X8_P0)
                                                           0.02       0.58 r
@@ -245,11 +245,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.67 r
   simd_mac/add_0_root_add_384/U130/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.69 r
-  simd_mac/add_0_root_add_384/SUM[13] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/SUM[13] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.69 r
-  simd_mac/cout[13] (pe.simd_mac)                         0.00       0.69 r
-  adder/a[13] (pe.adder)                                  0.00       0.69 r
-  adder/add_273/A[13] (pe.adder_DW01_add_1)               0.00       0.69 r
+  simd_mac/cout[13] (PE.simd_mac)                         0.00       0.69 r
+  adder/a[13] (PE.adder)                                  0.00       0.69 r
+  adder/add_273/A[13] (PE.adder_DW01_add_1)               0.00       0.69 r
   adder/add_273/U141/Z (C12T28SOI_LL_OR2X8_P0)            0.02       0.71 r
   adder/add_273/U236/Z (C12T28SOI_LL_IVX8_P0)             0.01       0.72 f
   adder/add_273/U231/Z (C12T28SOI_LL_NAND3ABX7_P0)        0.02       0.74 f
@@ -266,8 +266,8 @@ Wire Load Model Mode: enclosed
   adder/add_273/U16/Z (C12T28SOI_LL_AOI12X17_P0)          0.01       0.85 f
   adder/add_273/U24/Z (C12T28SOI_LL_OAI12X6_P0)           0.02       0.86 r
   adder/add_273/U211/Z (C12T28SOI_LLS_XNOR2X6_P0)         0.02       0.88 r
-  adder/add_273/SUM[30] (pe.adder_DW01_add_1)             0.00       0.88 r
-  adder/c[30] (pe.adder)                                  0.00       0.88 r
+  adder/add_273/SUM[30] (PE.adder_DW01_add_1)             0.00       0.88 r
+  adder/c[30] (PE.adder)                                  0.00       0.88 r
   U331/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.90 r
   cout_reg[30]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 r
   data arrival time                                                  0.90
@@ -293,18 +293,18 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe                 wl_zero               C28SOI_SC_12_CORE_LL
-  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW02_mult_3
+  PE                 wl_zero               C28SOI_SC_12_CORE_LL
+  PE.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW02_mult_3
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_7
+  PE.simd_mac_DW01_add_7
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_8
+  PE.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW01_add_8
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_9
+  PE.simd_mac_DW01_add_9
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.adder_DW01_add_1
+  PE.adder_DW01_add_1
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -314,14 +314,14 @@ Wire Load Model Mode: enclosed
   bout_reg[41]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
   bout_reg[41]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
   U325/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
-  idx_mux/buf[41] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/buf[41] (PE.idx_mux)                            0.00       0.04 r
   idx_mux/U83/Z (C12T28SOI_LL_NAND2X5_P0)                 0.01       0.05 f
   idx_mux/U81/Z (C12T28SOI_LL_OAI21X5_P0)                 0.01       0.06 r
   idx_mux/U297/Z (C12T28SOI_LL_AOI211X4_P0)               0.01       0.07 f
   idx_mux/U5/Z (C12T28SOI_LL_MUXI21X5_P0)                 0.03       0.09 r
-  idx_mux/port$2$0[1] (pe.idx_mux)                        0.00       0.09 r
-  simd_mac/port$2$0[1] (pe.simd_mac)                      0.00       0.09 r
-  simd_mac/mult_385/A[1] (pe.simd_mac_DW02_mult_3)        0.00       0.09 r
+  idx_mux/port$2$0[1] (PE.idx_mux)                        0.00       0.09 r
+  simd_mac/port$2$0[1] (PE.simd_mac)                      0.00       0.09 r
+  simd_mac/mult_385/A[1] (PE.simd_mac_DW02_mult_3)        0.00       0.09 r
   simd_mac/mult_385/U17/Z (C12T28SOI_LL_IVX8_P0)          0.01       0.10 f
   simd_mac/mult_385/U49/Z (C12T28SOI_LL_NOR2X5_P0)        0.02       0.12 r
   simd_mac/mult_385/U19/Z (C12T28SOI_LL_NAND2X3_P0)       0.01       0.14 f
@@ -334,7 +334,7 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_385/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)       0.04       0.40 f
   simd_mac/mult_385/S14_7_0/CO (C12T28SOI_LL_FA1X8_P0)
                                                           0.03       0.43 f
-  simd_mac/mult_385/FS_1/B[6] (pe.simd_mac_DW01_add_7)
+  simd_mac/mult_385/FS_1/B[6] (PE.simd_mac_DW01_add_7)
                                                           0.00       0.43 f
   simd_mac/mult_385/FS_1/U39/Z (C12T28SOI_LL_AND2X8_P0)
                                                           0.02       0.45 f
@@ -345,11 +345,11 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_385/FS_1/U9/Z (C12T28SOI_LL_IVX6_P0)      0.01       0.48 f
   simd_mac/mult_385/FS_1/U41/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.50 f
-  simd_mac/mult_385/FS_1/SUM[8] (pe.simd_mac_DW01_add_7)
+  simd_mac/mult_385/FS_1/SUM[8] (PE.simd_mac_DW01_add_7)
                                                           0.00       0.50 f
-  simd_mac/mult_385/PRODUCT[10] (pe.simd_mac_DW02_mult_3)
+  simd_mac/mult_385/PRODUCT[10] (PE.simd_mac_DW02_mult_3)
                                                           0.00       0.50 f
-  simd_mac/add_2_root_add_384/A[10] (pe.simd_mac_DW01_add_8)
+  simd_mac/add_2_root_add_384/A[10] (PE.simd_mac_DW01_add_8)
                                                           0.00       0.50 f
   simd_mac/add_2_root_add_384/U55/Z (C12T28SOI_LL_OR2X8_P0)
                                                           0.03       0.53 f
@@ -357,9 +357,9 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.54 r
   simd_mac/add_2_root_add_384/U127/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.56 r
-  simd_mac/add_2_root_add_384/SUM[10] (pe.simd_mac_DW01_add_8)
+  simd_mac/add_2_root_add_384/SUM[10] (PE.simd_mac_DW01_add_8)
                                                           0.00       0.56 r
-  simd_mac/add_0_root_add_384/A[10] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/A[10] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.56 r
   simd_mac/add_0_root_add_384/U51/Z (C12T28SOI_LL_OR2X8_P0)
                                                           0.02       0.58 r
@@ -381,11 +381,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.67 r
   simd_mac/add_0_root_add_384/U130/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.69 r
-  simd_mac/add_0_root_add_384/SUM[13] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/SUM[13] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.69 r
-  simd_mac/cout[13] (pe.simd_mac)                         0.00       0.69 r
-  adder/a[13] (pe.adder)                                  0.00       0.69 r
-  adder/add_273/A[13] (pe.adder_DW01_add_1)               0.00       0.69 r
+  simd_mac/cout[13] (PE.simd_mac)                         0.00       0.69 r
+  adder/a[13] (PE.adder)                                  0.00       0.69 r
+  adder/add_273/A[13] (PE.adder_DW01_add_1)               0.00       0.69 r
   adder/add_273/U141/Z (C12T28SOI_LL_OR2X8_P0)            0.02       0.71 r
   adder/add_273/U236/Z (C12T28SOI_LL_IVX8_P0)             0.01       0.72 f
   adder/add_273/U231/Z (C12T28SOI_LL_NAND3ABX7_P0)        0.02       0.74 f
@@ -402,8 +402,8 @@ Wire Load Model Mode: enclosed
   adder/add_273/U16/Z (C12T28SOI_LL_AOI12X17_P0)          0.01       0.85 f
   adder/add_273/U25/Z (C12T28SOI_LL_OAI12X6_P0)           0.02       0.86 r
   adder/add_273/U215/Z (C12T28SOI_LLS_XNOR2X6_P0)         0.02       0.88 r
-  adder/add_273/SUM[29] (pe.adder_DW01_add_1)             0.00       0.88 r
-  adder/c[29] (pe.adder)                                  0.00       0.88 r
+  adder/add_273/SUM[29] (PE.adder_DW01_add_1)             0.00       0.88 r
+  adder/c[29] (PE.adder)                                  0.00       0.88 r
   U329/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.90 r
   cout_reg[29]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 r
   data arrival time                                                  0.90
@@ -429,18 +429,18 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe                 wl_zero               C28SOI_SC_12_CORE_LL
-  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW02_mult_1
+  PE                 wl_zero               C28SOI_SC_12_CORE_LL
+  PE.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW02_mult_1
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_12
+  PE.simd_mac_DW01_add_12
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_10
+  PE.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW01_add_10
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_9
+  PE.simd_mac_DW01_add_9
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.adder_DW01_add_1
+  PE.adder_DW01_add_1
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -450,14 +450,14 @@ Wire Load Model Mode: enclosed
   bout_reg[42]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
   bout_reg[42]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
   U577/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
-  idx_mux/buf[42] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/buf[42] (PE.idx_mux)                            0.00       0.04 r
   idx_mux/U189/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.05 f
   idx_mux/U190/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.06 r
   idx_mux/U192/Z (C12T28SOI_LL_AOI211X4_P0)               0.01       0.07 f
   idx_mux/U7/Z (C12T28SOI_LL_MUXI21X3_P0)                 0.03       0.10 r
-  idx_mux/port$4$0[2] (pe.idx_mux)                        0.00       0.10 r
-  simd_mac/port$4$0[2] (pe.simd_mac)                      0.00       0.10 r
-  simd_mac/mult_381/A[2] (pe.simd_mac_DW02_mult_1)        0.00       0.10 r
+  idx_mux/port$4$0[2] (PE.idx_mux)                        0.00       0.10 r
+  simd_mac/port$4$0[2] (PE.simd_mac)                      0.00       0.10 r
+  simd_mac/mult_381/A[2] (PE.simd_mac_DW02_mult_1)        0.00       0.10 r
   simd_mac/mult_381/U67/Z (C12T28SOI_LL_IVX8_P0)          0.02       0.12 f
   simd_mac/mult_381/U6/Z (C12T28SOI_LL_NOR2X7_P0)         0.02       0.14 r
   simd_mac/mult_381/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.18 f
@@ -468,7 +468,7 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_381/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)       0.05       0.40 r
   simd_mac/mult_381/S14_7_0/CO (C12T28SOI_LL_FA1X8_P0)
                                                           0.03       0.43 r
-  simd_mac/mult_381/FS_1/B[6] (pe.simd_mac_DW01_add_12)
+  simd_mac/mult_381/FS_1/B[6] (PE.simd_mac_DW01_add_12)
                                                           0.00       0.43 r
   simd_mac/mult_381/FS_1/U36/Z (C12T28SOI_LL_AND2X8_P0)
                                                           0.02       0.45 r
@@ -493,11 +493,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.60 r
   simd_mac/mult_381/FS_1/U6/Z (C12T28SOI_LL_NAND2X7_P0)
                                                           0.01       0.61 f
-  simd_mac/mult_381/FS_1/SUM[13] (pe.simd_mac_DW01_add_12)
+  simd_mac/mult_381/FS_1/SUM[13] (PE.simd_mac_DW01_add_12)
                                                           0.00       0.61 f
-  simd_mac/mult_381/PRODUCT[15] (pe.simd_mac_DW02_mult_1)
+  simd_mac/mult_381/PRODUCT[15] (PE.simd_mac_DW02_mult_1)
                                                           0.00       0.61 f
-  simd_mac/add_1_root_add_384/A[17] (pe.simd_mac_DW01_add_10)
+  simd_mac/add_1_root_add_384/A[17] (PE.simd_mac_DW01_add_10)
                                                           0.00       0.61 f
   simd_mac/add_1_root_add_384/U10/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.63 f
@@ -505,9 +505,9 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.64 r
   simd_mac/add_1_root_add_384/U121/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.66 r
-  simd_mac/add_1_root_add_384/SUM[15] (pe.simd_mac_DW01_add_10)
+  simd_mac/add_1_root_add_384/SUM[15] (PE.simd_mac_DW01_add_10)
                                                           0.00       0.66 r
-  simd_mac/add_0_root_add_384/B[15] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/B[15] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.66 r
   simd_mac/add_0_root_add_384/U50/Z (C12T28SOI_LL_OR2X8_P0)
                                                           0.02       0.68 r
@@ -523,11 +523,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.73 r
   simd_mac/add_0_root_add_384/U77/Z (C12T28SOI_LL_AOI12X6_P0)
                                                           0.01       0.74 f
-  simd_mac/add_0_root_add_384/SUM[18] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/SUM[18] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.74 f
-  simd_mac/cout[18] (pe.simd_mac)                         0.00       0.74 f
-  adder/a[18] (pe.adder)                                  0.00       0.74 f
-  adder/add_273/A[31] (pe.adder_DW01_add_1)               0.00       0.74 f
+  simd_mac/cout[18] (PE.simd_mac)                         0.00       0.74 f
+  adder/a[18] (PE.adder)                                  0.00       0.74 f
+  adder/add_273/A[31] (PE.adder_DW01_add_1)               0.00       0.74 f
   adder/add_273/U23/Z (C12T28SOI_LL_BFX21_P0)             0.02       0.76 f
   adder/add_273/U21/Z (C12T28SOI_LL_IVX17_P0)             0.01       0.77 r
   adder/add_273/U2/Z (C12T28SOI_LL_IVX17_P0)              0.01       0.77 f
@@ -538,8 +538,8 @@ Wire Load Model Mode: enclosed
   adder/add_273/U94/Z (C12T28SOI_LL_NAND4ABX6_P0)         0.02       0.84 f
   adder/add_273/U98/Z (C12T28SOI_LL_AO12X8_P0)            0.03       0.87 f
   adder/add_273/U97/Z (C12T28SOI_LLS_XNOR2X6_P0)          0.02       0.88 f
-  adder/add_273/SUM[24] (pe.adder_DW01_add_1)             0.00       0.88 f
-  adder/c[24] (pe.adder)                                  0.00       0.88 f
+  adder/add_273/SUM[24] (PE.adder_DW01_add_1)             0.00       0.88 f
+  adder/c[24] (PE.adder)                                  0.00       0.88 f
   U643/Z (C12T28SOI_LL_AND2X16_P0)                        0.01       0.90 f
   cout_reg[24]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 f
   data arrival time                                                  0.90
@@ -565,18 +565,18 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe                 wl_zero               C28SOI_SC_12_CORE_LL
-  pe.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW02_mult_1
+  PE                 wl_zero               C28SOI_SC_12_CORE_LL
+  PE.idx_mux         wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW02_mult_1
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_12
+  PE.simd_mac_DW01_add_12
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_10
+  PE.simd_mac        wl_zero               C28SOI_SC_12_CORE_LL
+  PE.simd_mac_DW01_add_10
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.simd_mac_DW01_add_9
+  PE.simd_mac_DW01_add_9
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe.adder_DW01_add_1
+  PE.adder_DW01_add_1
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -586,14 +586,14 @@ Wire Load Model Mode: enclosed
   bout_reg[42]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
   bout_reg[42]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 f
   U577/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 r
-  idx_mux/buf[42] (pe.idx_mux)                            0.00       0.04 r
+  idx_mux/buf[42] (PE.idx_mux)                            0.00       0.04 r
   idx_mux/U189/Z (C12T28SOI_LL_NAND2X7_P0)                0.01       0.05 f
   idx_mux/U190/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.06 r
   idx_mux/U192/Z (C12T28SOI_LL_AOI211X4_P0)               0.01       0.07 f
   idx_mux/U7/Z (C12T28SOI_LL_MUXI21X3_P0)                 0.03       0.10 r
-  idx_mux/port$4$0[2] (pe.idx_mux)                        0.00       0.10 r
-  simd_mac/port$4$0[2] (pe.simd_mac)                      0.00       0.10 r
-  simd_mac/mult_381/A[2] (pe.simd_mac_DW02_mult_1)        0.00       0.10 r
+  idx_mux/port$4$0[2] (PE.idx_mux)                        0.00       0.10 r
+  simd_mac/port$4$0[2] (PE.simd_mac)                      0.00       0.10 r
+  simd_mac/mult_381/A[2] (PE.simd_mac_DW02_mult_1)        0.00       0.10 r
   simd_mac/mult_381/U67/Z (C12T28SOI_LL_IVX8_P0)          0.02       0.12 f
   simd_mac/mult_381/U6/Z (C12T28SOI_LL_NOR2X7_P0)         0.02       0.14 r
   simd_mac/mult_381/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.18 f
@@ -604,7 +604,7 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_381/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)       0.05       0.40 r
   simd_mac/mult_381/S14_7_0/CO (C12T28SOI_LL_FA1X8_P0)
                                                           0.03       0.43 r
-  simd_mac/mult_381/FS_1/B[6] (pe.simd_mac_DW01_add_12)
+  simd_mac/mult_381/FS_1/B[6] (PE.simd_mac_DW01_add_12)
                                                           0.00       0.43 r
   simd_mac/mult_381/FS_1/U36/Z (C12T28SOI_LL_AND2X8_P0)
                                                           0.02       0.45 r
@@ -629,11 +629,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.60 r
   simd_mac/mult_381/FS_1/U6/Z (C12T28SOI_LL_NAND2X7_P0)
                                                           0.01       0.61 f
-  simd_mac/mult_381/FS_1/SUM[13] (pe.simd_mac_DW01_add_12)
+  simd_mac/mult_381/FS_1/SUM[13] (PE.simd_mac_DW01_add_12)
                                                           0.00       0.61 f
-  simd_mac/mult_381/PRODUCT[15] (pe.simd_mac_DW02_mult_1)
+  simd_mac/mult_381/PRODUCT[15] (PE.simd_mac_DW02_mult_1)
                                                           0.00       0.61 f
-  simd_mac/add_1_root_add_384/A[17] (pe.simd_mac_DW01_add_10)
+  simd_mac/add_1_root_add_384/A[17] (PE.simd_mac_DW01_add_10)
                                                           0.00       0.61 f
   simd_mac/add_1_root_add_384/U10/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.63 f
@@ -641,9 +641,9 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.64 r
   simd_mac/add_1_root_add_384/U121/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.66 r
-  simd_mac/add_1_root_add_384/SUM[15] (pe.simd_mac_DW01_add_10)
+  simd_mac/add_1_root_add_384/SUM[15] (PE.simd_mac_DW01_add_10)
                                                           0.00       0.66 r
-  simd_mac/add_0_root_add_384/B[15] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/B[15] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.66 r
   simd_mac/add_0_root_add_384/U50/Z (C12T28SOI_LL_OR2X8_P0)
                                                           0.02       0.68 r
@@ -659,11 +659,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.73 r
   simd_mac/add_0_root_add_384/U77/Z (C12T28SOI_LL_AOI12X6_P0)
                                                           0.01       0.74 f
-  simd_mac/add_0_root_add_384/SUM[18] (pe.simd_mac_DW01_add_9)
+  simd_mac/add_0_root_add_384/SUM[18] (PE.simd_mac_DW01_add_9)
                                                           0.00       0.74 f
-  simd_mac/cout[18] (pe.simd_mac)                         0.00       0.74 f
-  adder/a[18] (pe.adder)                                  0.00       0.74 f
-  adder/add_273/A[31] (pe.adder_DW01_add_1)               0.00       0.74 f
+  simd_mac/cout[18] (PE.simd_mac)                         0.00       0.74 f
+  adder/a[18] (PE.adder)                                  0.00       0.74 f
+  adder/add_273/A[31] (PE.adder_DW01_add_1)               0.00       0.74 f
   adder/add_273/U23/Z (C12T28SOI_LL_BFX21_P0)             0.02       0.76 f
   adder/add_273/U21/Z (C12T28SOI_LL_IVX17_P0)             0.01       0.77 r
   adder/add_273/U2/Z (C12T28SOI_LL_IVX17_P0)              0.01       0.77 f
@@ -674,8 +674,8 @@ Wire Load Model Mode: enclosed
   adder/add_273/U27/Z (C12T28SOI_LL_NAND4ABX6_P0)         0.02       0.84 f
   adder/add_273/U96/Z (C12T28SOI_LL_AO12X8_P0)            0.03       0.87 f
   adder/add_273/U95/Z (C12T28SOI_LLS_XNOR2X6_P0)          0.02       0.88 f
-  adder/add_273/SUM[26] (pe.adder_DW01_add_1)             0.00       0.88 f
-  adder/c[26] (pe.adder)                                  0.00       0.88 f
+  adder/add_273/SUM[26] (PE.adder_DW01_add_1)             0.00       0.88 f
+  adder/c[26] (PE.adder)                                  0.00       0.88 f
   U647/Z (C12T28SOI_LL_AND2X16_P0)                        0.01       0.90 f
   cout_reg[26]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.90 f
   data arrival time                                                  0.90

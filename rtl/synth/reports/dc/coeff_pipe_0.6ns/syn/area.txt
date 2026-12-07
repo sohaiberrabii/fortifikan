@@ -1,9 +1,9 @@
  
 ****************************************
 Report : area
-Design : coeff_pipe
+Design : BoundedPEPipeMac
 Version: W-2024.09
-Date   : Mon Dec  7 00:08:33 2026
+Date   : Mon Dec  7 08:05:44 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -36,25 +36,25 @@ Hierarchical area distribution
                                   ------------------  ---------------------------- 
 Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
                                   Total      Total    national   national   boxes   Design
---------------------------------  ---------  -------  ---------  ---------  ------  ----------------------
-coeff_pipe                        3436.8289    100.0   998.4576   428.7264  0.0000  coeff_pipe
-add_0_root_add_185                 128.6016      3.7   128.6016     0.0000  0.0000  coeff_pipe_DW01_add_43
-add_155                            187.0272      5.4   187.0272     0.0000  0.0000  coeff_pipe_DW01_add_11
-add_1_root_add_185                 115.3824      3.4   115.3824     0.0000  0.0000  coeff_pipe_DW01_add_34
-add_2_root_add_185                 124.3584      3.6   124.3584     0.0000  0.0000  coeff_pipe_DW01_add_30
-mult_178                           304.0416      8.8   256.7136     0.0000  0.0000  coeff_pipe_DW02_mult_0
-mult_178/FS_1                       47.3280      1.4    47.3280     0.0000  0.0000  coeff_pipe_DW01_add_26
-mult_180                           294.5760      8.6   243.4944     0.0000  0.0000  coeff_pipe_DW02_mult_1
-mult_180/FS_1                       51.0816      1.5    51.0816     0.0000  0.0000  coeff_pipe_DW01_add_27
-mult_182                           298.0032      8.7   252.3072     0.0000  0.0000  coeff_pipe_DW02_mult_2
-mult_182/FS_1                       45.6960      1.3    45.6960     0.0000  0.0000  coeff_pipe_DW01_add_47
-mult_184                           314.3232      9.1   264.0576     0.0000  0.0000  coeff_pipe_DW02_mult_3
-mult_184/FS_1                       50.2656      1.5    50.2656     0.0000  0.0000  coeff_pipe_DW01_add_35
-mult_215                           118.9728      3.5    74.4192     0.0000  0.0000  coeff_pipe_DW02_mult_4
-mult_215/FS_1                       44.5536      1.3    44.5536     0.0000  0.0000  coeff_pipe_DW01_add_50
-mult_218                           124.3584      3.6    77.1936     0.0000  0.0000  coeff_pipe_DW02_mult_5
-mult_218/FS_1                       47.1648      1.4    47.1648     0.0000  0.0000  coeff_pipe_DW01_add_19
---------------------------------  ---------  -------  ---------  ---------  ------  ----------------------
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------
+BoundedPEPipeMac                  3436.8289    100.0   998.4576   428.7264  0.0000  BoundedPEPipeMac
+add_0_root_add_182                 128.6016      3.7   128.6016     0.0000  0.0000  BoundedPEPipeMac_DW01_add_43
+add_152                            187.0272      5.4   187.0272     0.0000  0.0000  BoundedPEPipeMac_DW01_add_11
+add_1_root_add_182                 115.3824      3.4   115.3824     0.0000  0.0000  BoundedPEPipeMac_DW01_add_34
+add_2_root_add_182                 124.3584      3.6   124.3584     0.0000  0.0000  BoundedPEPipeMac_DW01_add_30
+mult_175                           304.0416      8.8   256.7136     0.0000  0.0000  BoundedPEPipeMac_DW02_mult_0
+mult_175/FS_1                       47.3280      1.4    47.3280     0.0000  0.0000  BoundedPEPipeMac_DW01_add_26
+mult_177                           294.5760      8.6   243.4944     0.0000  0.0000  BoundedPEPipeMac_DW02_mult_1
+mult_177/FS_1                       51.0816      1.5    51.0816     0.0000  0.0000  BoundedPEPipeMac_DW01_add_27
+mult_179                           298.0032      8.7   252.3072     0.0000  0.0000  BoundedPEPipeMac_DW02_mult_2
+mult_179/FS_1                       45.6960      1.3    45.6960     0.0000  0.0000  BoundedPEPipeMac_DW01_add_47
+mult_181                           314.3232      9.1   264.0576     0.0000  0.0000  BoundedPEPipeMac_DW02_mult_3
+mult_181/FS_1                       50.2656      1.5    50.2656     0.0000  0.0000  BoundedPEPipeMac_DW01_add_35
+mult_212                           118.9728      3.5    74.4192     0.0000  0.0000  BoundedPEPipeMac_DW02_mult_4
+mult_212/FS_1                       44.5536      1.3    44.5536     0.0000  0.0000  BoundedPEPipeMac_DW01_add_50
+mult_215                           124.3584      3.6    77.1936     0.0000  0.0000  BoundedPEPipeMac_DW02_mult_5
+mult_215/FS_1                       47.1648      1.4    47.1648     0.0000  0.0000  BoundedPEPipeMac_DW01_add_19
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------
 Total                                                 3008.1024   428.7264  0.0000
 
 1

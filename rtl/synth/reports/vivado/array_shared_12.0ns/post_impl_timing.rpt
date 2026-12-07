@@ -1,10 +1,10 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date         : Mon Dec  7 00:21:07 2026
+| Date         : Mon Dec  7 08:28:33 2026
 | Host         : taran-cao2.irisa.fr running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_timing_summary -file post_impl_timing.rpt
-| Design       : array_shared
+| Design       : KANSAReduce
 | Device       : 7a200t-fbg484
 | Speed File   : -3  PRODUCTION 1.23 2018-06-13
 | Design State : Physopt postRoute
@@ -138,7 +138,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-     -0.372      -15.424                    148                 9454        0.099        0.000                      0                 9454        5.230        0.000                       0                 10255  
+     -0.330      -34.027                    288                 9461        0.088        0.000                      0                 9461        5.230        0.000                       0                 10262  
 
 
 Timing constraints are not met.
@@ -161,7 +161,7 @@ clk    {0.000 6.000}      12.000          83.333
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-clk                -0.372      -15.424                    148                 9454        0.099        0.000                      0                 9454        5.230        0.000                       0                 10255  
+clk                -0.330      -34.027                    288                 9461        0.088        0.000                      0                 9461        5.230        0.000                       0                 10262  
 
 
 ------------------------------------------------------------------------------------------------
@@ -192,24 +192,24 @@ Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing 
 From Clock:  clk
   To Clock:  clk
 
-Setup :          148  Failing Endpoints,  Worst Slack       -0.372ns,  Total Violation      -15.424ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.099ns,  Total Violation        0.000ns
+Setup :          288  Failing Endpoints,  Worst Slack       -0.330ns,  Total Violation      -34.027ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.088ns,  Total Violation        0.000ns
 PW    :            0  Failing Endpoints,  Worst Slack        5.230ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -0.372ns  (required time - arrival time)
-  Source:                 sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/idxout_reg[4]/C
+Slack (VIOLATED) :        -0.330ns  (required time - arrival time)
+  Source:                 sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/bout_reg[53]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
-  Destination:            sa/Shifter4/regs_reg[19]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0/D
+  Destination:            sa/Shifter0/regs_reg[152]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4/D
                             (rising edge-triggered cell SRL16E clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            12.000ns  (clk rise@12.000ns - clk rise@0.000ns)
-  Data Path Delay:        12.118ns  (logic 6.042ns (49.861%)  route 6.076ns (50.139%))
-  Logic Levels:           24  (CARRY4=14 LUT2=4 LUT3=1 LUT4=3 LUT6=1 MUXF7=1)
+  Data Path Delay:        12.086ns  (logic 6.132ns (50.738%)  route 5.954ns (49.262%))
+  Logic Levels:           25  (CARRY4=16 LUT2=4 LUT3=1 LUT4=1 LUT6=2 MUXF7=1)
   Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.669ns = ( 12.669 - 12.000 ) 
     Source Clock Delay      (SCD):    0.704ns
@@ -224,89 +224,93 @@ Slack (VIOLATED) :        -0.372ns  (required time - arrival time)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=10254, unset)        0.704     0.704    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/clk
-    SLICE_X143Y141       FDRE                                         r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/idxout_reg[4]/C
+                         net (fo=10261, unset)        0.704     0.704    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clk
+    SLICE_X73Y125        FDRE                                         r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/bout_reg[53]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X143Y141       FDRE (Prop_fdre_C_Q)         0.341     1.045 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_3/idxout_reg[4]/Q
-                         net (fo=17, routed)          0.975     2.020    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/idxout_reg[11]_1[4]
-    SLICE_X145Y143       LUT6 (Prop_lut6_I2_O)        0.097     2.117 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_156/O
-                         net (fo=5, routed)           0.000     2.117    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/bout_reg[53]_0
-    SLICE_X145Y143       MUXF7 (Prop_muxf7_I0_O)      0.163     2.280 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_135/O
-                         net (fo=13, routed)          0.525     2.805    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/idxout_reg[3]_5
-    SLICE_X144Y139       LUT4 (Prop_lut4_I2_O)        0.229     3.034 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_95/O
-                         net (fo=1, routed)           0.357     3.391    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_95_n_0
-    SLICE_X144Y140       CARRY4 (Prop_carry4_DI[2]_CO[3])
-                                                      0.298     3.689 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_60/CO[3]
-                         net (fo=1, routed)           0.000     3.689    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_60_n_0
-    SLICE_X144Y141       CARRY4 (Prop_carry4_CI_O[1])
-                                                      0.223     3.912 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_218/O[1]
-                         net (fo=2, routed)           0.609     4.521    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_218_n_6
-    SLICE_X142Y147       LUT3 (Prop_lut3_I1_O)        0.216     4.737 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_147/O
-                         net (fo=2, routed)           0.610     5.347    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_147_n_0
-    SLICE_X142Y142       LUT4 (Prop_lut4_I3_O)        0.097     5.444 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_151/O
-                         net (fo=1, routed)           0.000     5.444    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_151_n_0
-    SLICE_X142Y142       CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.481     5.925 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_111/O[3]
-                         net (fo=1, routed)           0.316     6.241    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/$7[11]
-    SLICE_X141Y142       LUT2 (Prop_lut2_I1_O)        0.222     6.463 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_77/O
-                         net (fo=1, routed)           0.000     6.463    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_77_n_0
-    SLICE_X141Y142       CARRY4 (Prop_carry4_S[3]_CO[3])
-                                                      0.299     6.762 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_57/CO[3]
-                         net (fo=1, routed)           0.000     6.762    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_57_n_0
-    SLICE_X141Y143       CARRY4 (Prop_carry4_CI_O[1])
-                                                      0.230     6.992 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_49/O[1]
-                         net (fo=1, routed)           0.558     7.550    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/$8[13]
-    SLICE_X138Y140       LUT2 (Prop_lut2_I1_O)        0.225     7.775 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_55/O
-                         net (fo=1, routed)           0.000     7.775    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_55_n_0
-    SLICE_X138Y140       CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.477     8.252 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_38/O[3]
-                         net (fo=4, routed)           0.529     8.781    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_38_n_4
-    SLICE_X136Y142       LUT2 (Prop_lut2_I0_O)        0.234     9.015 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[15]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_9/O
-                         net (fo=1, routed)           0.000     9.015    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[15]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_9_n_0
-    SLICE_X136Y142       CARRY4 (Prop_carry4_S[3]_CO[3])
-                                                      0.284     9.299 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[15]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_6/CO[3]
-                         net (fo=1, routed)           0.000     9.299    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[15]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_6_n_0
-    SLICE_X136Y143       CARRY4 (Prop_carry4_CI_CO[2])
-                                                      0.174     9.473 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_22/CO[2]
-                         net (fo=7, routed)           0.531    10.004    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_22_n_1
-    SLICE_X135Y147       LUT2 (Prop_lut2_I1_O)        0.223    10.227 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_6/O
-                         net (fo=1, routed)           0.000    10.227    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_6_n_0
-    SLICE_X135Y147       CARRY4 (Prop_carry4_S[1]_CO[1])
-                                                      0.367    10.594 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/clipped[60]_INST_0_i_1/CO[1]
-                         net (fo=22, routed)          0.609    11.203    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/$15
-    SLICE_X133Y146       LUT4 (Prop_lut4_I1_O)        0.249    11.452 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_4/O
-                         net (fo=1, routed)           0.000    11.452    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_4/regs_reg[35]_sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1[1]
-    SLICE_X133Y146       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.412    11.864 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_1/CO[3]
-                         net (fo=1, routed)           0.000    11.864    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_4/regs_reg[3]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_1_n_0
-    SLICE_X133Y147       CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.089    11.953 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_4/regs_reg[7]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_1/CO[3]
-                         net (fo=1, routed)           0.000    11.953    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_4/regs_reg[7]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_1_n_0
-    SLICE_X133Y148       CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.089    12.042 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_4/regs_reg[11]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_1/CO[3]
-                         net (fo=1, routed)           0.000    12.042    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_4/regs_reg[11]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_1_n_0
-    SLICE_X133Y149       CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.089    12.131 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_4/regs_reg[15]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_1/CO[3]
-                         net (fo=1, routed)           0.001    12.132    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[51]_sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1[0]
-    SLICE_X133Y150       CARRY4 (Prop_carry4_CI_O[3])
-                                                      0.234    12.366 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_4/regs_reg[19]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0_i_1/O[3]
-                         net (fo=1, routed)           0.456    12.822    sa/Shifter4/D[19]
-    SLICE_X132Y148       SRL16E                                       r  sa/Shifter4/regs_reg[19]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0/D
+    SLICE_X73Y125        FDRE (Prop_fdre_C_Q)         0.341     1.045 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/bout_reg[53]/Q
+                         net (fo=4, routed)           0.958     2.003    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/bout_reg_n_0_[53]
+    SLICE_X76Y126        LUT6 (Prop_lut6_I0_O)        0.097     2.100 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_150/O
+                         net (fo=4, routed)           0.000     2.100    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_150_n_0
+    SLICE_X76Y126        MUXF7 (Prop_muxf7_I0_O)      0.156     2.256 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_125/O
+                         net (fo=12, routed)          0.523     2.779    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[84]_4
+    SLICE_X77Y126        LUT6 (Prop_lut6_I2_O)        0.215     2.994 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_83/O
+                         net (fo=1, routed)           0.705     3.699    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_83_n_0
+    SLICE_X81Y124        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.285     3.984 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_52/CO[3]
+                         net (fo=1, routed)           0.007     3.991    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_52_n_0
+    SLICE_X81Y125        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.230     4.221 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_141/O[1]
+                         net (fo=2, routed)           0.563     4.784    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_141_n_6
+    SLICE_X83Y122        LUT3 (Prop_lut3_I1_O)        0.225     5.009 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_105/O
+                         net (fo=2, routed)           0.359     5.368    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_105_n_0
+    SLICE_X81Y122        CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.374     5.742 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_76/CO[3]
+                         net (fo=1, routed)           0.000     5.742    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_76_n_0
+    SLICE_X81Y123        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.230     5.972 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_58/O[1]
+                         net (fo=2, routed)           0.553     6.525    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/C[13]
+    SLICE_X78Y127        LUT2 (Prop_lut2_I0_O)        0.225     6.750 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_61/O
+                         net (fo=1, routed)           0.000     6.750    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_61_n_0
+    SLICE_X78Y127        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.412     7.162 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_49/CO[3]
+                         net (fo=1, routed)           0.000     7.162    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_49_n_0
+    SLICE_X78Y128        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.187     7.349 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_63/CO[0]
+                         net (fo=1, routed)           0.557     7.906    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_63_n_3
+    SLICE_X79Y124        LUT2 (Prop_lut2_I1_O)        0.279     8.185 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_50/O
+                         net (fo=1, routed)           0.000     8.185    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_50_n_0
+    SLICE_X79Y124        CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.342     8.527 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_37/CO[1]
+                         net (fo=1, routed)           0.396     8.923    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_37_n_2
+    SLICE_X80Y123        LUT2 (Prop_lut2_I1_O)        0.249     9.172 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_39/O
+                         net (fo=1, routed)           0.000     9.172    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_39_n_0
+    SLICE_X80Y123        CARRY4 (Prop_carry4_S[1]_CO[2])
+                                                      0.430     9.602 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_22/CO[2]
+                         net (fo=7, routed)           0.576    10.178    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_22_n_1
+    SLICE_X83Y126        LUT2 (Prop_lut2_I1_O)        0.223    10.401 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_6/O
+                         net (fo=1, routed)           0.000    10.401    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_6_n_0
+    SLICE_X83Y126        CARRY4 (Prop_carry4_S[1]_CO[1])
+                                                      0.367    10.768 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/clipped[56]_INST_0_i_1/CO[1]
+                         net (fo=22, routed)          0.504    11.272    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/$15
+    SLICE_X82Y124        LUT4 (Prop_lut4_I1_O)        0.249    11.521 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_4/O
+                         net (fo=1, routed)           0.000    11.521    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[163]_sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_5[1]
+    SLICE_X82Y124        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.412    11.933 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1/CO[3]
+                         net (fo=1, routed)           0.007    11.940    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[131]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1_n_0
+    SLICE_X82Y125        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.089    12.029 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[135]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.029    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[135]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1_n_0
+    SLICE_X82Y126        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.089    12.118 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[139]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.118    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[139]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1_n_0
+    SLICE_X82Y127        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.089    12.207 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[143]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.207    sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/CO[0]
+    SLICE_X82Y128        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.089    12.296 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_7/BoundedPE_0/regs_reg[147]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.296    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[183]_sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_5[0]
+    SLICE_X82Y129        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.089    12.385 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[151]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.385    sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[151]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1_n_0
+    SLICE_X82Y130        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.159    12.544 r  sa/SystolicDelay/SystolicDelay/Tile/Tile_6/BoundedPE_0/regs_reg[159]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4_i_1/O[0]
+                         net (fo=1, routed)           0.245    12.790    sa/Shifter0/D[24]
+    SLICE_X80Y129        SRL16E                                       r  sa/Shifter0/regs_reg[152]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       12.000    12.000 r  
                                                       0.000    12.000 r  clk (IN)
-                         net (fo=10254, unset)        0.669    12.669    sa/Shifter4/clk
-    SLICE_X132Y148       SRL16E                                       r  sa/Shifter4/regs_reg[19]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0/CLK
+                         net (fo=10261, unset)        0.669    12.669    sa/Shifter0/clk
+    SLICE_X80Y129        SRL16E                                       r  sa/Shifter0/regs_reg[152]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4/CLK
                          clock pessimism              0.000    12.669    
                          clock uncertainty           -0.035    12.633    
-    SLICE_X132Y148       SRL16E (Setup_srl16e_CLK_D)
-                                                     -0.184    12.449    sa/Shifter4/regs_reg[19]_srl2___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_0
+    SLICE_X80Y129        SRL16E (Setup_srl16e_CLK_D)
+                                                     -0.174    12.459    sa/Shifter0/regs_reg[152]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4
   -------------------------------------------------------------------
-                         required time                         12.449    
-                         arrival time                         -12.822    
+                         required time                         12.459    
+                         arrival time                         -12.790    
   -------------------------------------------------------------------
-                         slack                                 -0.372    
+                         slack                                 -0.330    
 
 
 
@@ -314,15 +318,15 @@ Slack (VIOLATED) :        -0.372ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.099ns  (arrival time - required time)
-  Source:                 sa/SystolicDelay/SystolicDelay/Shifter2/regs_reg[11]/C
+Slack (MET) :             0.088ns  (arrival time - required time)
+  Source:                 sa/Shifter3/regs_reg[44]_srl3___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1_srlopt/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
-  Destination:            sa/SystolicDelay/SystolicDelay/Shifter2/regs_reg[43]/D
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
+  Destination:            sa/Shifter3/regs_reg[44]_srl3___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1/D
+                            (rising edge-triggered cell SRL16E clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.196ns  (logic 0.141ns (71.991%)  route 0.055ns (28.009%))
+  Data Path Delay:        0.293ns  (logic 0.141ns (48.147%)  route 0.152ns (51.853%))
   Logic Levels:           0  
   Clock Path Skew:        0.022ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.432ns
@@ -333,25 +337,26 @@ Slack (MET) :             0.099ns  (arrival time - required time)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=10254, unset)        0.411     0.411    sa/SystolicDelay/SystolicDelay/Shifter2/clk
-    SLICE_X145Y211       FDRE                                         r  sa/SystolicDelay/SystolicDelay/Shifter2/regs_reg[11]/C
+                         net (fo=10261, unset)        0.411     0.411    sa/Shifter3/clk
+    SLICE_X83Y88         FDRE                                         r  sa/Shifter3/regs_reg[44]_srl3___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1_srlopt/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X145Y211       FDRE (Prop_fdre_C_Q)         0.141     0.552 r  sa/SystolicDelay/SystolicDelay/Shifter2/regs_reg[11]/Q
-                         net (fo=1, routed)           0.055     0.607    sa/SystolicDelay/SystolicDelay/Shifter2/p_0_in__0_9[43]
-    SLICE_X145Y211       FDRE                                         r  sa/SystolicDelay/SystolicDelay/Shifter2/regs_reg[43]/D
+    SLICE_X83Y88         FDRE (Prop_fdre_C_Q)         0.141     0.552 r  sa/Shifter3/regs_reg[44]_srl3___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1_srlopt/Q
+                         net (fo=1, routed)           0.152     0.704    sa/Shifter3/srlopt_n_5
+    SLICE_X84Y87         SRL16E                                       r  sa/Shifter3/regs_reg[44]_srl3___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=10254, unset)        0.432     0.432    sa/SystolicDelay/SystolicDelay/Shifter2/clk
-    SLICE_X145Y211       FDRE                                         r  sa/SystolicDelay/SystolicDelay/Shifter2/regs_reg[43]/C
+                         net (fo=10261, unset)        0.432     0.432    sa/Shifter3/clk
+    SLICE_X84Y87         SRL16E                                       r  sa/Shifter3/regs_reg[44]_srl3___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1/CLK
                          clock pessimism              0.000     0.432    
-    SLICE_X145Y211       FDRE (Hold_fdre_C_D)         0.075     0.507    sa/SystolicDelay/SystolicDelay/Shifter2/regs_reg[43]
+    SLICE_X84Y87         SRL16E (Hold_srl16e_CLK_D)
+                                                      0.183     0.615    sa/Shifter3/regs_reg[44]_srl3___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_1
   -------------------------------------------------------------------
-                         required time                         -0.507    
-                         arrival time                           0.607    
+                         required time                         -0.615    
+                         arrival time                           0.704    
   -------------------------------------------------------------------
-                         slack                                  0.099    
+                         slack                                  0.088    
 
 
 
@@ -365,9 +370,9 @@ Period(ns):         12.000
 Sources:            { clk }
 
 Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location        Pin
-Min Period        n/a     FDRE/C      n/a            1.000         12.000      11.000     SLICE_X116Y214  pipe_dense_a_reg[0]/C
-Low Pulse Width   Slow    SRL16E/CLK  n/a            0.770         6.000       5.230      SLICE_X136Y184  sa/Shifter0/regs_reg[128]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4/CLK
-High Pulse Width  Slow    SRL16E/CLK  n/a            0.770         6.000       5.230      SLICE_X136Y184  sa/Shifter0/regs_reg[128]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4/CLK
+Min Period        n/a     FDRE/C      n/a            1.000         12.000      11.000     SLICE_X134Y137  pipe_dense_a_reg[0]/C
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.770         6.000       5.230      SLICE_X80Y127   sa/Shifter0/regs_reg[128]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4/CLK
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.770         6.000       5.230      SLICE_X80Y127   sa/Shifter0/regs_reg[128]_srl6___sa_SystolicDelay_SystolicDelay_Shifter7_regs_reg_r_4/CLK
 
 
 

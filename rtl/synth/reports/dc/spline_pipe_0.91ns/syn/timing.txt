@@ -4,9 +4,9 @@ Report : timing
         -path full
         -delay max
         -max_paths 5
-Design : spline_pipe
+Design : PreloadedKanBoundedPEPipeMac
 Version: W-2024.09
-Date   : Mon Dec  7 00:04:03 2026
+Date   : Mon Dec  7 08:11:05 2026
 ****************************************
 
 Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
@@ -21,12 +21,13 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  spline_pipe        wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW02_mult_0
+  PreloadedKanBoundedPEPipeMac
                      wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW01_add_3
+  PreloadedKanBoundedPEPipeMac_DW02_mult_0
                      wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW01_add_2
+  PreloadedKanBoundedPEPipeMac_DW01_add_3
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  PreloadedKanBoundedPEPipeMac_DW01_add_2
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -39,7 +40,8 @@ Wire Load Model Mode: enclosed
   U699/Z (C12T28SOI_LL_MX41X7_P0)                         0.04       0.07 f
   U697/Z (C12T28SOI_LL_MUXI21X3_P0)                       0.02       0.09 r
   U696/Z (C12T28SOI_LL_IVX8_P0)                           0.02       0.11 f
-  mult_133/B[7] (spline_pipe_DW02_mult_0)                 0.00       0.11 f
+  mult_133/B[7] (PreloadedKanBoundedPEPipeMac_DW02_mult_0)
+                                                          0.00       0.11 f
   mult_133/U11/Z (C12T28SOI_LL_IVX25_P0)                  0.01       0.12 r
   mult_133/U32/Z (C12T28SOI_LL_NOR2X7_P0)                 0.01       0.13 f
   mult_133/U16/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.14 r
@@ -52,14 +54,20 @@ Wire Load Model Mode: enclosed
   mult_133/S2_6_1/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.37 f
   mult_133/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)                0.05       0.41 r
   mult_133/S14_7_0/S0 (C12T28SOI_LLS1_FA1X8_P0)           0.03       0.44 f
-  mult_133/FS_1/A[5] (spline_pipe_DW01_add_5)             0.00       0.44 f
-  mult_133/FS_1/SUM[5] (spline_pipe_DW01_add_5)           0.00       0.44 f
-  mult_133/PRODUCT[7] (spline_pipe_DW02_mult_0)           0.00       0.44 f
-  add_2_root_add_140/A[7] (spline_pipe_DW01_add_3)        0.00       0.44 f
+  mult_133/FS_1/A[5] (PreloadedKanBoundedPEPipeMac_DW01_add_5)
+                                                          0.00       0.44 f
+  mult_133/FS_1/SUM[5] (PreloadedKanBoundedPEPipeMac_DW01_add_5)
+                                                          0.00       0.44 f
+  mult_133/PRODUCT[7] (PreloadedKanBoundedPEPipeMac_DW02_mult_0)
+                                                          0.00       0.44 f
+  add_2_root_add_140/A[7] (PreloadedKanBoundedPEPipeMac_DW01_add_3)
+                                                          0.00       0.44 f
   add_2_root_add_140/U2/Z (C12T28SOI_LLS_XOR2X6_P0)       0.02       0.46 f
   add_2_root_add_140/U3/Z (C12T28SOI_LLS_XOR2X6_P0)       0.02       0.49 f
-  add_2_root_add_140/SUM[7] (spline_pipe_DW01_add_3)      0.00       0.49 f
-  add_0_root_add_140/A[7] (spline_pipe_DW01_add_2)        0.00       0.49 f
+  add_2_root_add_140/SUM[7] (PreloadedKanBoundedPEPipeMac_DW01_add_3)
+                                                          0.00       0.49 f
+  add_0_root_add_140/A[7] (PreloadedKanBoundedPEPipeMac_DW01_add_2)
+                                                          0.00       0.49 f
   add_0_root_add_140/U1_7/CO (C12T28SOI_LL_FA1X8_P0)      0.04       0.52 f
   add_0_root_add_140/U1_8/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.55 f
   add_0_root_add_140/U1_9/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.59 f
@@ -72,7 +80,8 @@ Wire Load Model Mode: enclosed
   add_0_root_add_140/U1_16/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.81 f
   add_0_root_add_140/U1_17/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.84 f
   add_0_root_add_140/U1_18/Z (C12T28SOI_LL_XOR3X8_P0)     0.04       0.88 r
-  add_0_root_add_140/SUM[18] (spline_pipe_DW01_add_2)     0.00       0.88 r
+  add_0_root_add_140/SUM[18] (PreloadedKanBoundedPEPipeMac_DW01_add_2)
+                                                          0.00       0.88 r
   U503/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.90 r
   phi_reg_reg[18]/D (C12T28SOI_LL_DFPQNX8_P0)             0.00       0.90 r
   data arrival time                                                  0.90
@@ -98,8 +107,9 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  spline_pipe        wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW01_add_9
+  PreloadedKanBoundedPEPipeMac
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  PreloadedKanBoundedPEPipeMac_DW01_add_9
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -133,7 +143,8 @@ Wire Load Model Mode: enclosed
   U448/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.39 r
   U484/Z (C12T28SOI_LL_IVX4_P0)                           0.04       0.43 f
   U451/Z (C12T28SOI_LL_AO222X8_P0)                        0.05       0.48 f
-  add_145/B[11] (spline_pipe_DW01_add_9)                  0.00       0.48 f
+  add_145/B[11] (PreloadedKanBoundedPEPipeMac_DW01_add_9)
+                                                          0.00       0.48 f
   add_145/U110/Z (C12T28SOI_LL_OR2X8_P0)                  0.03       0.51 f
   add_145/U16/Z (C12T28SOI_LL_IVX4_P0)                    0.02       0.52 r
   add_145/U67/Z (C12T28SOI_LL_OAI12X6_P0)                 0.01       0.54 f
@@ -164,7 +175,8 @@ Wire Load Model Mode: enclosed
   add_145/U171/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.85 r
   add_145/U169/Z (C12T28SOI_LL_OAI12X6_P0)                0.01       0.86 f
   add_145/U167/Z (C12T28SOI_LLS_XNOR2X6_P0)               0.02       0.88 f
-  add_145/SUM[31] (spline_pipe_DW01_add_9)                0.00       0.88 f
+  add_145/SUM[31] (PreloadedKanBoundedPEPipeMac_DW01_add_9)
+                                                          0.00       0.88 f
   U729/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.89 f
   cout_reg[31]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.89 f
   data arrival time                                                  0.89
@@ -190,8 +202,9 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  spline_pipe        wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW01_add_9
+  PreloadedKanBoundedPEPipeMac
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  PreloadedKanBoundedPEPipeMac_DW01_add_9
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -225,7 +238,8 @@ Wire Load Model Mode: enclosed
   U448/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.39 r
   U484/Z (C12T28SOI_LL_IVX4_P0)                           0.04       0.43 f
   U451/Z (C12T28SOI_LL_AO222X8_P0)                        0.05       0.48 f
-  add_145/B[11] (spline_pipe_DW01_add_9)                  0.00       0.48 f
+  add_145/B[11] (PreloadedKanBoundedPEPipeMac_DW01_add_9)
+                                                          0.00       0.48 f
   add_145/U110/Z (C12T28SOI_LL_OR2X8_P0)                  0.03       0.51 f
   add_145/U16/Z (C12T28SOI_LL_IVX4_P0)                    0.02       0.52 r
   add_145/U67/Z (C12T28SOI_LL_OAI12X6_P0)                 0.01       0.54 f
@@ -254,7 +268,8 @@ Wire Load Model Mode: enclosed
   add_145/U50/Z (C12T28SOI_LL_NOR2AX6_P0)                 0.02       0.82 r
   add_145/U101/Z (C12T28SOI_LL_OAI12X6_P0)                0.02       0.84 f
   add_145/U172/Z (C12T28SOI_LLS_XNOR2X6_P0)               0.02       0.86 f
-  add_145/SUM[30] (spline_pipe_DW01_add_9)                0.00       0.86 f
+  add_145/SUM[30] (PreloadedKanBoundedPEPipeMac_DW01_add_9)
+                                                          0.00       0.86 f
   U742/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.88 f
   cout_reg[30]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.88 f
   data arrival time                                                  0.88
@@ -280,12 +295,13 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  spline_pipe        wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW02_mult_0
+  PreloadedKanBoundedPEPipeMac
                      wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW01_add_3
+  PreloadedKanBoundedPEPipeMac_DW02_mult_0
                      wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW01_add_2
+  PreloadedKanBoundedPEPipeMac_DW01_add_3
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  PreloadedKanBoundedPEPipeMac_DW01_add_2
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -298,7 +314,8 @@ Wire Load Model Mode: enclosed
   U699/Z (C12T28SOI_LL_MX41X7_P0)                         0.04       0.07 f
   U697/Z (C12T28SOI_LL_MUXI21X3_P0)                       0.02       0.09 r
   U696/Z (C12T28SOI_LL_IVX8_P0)                           0.02       0.11 f
-  mult_133/B[7] (spline_pipe_DW02_mult_0)                 0.00       0.11 f
+  mult_133/B[7] (PreloadedKanBoundedPEPipeMac_DW02_mult_0)
+                                                          0.00       0.11 f
   mult_133/U11/Z (C12T28SOI_LL_IVX25_P0)                  0.01       0.12 r
   mult_133/U32/Z (C12T28SOI_LL_NOR2X7_P0)                 0.01       0.13 f
   mult_133/U16/Z (C12T28SOI_LL_IVX8_P0)                   0.01       0.14 r
@@ -311,14 +328,20 @@ Wire Load Model Mode: enclosed
   mult_133/S2_6_1/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.37 f
   mult_133/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)                0.05       0.41 r
   mult_133/S14_7_0/S0 (C12T28SOI_LLS1_FA1X8_P0)           0.03       0.44 f
-  mult_133/FS_1/A[5] (spline_pipe_DW01_add_5)             0.00       0.44 f
-  mult_133/FS_1/SUM[5] (spline_pipe_DW01_add_5)           0.00       0.44 f
-  mult_133/PRODUCT[7] (spline_pipe_DW02_mult_0)           0.00       0.44 f
-  add_2_root_add_140/A[7] (spline_pipe_DW01_add_3)        0.00       0.44 f
+  mult_133/FS_1/A[5] (PreloadedKanBoundedPEPipeMac_DW01_add_5)
+                                                          0.00       0.44 f
+  mult_133/FS_1/SUM[5] (PreloadedKanBoundedPEPipeMac_DW01_add_5)
+                                                          0.00       0.44 f
+  mult_133/PRODUCT[7] (PreloadedKanBoundedPEPipeMac_DW02_mult_0)
+                                                          0.00       0.44 f
+  add_2_root_add_140/A[7] (PreloadedKanBoundedPEPipeMac_DW01_add_3)
+                                                          0.00       0.44 f
   add_2_root_add_140/U2/Z (C12T28SOI_LLS_XOR2X6_P0)       0.02       0.46 f
   add_2_root_add_140/U3/Z (C12T28SOI_LLS_XOR2X6_P0)       0.02       0.49 f
-  add_2_root_add_140/SUM[7] (spline_pipe_DW01_add_3)      0.00       0.49 f
-  add_0_root_add_140/A[7] (spline_pipe_DW01_add_2)        0.00       0.49 f
+  add_2_root_add_140/SUM[7] (PreloadedKanBoundedPEPipeMac_DW01_add_3)
+                                                          0.00       0.49 f
+  add_0_root_add_140/A[7] (PreloadedKanBoundedPEPipeMac_DW01_add_2)
+                                                          0.00       0.49 f
   add_0_root_add_140/U1_7/CO (C12T28SOI_LL_FA1X8_P0)      0.04       0.52 f
   add_0_root_add_140/U1_8/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.55 f
   add_0_root_add_140/U1_9/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.59 f
@@ -330,7 +353,8 @@ Wire Load Model Mode: enclosed
   add_0_root_add_140/U1_15/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.78 f
   add_0_root_add_140/U1_16/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.81 f
   add_0_root_add_140/U1_17/S0 (C12T28SOI_LL_FA1X8_P0)     0.04       0.85 r
-  add_0_root_add_140/SUM[17] (spline_pipe_DW01_add_2)     0.00       0.85 r
+  add_0_root_add_140/SUM[17] (PreloadedKanBoundedPEPipeMac_DW01_add_2)
+                                                          0.00       0.85 r
   U504/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.87 r
   phi_reg_reg[17]/D (C12T28SOI_LL_DFPQNX8_P0)             0.00       0.87 r
   data arrival time                                                  0.87
@@ -356,8 +380,9 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  spline_pipe        wl_zero               C28SOI_SC_12_CORE_LL
-  spline_pipe_DW01_add_9
+  PreloadedKanBoundedPEPipeMac
+                     wl_zero               C28SOI_SC_12_CORE_LL
+  PreloadedKanBoundedPEPipeMac_DW01_add_9
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -391,7 +416,8 @@ Wire Load Model Mode: enclosed
   U448/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.39 r
   U484/Z (C12T28SOI_LL_IVX4_P0)                           0.04       0.43 f
   U451/Z (C12T28SOI_LL_AO222X8_P0)                        0.05       0.48 f
-  add_145/B[11] (spline_pipe_DW01_add_9)                  0.00       0.48 f
+  add_145/B[11] (PreloadedKanBoundedPEPipeMac_DW01_add_9)
+                                                          0.00       0.48 f
   add_145/U110/Z (C12T28SOI_LL_OR2X8_P0)                  0.03       0.51 f
   add_145/U16/Z (C12T28SOI_LL_IVX4_P0)                    0.02       0.52 r
   add_145/U67/Z (C12T28SOI_LL_OAI12X6_P0)                 0.01       0.54 f
@@ -419,7 +445,8 @@ Wire Load Model Mode: enclosed
   add_145/U51/Z (C12T28SOI_LL_AND2X8_P0)                  0.02       0.80 f
   add_145/U50/Z (C12T28SOI_LL_NOR2AX6_P0)                 0.02       0.82 r
   add_145/U177/Z (C12T28SOI_LLS_XNOR2X6_P0)               0.02       0.84 r
-  add_145/SUM[29] (spline_pipe_DW01_add_9)                0.00       0.84 r
+  add_145/SUM[29] (PreloadedKanBoundedPEPipeMac_DW01_add_9)
+                                                          0.00       0.84 r
   U750/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.86 r
   cout_reg[29]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.86 r
   data arrival time                                                  0.86

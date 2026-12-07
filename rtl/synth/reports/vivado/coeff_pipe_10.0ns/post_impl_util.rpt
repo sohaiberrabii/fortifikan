@@ -1,10 +1,10 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date         : Mon Dec  7 00:17:14 2026
+| Date         : Mon Dec  7 08:09:03 2026
 | Host         : taran-cao2.irisa.fr running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_utilization -file post_impl_util.rpt
-| Design       : coeff_pipe
+| Design       : BoundedPEPipeMac
 | Device       : xc7a200tfbg484-3
 | Speed File   : -3
 | Design State : Physopt postRoute
@@ -32,8 +32,8 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs              |  657 |     0 |        800 |    133800 |  0.49 |
-|   LUT as Logic          |  657 |     0 |        800 |    133800 |  0.49 |
+| Slice LUTs              |  625 |     0 |        800 |    133800 |  0.47 |
+|   LUT as Logic          |  625 |     0 |        800 |    133800 |  0.47 |
 |   LUT as Memory         |    0 |     0 |          0 |     46200 |  0.00 |
 | Slice Registers         |  179 |     0 |       1600 |    267600 |  0.07 |
 |   Register as Flip Flop |  179 |     0 |       1600 |    267600 |  0.07 |
@@ -69,13 +69,13 @@ Table of Contents
 +--------------------------------------------+------+-------+------------+-----------+-------+
 |                  Site Type                 | Used | Fixed | Prohibited | Available | Util% |
 +--------------------------------------------+------+-------+------------+-----------+-------+
-| Slice                                      |  229 |     0 |        200 |     33450 |  0.68 |
-|   SLICEL                                   |  143 |     0 |            |           |       |
-|   SLICEM                                   |   86 |     0 |            |           |       |
-| LUT as Logic                               |  657 |     0 |        800 |    133800 |  0.49 |
+| Slice                                      |  207 |     0 |        200 |     33450 |  0.62 |
+|   SLICEL                                   |  114 |     0 |            |           |       |
+|   SLICEM                                   |   93 |     0 |            |           |       |
+| LUT as Logic                               |  625 |     0 |        800 |    133800 |  0.47 |
 |   using O5 output only                     |    0 |       |            |           |       |
-|   using O6 output only                     |  466 |       |            |           |       |
-|   using O5 and O6                          |  191 |       |            |           |       |
+|   using O6 output only                     |  420 |       |            |           |       |
+|   using O5 and O6                          |  205 |       |            |           |       |
 | LUT as Memory                              |    0 |     0 |          0 |     46200 |  0.00 |
 |   LUT as Distributed RAM                   |    0 |     0 |            |           |       |
 |     using O5 output only                   |    0 |       |            |           |       |
@@ -88,8 +88,8 @@ Table of Contents
 | Slice Registers                            |  179 |     0 |       1600 |    267600 |  0.07 |
 |   Register driven from within the Slice    |   71 |       |            |           |       |
 |   Register driven from outside the Slice   |  108 |       |            |           |       |
-|     LUT in front of the register is unused |   60 |       |            |           |       |
-|     LUT in front of the register is used   |   48 |       |            |           |       |
+|     LUT in front of the register is unused |   51 |       |            |           |       |
+|     LUT in front of the register is used   |   57 |       |            |           |       |
 | Unique Control Sets                        |    2 |       |        200 |     33450 | <0.01 |
 +--------------------------------------------+------+-------+------------+-----------+-------+
 * * Note: Available Control Sets calculated as Slice * 1, Review the Control Sets Report for more information regarding control sets.
@@ -183,13 +183,13 @@ Table of Contents
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| LUT6     |  325 |                 LUT |
+| LUT6     |  251 |                 LUT |
+| LUT4     |  194 |                 LUT |
 | FDRE     |  179 |        Flop & Latch |
-| LUT4     |  177 |                 LUT |
-| LUT2     |  176 |                 LUT |
-| CARRY4   |  113 |          CarryLogic |
-| LUT3     |   97 |                 LUT |
-| LUT5     |   63 |                 LUT |
+| LUT2     |  167 |                 LUT |
+| LUT3     |  117 |                 LUT |
+| CARRY4   |  105 |          CarryLogic |
+| LUT5     |   91 |                 LUT |
 | MUXF7    |   32 |               MuxFx |
 | LUT1     |   10 |                 LUT |
 +----------+------+---------------------+

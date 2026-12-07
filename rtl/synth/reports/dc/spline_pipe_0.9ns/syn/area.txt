@@ -1,9 +1,9 @@
  
 ****************************************
 Report : area
-Design : spline_pipe
+Design : PreloadedKanBoundedPEPipeMac
 Version: W-2024.09
-Date   : Mon Dec  7 00:04:48 2026
+Date   : Mon Dec  7 08:09:58 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -36,21 +36,21 @@ Hierarchical area distribution
                                   ------------------  ---------------------------- 
 Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
                                   Total      Total    national   national   boxes   Design
---------------------------------  ---------  -------  ---------  ---------  ------  -----------------------
-spline_pipe                       2101.8528    100.0   545.9040   436.3968  0.0000  spline_pipe
-add_0_root_add_140                  50.2656      2.4    50.2656     0.0000  0.0000  spline_pipe_DW01_add_2
-add_145                            152.2656      7.2   152.2656     0.0000  0.0000  spline_pipe_DW01_add_9
-add_1_root_add_140                  45.8592      2.2    45.8592     0.0000  0.0000  spline_pipe_DW01_add_4
-add_2_root_add_140                  45.2064      2.2    45.2064     0.0000  0.0000  spline_pipe_DW01_add_3
-mult_133                           205.6320      9.8   178.2144     0.0000  0.0000  spline_pipe_DW02_mult_0
-mult_133/FS_1                       27.4176      1.3    27.4176     0.0000  0.0000  spline_pipe_DW01_add_5
-mult_135                           207.1008      9.9   180.3360     0.0000  0.0000  spline_pipe_DW02_mult_1
-mult_135/FS_1                       26.7648      1.3    26.7648     0.0000  0.0000  spline_pipe_DW01_add_6
-mult_137                           206.6112      9.8   179.1936     0.0000  0.0000  spline_pipe_DW02_mult_2
-mult_137/FS_1                       27.4176      1.3    27.4176     0.0000  0.0000  spline_pipe_DW01_add_7
-mult_139                           206.6112      9.8   179.8464     0.0000  0.0000  spline_pipe_DW02_mult_3
-mult_139/FS_1                       26.7648      1.3    26.7648     0.0000  0.0000  spline_pipe_DW01_add_8
---------------------------------  ---------  -------  ---------  ---------  ------  -----------------------
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------------------
+PreloadedKanBoundedPEPipeMac      2101.8528    100.0   545.9040   436.3968  0.0000  PreloadedKanBoundedPEPipeMac
+add_0_root_add_140                  50.2656      2.4    50.2656     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW01_add_2
+add_145                            152.2656      7.2   152.2656     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW01_add_9
+add_1_root_add_140                  45.8592      2.2    45.8592     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW01_add_4
+add_2_root_add_140                  45.2064      2.2    45.2064     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW01_add_3
+mult_133                           205.6320      9.8   178.2144     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW02_mult_0
+mult_133/FS_1                       27.4176      1.3    27.4176     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW01_add_5
+mult_135                           207.1008      9.9   180.3360     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW02_mult_1
+mult_135/FS_1                       26.7648      1.3    26.7648     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW01_add_6
+mult_137                           206.6112      9.8   179.1936     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW02_mult_2
+mult_137/FS_1                       27.4176      1.3    27.4176     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW01_add_7
+mult_139                           206.6112      9.8   179.8464     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW02_mult_3
+mult_139/FS_1                       26.7648      1.3    26.7648     0.0000  0.0000  PreloadedKanBoundedPEPipeMac_DW01_add_8
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------------------
 Total                                                 1665.4560   436.3968  0.0000
 
 1

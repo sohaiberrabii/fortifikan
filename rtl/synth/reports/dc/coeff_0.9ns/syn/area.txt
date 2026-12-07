@@ -1,9 +1,9 @@
  
 ****************************************
 Report : area
-Design : coeff
+Design : BoundedPE
 Version: W-2024.09
-Date   : Mon Dec  7 00:06:03 2026
+Date   : Mon Dec  7 08:12:02 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -11,22 +11,22 @@ Library(s) Used:
 
     C28SOI_SC_12_CORE_LL (File: /opt/PDK/st28fdsoi/C28SOI_SC_12_CORE_LL/5.1-05/libs/C28SOI_SC_12_CORE_LL_tt28_1.00V_0.00V_0.00V_0.00V_25C.db)
 
-Number of ports:                         1024
-Number of nets:                          5175
-Number of cells:                         4323
-Number of combinational cells:           4141
+Number of ports:                         1128
+Number of nets:                          5338
+Number of cells:                         4387
+Number of combinational cells:           4204
 Number of sequential cells:               140
 Number of macros/black boxes:               0
-Number of buf/inv:                       1115
-Number of references:                     117
+Number of buf/inv:                       1148
+Number of references:                      43
 
-Combinational area:               3268.569639
-Buf/Inv area:                      422.361610
-Noncombinational area:             328.195204
+Combinational area:               3260.572842
+Buf/Inv area:                      431.174411
+Noncombinational area:             323.299206
 Macro/Black Box area:                0.000000
 Net Interconnect area:      undefined  (Wire load has zero net area)
 
-Total cell area:                  3596.764843
+Total cell area:                  3583.872047
 Total area:                 undefined
 
 Hierarchical area distribution
@@ -36,25 +36,26 @@ Hierarchical area distribution
                                   ------------------  ---------------------------- 
 Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
                                   Total      Total    national   national   boxes   Design
---------------------------------  ---------  -------  ---------  ---------  ------  -----------------
-coeff                             3596.7648    100.0  1090.3392   328.1952  0.0000  coeff
-add_0_root_add_170                 105.2640      2.9   105.2640     0.0000  0.0000  coeff_DW01_add_14
-add_146                            254.4288      7.1   254.4288     0.0000  0.0000  coeff_DW01_add_52
-add_1_root_add_170                 147.0432      4.1   147.0432     0.0000  0.0000  coeff_DW01_add_41
-add_2_root_add_170                 104.1216      2.9   104.1216     0.0000  0.0000  coeff_DW01_add_13
-mult_163                           331.2960      9.2   285.6000     0.0000  0.0000  coeff_DW02_mult_0
-mult_163/FS_1                       45.6960      1.3    45.6960     0.0000  0.0000  coeff_DW01_add_29
-mult_165                           336.5184      9.4   299.1456     0.0000  0.0000  coeff_DW02_mult_1
-mult_165/FS_1                       37.3728      1.0    37.3728     0.0000  0.0000  coeff_DW01_add_30
-mult_167                           317.2608      8.8   267.8112     0.0000  0.0000  coeff_DW02_mult_2
-mult_167/FS_1                       49.4496      1.4    49.4496     0.0000  0.0000  coeff_DW01_add_49
-mult_169                           325.2576      9.0   268.9536     0.0000  0.0000  coeff_DW02_mult_3
-mult_169/FS_1                       56.3040      1.6    56.3040     0.0000  0.0000  coeff_DW01_add_50
-mult_200                           124.5216      3.5    75.2352     0.0000  0.0000  coeff_DW02_mult_5
-mult_200/FS_1                       49.2864      1.4    49.2864     0.0000  0.0000  coeff_DW01_add_47
-mult_203                           132.5184      3.7    81.9264     0.0000  0.0000  coeff_DW02_mult_4
-mult_203/FS_1                       50.5920      1.4    50.5920     0.0000  0.0000  coeff_DW01_add_31
---------------------------------  ---------  -------  ---------  ---------  ------  -----------------
-Total                                                 3268.5696   328.1952  0.0000
+--------------------------------  ---------  -------  ---------  ---------  ------  -----------------------------------
+BoundedPE                         3583.8720    100.0   450.4320   323.2992  0.0000  BoundedPE
+add_0_root_add_133                 116.1984      3.2   116.1984     0.0000  0.0000  BoundedPE_DW01_add_10
+add_134                            252.3072      7.0   252.3072     0.0000  0.0000  BoundedPE_DW01_add_29
+add_1_root_add_133                 138.5568      3.9   138.5568     0.0000  0.0000  BoundedPE_DW01_add_48
+add_2_root_add_133                 131.7024      3.7   131.7024     0.0000  0.0000  BoundedPE_DW01_add_20
+bound_checker                      898.2528     25.1   663.0816     0.0000  0.0000  BoundedPE.bound_checker
+bound_checker/mult_333             121.4208      3.4    81.9264     0.0000  0.0000  BoundedPE.bound_checker_DW02_mult_0
+bound_checker/mult_333/FS_1         39.4944      1.1    39.4944     0.0000  0.0000  BoundedPE.bound_checker_DW01_add_14
+bound_checker/mult_336             113.7504      3.2    73.6032     0.0000  0.0000  BoundedPE.bound_checker_DW02_mult_1
+bound_checker/mult_336/FS_1         40.1472      1.1    40.1472     0.0000  0.0000  BoundedPE.bound_checker_DW01_add_13
+mult_126                           326.8896      9.1   276.1344     0.0000  0.0000  BoundedPE_DW02_mult_0
+mult_126/FS_1                       50.7552      1.4    50.7552     0.0000  0.0000  BoundedPE_DW01_add_22
+mult_128                           324.6048      9.1   286.2528     0.0000  0.0000  BoundedPE_DW02_mult_1
+mult_128/FS_1                       38.3520      1.1    38.3520     0.0000  0.0000  BoundedPE_DW01_add_23
+mult_130                           312.5280      8.7   265.3632     0.0000  0.0000  BoundedPE_DW02_mult_2
+mult_130/FS_1                       47.1648      1.3    47.1648     0.0000  0.0000  BoundedPE_DW01_add_45
+mult_132                           309.1008      8.6   264.7104     0.0000  0.0000  BoundedPE_DW02_mult_3
+mult_132/FS_1                       44.3904      1.2    44.3904     0.0000  0.0000  BoundedPE_DW01_add_46
+--------------------------------  ---------  -------  ---------  ---------  ------  -----------------------------------
+Total                                                 3260.5728   323.2992  0.0000
 
 1

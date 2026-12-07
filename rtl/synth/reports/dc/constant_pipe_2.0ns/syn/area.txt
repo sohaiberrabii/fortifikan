@@ -1,9 +1,9 @@
  
 ****************************************
 Report : area
-Design : constant_pipe
+Design : ConstBoundedPEPipeMac
 Version: W-2024.09
-Date   : Mon Dec  7 00:03:35 2026
+Date   : Mon Dec  7 08:11:38 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -36,21 +36,21 @@ Hierarchical area distribution
                                   ------------------  ---------------------------- 
 Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
                                   Total      Total    national   national   boxes   Design
---------------------------------  ---------  -------  ---------  ---------  ------  -------------------------
-constant_pipe                     1785.7344    100.0   387.7632   363.2832  0.0000  constant_pipe
-add_0_root_add_124                  48.7968      2.7    48.7968     0.0000  0.0000  constant_pipe_DW01_add_1
-add_127                             82.7424      4.6    82.7424     0.0000  0.0000  constant_pipe_DW01_add_0
-add_1_root_add_124                  46.1856      2.6    46.1856     0.0000  0.0000  constant_pipe_DW01_add_3
-add_2_root_add_124                  43.5744      2.4    43.5744     0.0000  0.0000  constant_pipe_DW01_add_2
-mult_117                           203.3472     11.4   176.9088     0.0000  0.0000  constant_pipe_DW02_mult_0
-mult_117/FS_1                       26.4384      1.5    26.4384     0.0000  0.0000  constant_pipe_DW01_add_4
-mult_119                           203.3472     11.4   176.9088     0.0000  0.0000  constant_pipe_DW02_mult_1
-mult_119/FS_1                       26.4384      1.5    26.4384     0.0000  0.0000  constant_pipe_DW01_add_5
-mult_121                           203.3472     11.4   176.9088     0.0000  0.0000  constant_pipe_DW02_mult_2
-mult_121/FS_1                       26.4384      1.5    26.4384     0.0000  0.0000  constant_pipe_DW01_add_6
-mult_123                           203.3472     11.4   176.9088     0.0000  0.0000  constant_pipe_DW02_mult_3
-mult_123/FS_1                       26.4384      1.5    26.4384     0.0000  0.0000  constant_pipe_DW01_add_7
---------------------------------  ---------  -------  ---------  ---------  ------  -------------------------
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------------------------------
+ConstBoundedPEPipeMac             1785.7344    100.0   387.7632   363.2832  0.0000  ConstBoundedPEPipeMac
+add_0_root_add_124                  48.7968      2.7    48.7968     0.0000  0.0000  ConstBoundedPEPipeMac_DW01_add_1
+add_127                             82.7424      4.6    82.7424     0.0000  0.0000  ConstBoundedPEPipeMac_DW01_add_0
+add_1_root_add_124                  46.1856      2.6    46.1856     0.0000  0.0000  ConstBoundedPEPipeMac_DW01_add_3
+add_2_root_add_124                  43.5744      2.4    43.5744     0.0000  0.0000  ConstBoundedPEPipeMac_DW01_add_2
+mult_117                           203.3472     11.4   176.9088     0.0000  0.0000  ConstBoundedPEPipeMac_DW02_mult_0
+mult_117/FS_1                       26.4384      1.5    26.4384     0.0000  0.0000  ConstBoundedPEPipeMac_DW01_add_4
+mult_119                           203.3472     11.4   176.9088     0.0000  0.0000  ConstBoundedPEPipeMac_DW02_mult_1
+mult_119/FS_1                       26.4384      1.5    26.4384     0.0000  0.0000  ConstBoundedPEPipeMac_DW01_add_5
+mult_121                           203.3472     11.4   176.9088     0.0000  0.0000  ConstBoundedPEPipeMac_DW02_mult_2
+mult_121/FS_1                       26.4384      1.5    26.4384     0.0000  0.0000  ConstBoundedPEPipeMac_DW01_add_6
+mult_123                           203.3472     11.4   176.9088     0.0000  0.0000  ConstBoundedPEPipeMac_DW02_mult_3
+mult_123/FS_1                       26.4384      1.5    26.4384     0.0000  0.0000  ConstBoundedPEPipeMac_DW01_add_7
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------------------------------
 Total                                                 1422.4512   363.2832  0.0000
 
 1

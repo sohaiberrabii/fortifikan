@@ -1,9 +1,9 @@
  
 ****************************************
 Report : area
-Design : pe
+Design : PE
 Version: W-2024.09
-Date   : Mon Dec  7 00:05:10 2026
+Date   : Mon Dec  7 08:08:11 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -37,22 +37,22 @@ Hierarchical area distribution
 Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
                                   Total      Total    national   national   boxes   Design
 --------------------------------  ---------  -------  ---------  ---------  ------  -----------------------
-pe                                2377.9872    100.0   184.0896   319.8720  0.0000  pe
-adder                              183.7632      7.7     0.0000     0.0000  0.0000  pe.adder
-adder/add_273                      183.7632      7.7   183.7632     0.0000  0.0000  pe.adder_DW01_add_1
-idx_mux                            234.6816      9.9   234.6816     0.0000  0.0000  pe.idx_mux
-simd_mac                          1455.5808     61.2     0.0000     0.0000  0.0000  pe.simd_mac
-simd_mac/add_0_root_add_384        125.5008      5.3   125.5008     0.0000  0.0000  pe.simd_mac_DW01_add_23
-simd_mac/add_1_root_add_384        107.8752      4.5   107.8752     0.0000  0.0000  pe.simd_mac_DW01_add_29
-simd_mac/add_2_root_add_384        117.0144      4.9   117.0144     0.0000  0.0000  pe.simd_mac_DW01_add_22
-simd_mac/mult_379                  282.0096     11.9   234.6816     0.0000  0.0000  pe.simd_mac_DW02_mult_2
-simd_mac/mult_379/FS_1              47.3280      2.0    47.3280     0.0000  0.0000  pe.simd_mac_DW01_add_36
-simd_mac/mult_381                  286.9056     12.1   244.9632     0.0000  0.0000  pe.simd_mac_DW02_mult_1
-simd_mac/mult_381/FS_1              41.9424      1.8    41.9424     0.0000  0.0000  pe.simd_mac_DW01_add_20
-simd_mac/mult_383                  250.0224     10.5   207.4272     0.0000  0.0000  pe.simd_mac_DW02_mult_0
-simd_mac/mult_383/FS_1              42.5952      1.8    42.5952     0.0000  0.0000  pe.simd_mac_DW01_add_26
-simd_mac/mult_385                  286.2528     12.0   233.8656     0.0000  0.0000  pe.simd_mac_DW02_mult_3
-simd_mac/mult_385/FS_1              52.3872      2.2    52.3872     0.0000  0.0000  pe.simd_mac_DW01_add_30
+PE                                2377.9872    100.0   184.0896   319.8720  0.0000  PE
+adder                              183.7632      7.7     0.0000     0.0000  0.0000  PE.adder
+adder/add_273                      183.7632      7.7   183.7632     0.0000  0.0000  PE.adder_DW01_add_1
+idx_mux                            234.6816      9.9   234.6816     0.0000  0.0000  PE.idx_mux
+simd_mac                          1455.5808     61.2     0.0000     0.0000  0.0000  PE.simd_mac
+simd_mac/add_0_root_add_384        125.5008      5.3   125.5008     0.0000  0.0000  PE.simd_mac_DW01_add_23
+simd_mac/add_1_root_add_384        107.8752      4.5   107.8752     0.0000  0.0000  PE.simd_mac_DW01_add_29
+simd_mac/add_2_root_add_384        117.0144      4.9   117.0144     0.0000  0.0000  PE.simd_mac_DW01_add_22
+simd_mac/mult_379                  282.0096     11.9   234.6816     0.0000  0.0000  PE.simd_mac_DW02_mult_2
+simd_mac/mult_379/FS_1              47.3280      2.0    47.3280     0.0000  0.0000  PE.simd_mac_DW01_add_36
+simd_mac/mult_381                  286.9056     12.1   244.9632     0.0000  0.0000  PE.simd_mac_DW02_mult_1
+simd_mac/mult_381/FS_1              41.9424      1.8    41.9424     0.0000  0.0000  PE.simd_mac_DW01_add_20
+simd_mac/mult_383                  250.0224     10.5   207.4272     0.0000  0.0000  PE.simd_mac_DW02_mult_0
+simd_mac/mult_383/FS_1              42.5952      1.8    42.5952     0.0000  0.0000  PE.simd_mac_DW01_add_26
+simd_mac/mult_385                  286.2528     12.0   233.8656     0.0000  0.0000  PE.simd_mac_DW02_mult_3
+simd_mac/mult_385/FS_1              52.3872      2.2    52.3872     0.0000  0.0000  PE.simd_mac_DW01_add_30
 --------------------------------  ---------  -------  ---------  ---------  ------  -----------------------
 Total                                                 2058.1152   319.8720  0.0000
 

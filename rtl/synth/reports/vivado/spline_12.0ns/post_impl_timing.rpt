@@ -1,10 +1,10 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date         : Mon Dec  7 00:11:47 2026
+| Date         : Mon Dec  7 08:09:08 2026
 | Host         : taran-cao2.irisa.fr running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_timing_summary -file post_impl_timing.rpt
-| Design       : spline
+| Design       : PreloadedKanBoundedPE
 | Device       : 7a200t-fbg484
 | Speed File   : -3  PRODUCTION 1.23 2018-06-13
 | Design State : Physopt postRoute
@@ -138,7 +138,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-      0.025        0.000                      0                   32        0.302        0.000                      0                   32        5.500        0.000                       0                   172  
+      0.007        0.000                      0                   32        0.227        0.000                      0                   32        5.500        0.000                       0                   172  
 
 
 All user specified timing constraints are met.
@@ -161,7 +161,7 @@ clk    {0.000 6.000}      12.000          83.333
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-clk                 0.025        0.000                      0                   32        0.302        0.000                      0                   32        5.500        0.000                       0                   172  
+clk                 0.007        0.000                      0                   32        0.227        0.000                      0                   32        5.500        0.000                       0                   172  
 
 
 ------------------------------------------------------------------------------------------------
@@ -192,24 +192,24 @@ Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing 
 From Clock:  clk
   To Clock:  clk
 
-Setup :            0  Failing Endpoints,  Worst Slack        0.025ns,  Total Violation        0.000ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.302ns,  Total Violation        0.000ns
+Setup :            0  Failing Endpoints,  Worst Slack        0.007ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.227ns,  Total Violation        0.000ns
 PW    :            0  Failing Endpoints,  Worst Slack        5.500ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.025ns  (required time - arrival time)
-  Source:                 bout_reg[1]/C
+Slack (MET) :             0.007ns  (required time - arrival time)
+  Source:                 bout_reg[58]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
   Destination:            cout_reg[31]/D
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            12.000ns  (clk rise@12.000ns - clk rise@0.000ns)
-  Data Path Delay:        11.999ns  (logic 6.247ns (52.065%)  route 5.752ns (47.935%))
-  Logic Levels:           27  (CARRY4=16 LUT2=3 LUT3=1 LUT4=1 LUT6=5 MUXF7=1)
+  Data Path Delay:        12.016ns  (logic 6.419ns (53.420%)  route 5.597ns (46.580%))
+  Logic Levels:           29  (CARRY4=17 LUT2=3 LUT3=2 LUT4=1 LUT6=5 MUXF7=1)
   Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.669ns = ( 12.669 - 12.000 ) 
     Source Clock Delay      (SCD):    0.704ns
@@ -225,95 +225,100 @@ Slack (MET) :             0.025ns  (required time - arrival time)
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=171, unset)          0.704     0.704    clk
-    SLICE_X15Y144        FDRE                                         r  bout_reg[1]/C
+    SLICE_X18Y163        FDRE                                         r  bout_reg[58]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X15Y144        FDRE (Prop_fdre_C_Q)         0.341     1.045 r  bout_reg[1]/Q
-                         net (fo=4, routed)           0.741     1.786    bout[1]
-    SLICE_X16Y146        LUT6 (Prop_lut6_I5_O)        0.097     1.883 r  cout[3]_i_132/O
-                         net (fo=1, routed)           0.000     1.883    cout[3]_i_132_n_0
-    SLICE_X16Y146        MUXF7 (Prop_muxf7_I0_O)      0.156     2.039 r  cout_reg[3]_i_94/O
-                         net (fo=17, routed)          0.644     2.683    cout_reg[3]_i_94_n_0
-    SLICE_X16Y146        LUT6 (Prop_lut6_I2_O)        0.215     2.898 r  phi_clipped_INST_0_i_248/O
-                         net (fo=2, routed)           0.671     3.569    phi_clipped_INST_0_i_248_n_0
-    SLICE_X15Y147        LUT6 (Prop_lut6_I0_O)        0.097     3.666 r  phi_clipped_INST_0_i_252/O
-                         net (fo=1, routed)           0.000     3.666    phi_clipped_INST_0_i_252_n_0
-    SLICE_X15Y147        CARRY4 (Prop_carry4_S[0]_O[3])
-                                                      0.452     4.118 r  phi_clipped_INST_0_i_160/O[3]
-                         net (fo=2, routed)           0.694     4.812    phi_clipped_INST_0_i_160_n_4
-    SLICE_X13Y149        LUT3 (Prop_lut3_I2_O)        0.232     5.044 r  phi_clipped_INST_0_i_114/O
-                         net (fo=2, routed)           0.428     5.472    phi_clipped_INST_0_i_114_n_0
-    SLICE_X13Y150        LUT4 (Prop_lut4_I3_O)        0.245     5.717 r  phi_clipped_INST_0_i_118/O
-                         net (fo=1, routed)           0.000     5.717    phi_clipped_INST_0_i_118_n_0
-    SLICE_X13Y150        CARRY4 (Prop_carry4_S[0]_O[1])
-                                                      0.303     6.020 r  phi_clipped_INST_0_i_82/O[1]
-                         net (fo=2, routed)           0.328     6.348    C[9]
-    SLICE_X14Y150        LUT2 (Prop_lut2_I0_O)        0.225     6.573 r  phi_clipped_INST_0_i_85/O
-                         net (fo=1, routed)           0.000     6.573    phi_clipped_INST_0_i_85_n_0
-    SLICE_X14Y150        CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.481     7.054 r  phi_clipped_INST_0_i_62/O[3]
-                         net (fo=1, routed)           0.317     7.371    $8[11]
-    SLICE_X16Y150        LUT2 (Prop_lut2_I1_O)        0.222     7.593 r  phi_clipped_INST_0_i_71/O
-                         net (fo=1, routed)           0.000     7.593    phi_clipped_INST_0_i_71_n_0
-    SLICE_X16Y150        CARRY4 (Prop_carry4_S[3]_CO[3])
-                                                      0.284     7.877 r  phi_clipped_INST_0_i_55/CO[3]
-                         net (fo=1, routed)           0.000     7.877    phi_clipped_INST_0_i_55_n_0
-    SLICE_X16Y151        CARRY4 (Prop_carry4_CI_O[0])
-                                                      0.157     8.034 r  phi_clipped_INST_0_i_42/O[0]
-                         net (fo=1, routed)           0.299     8.333    phi_clipped_INST_0_i_42_n_7
-    SLICE_X19Y151        LUT2 (Prop_lut2_I1_O)        0.209     8.542 r  cout[15]_i_17/O
-                         net (fo=1, routed)           0.000     8.542    cout[15]_i_17_n_0
-    SLICE_X19Y151        CARRY4 (Prop_carry4_S[0]_O[3])
-                                                      0.452     8.994 r  cout_reg[15]_i_10/O[3]
-                         net (fo=4, routed)           1.151    10.145    $12[15]
-    SLICE_X20Y141        LUT6 (Prop_lut6_I4_O)        0.234    10.379 r  phi_clipped_INST_0_i_29_comp/O
-                         net (fo=1, routed)           0.000    10.379    phi_clipped_INST_0_i_29_n_0
-    SLICE_X20Y141        CARRY4 (Prop_carry4_S[3]_CO[3])
-                                                      0.284    10.663 r  phi_clipped_INST_0_i_8/CO[3]
-                         net (fo=1, routed)           0.000    10.663    phi_clipped_INST_0_i_8_n_0
-    SLICE_X20Y142        CARRY4 (Prop_carry4_CI_CO[1])
-                                                      0.119    10.782 r  phi_clipped_INST_0_i_2/CO[1]
-                         net (fo=22, routed)          0.478    11.260    $14
-    SLICE_X20Y143        LUT6 (Prop_lut6_I4_O)        0.251    11.511 r  cout[3]_i_4/O
-                         net (fo=1, routed)           0.000    11.511    cout[3]_i_4_n_0
-    SLICE_X20Y143        CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.402    11.913 r  cout_reg[3]_i_1/CO[3]
-                         net (fo=1, routed)           0.000    11.913    cout_reg[3]_i_1_n_0
-    SLICE_X20Y144        CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.092    12.005 r  cout_reg[7]_i_1/CO[3]
-                         net (fo=1, routed)           0.000    12.005    cout_reg[7]_i_1_n_0
-    SLICE_X20Y145        CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.092    12.097 r  cout_reg[11]_i_1/CO[3]
-                         net (fo=1, routed)           0.000    12.097    cout_reg[11]_i_1_n_0
-    SLICE_X20Y146        CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.092    12.189 r  cout_reg[15]_i_1/CO[3]
-                         net (fo=1, routed)           0.000    12.189    cout_reg[15]_i_1_n_0
-    SLICE_X20Y147        CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.092    12.281 r  cout_reg[19]_i_1/CO[3]
-                         net (fo=1, routed)           0.000    12.281    cout_reg[19]_i_1_n_0
-    SLICE_X20Y148        CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.092    12.373 r  cout_reg[23]_i_1/CO[3]
-                         net (fo=1, routed)           0.000    12.373    cout_reg[23]_i_1_n_0
-    SLICE_X20Y149        CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.092    12.465 r  cout_reg[27]_i_1/CO[3]
-                         net (fo=1, routed)           0.001    12.466    cout_reg[27]_i_1_n_0
-    SLICE_X20Y150        CARRY4 (Prop_carry4_CI_O[3])
-                                                      0.237    12.703 r  cout_reg[31]_i_1/O[3]
-                         net (fo=1, routed)           0.000    12.703    $16[31]
-    SLICE_X20Y150        FDRE                                         r  cout_reg[31]/D
+    SLICE_X18Y163        FDRE (Prop_fdre_C_Q)         0.393     1.097 r  bout_reg[58]/Q
+                         net (fo=4, routed)           0.716     1.813    bout[58]
+    SLICE_X16Y160        LUT6 (Prop_lut6_I0_O)        0.097     1.910 r  cout[3]_i_167/O
+                         net (fo=1, routed)           0.000     1.910    cout[3]_i_167_n_0
+    SLICE_X16Y160        MUXF7 (Prop_muxf7_I1_O)      0.160     2.070 r  cout_reg[3]_i_143/O
+                         net (fo=16, routed)          0.972     3.042    cout_reg[3]_i_143_n_0
+    SLICE_X19Y155        LUT6 (Prop_lut6_I0_O)        0.215     3.257 r  phi_clipped_INST_0_i_311/O
+                         net (fo=2, routed)           0.316     3.573    phi_clipped_INST_0_i_311_n_0
+    SLICE_X17Y155        LUT6 (Prop_lut6_I0_O)        0.097     3.670 r  phi_clipped_INST_0_i_315/O
+                         net (fo=1, routed)           0.000     3.670    phi_clipped_INST_0_i_315_n_0
+    SLICE_X17Y155        CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.301     3.971 r  phi_clipped_INST_0_i_256/CO[3]
+                         net (fo=1, routed)           0.000     3.971    phi_clipped_INST_0_i_256_n_0
+    SLICE_X17Y156        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.159     4.130 r  phi_clipped_INST_0_i_254/O[0]
+                         net (fo=2, routed)           0.701     4.831    phi_clipped_INST_0_i_254_n_7
+    SLICE_X10Y158        LUT3 (Prop_lut3_I2_O)        0.240     5.071 r  phi_clipped_INST_0_i_163/O
+                         net (fo=2, routed)           0.304     5.375    phi_clipped_INST_0_i_163_n_0
+    SLICE_X10Y158        LUT4 (Prop_lut4_I3_O)        0.234     5.609 r  phi_clipped_INST_0_i_167/O
+                         net (fo=1, routed)           0.000     5.609    phi_clipped_INST_0_i_167_n_0
+    SLICE_X10Y158        CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.481     6.090 r  phi_clipped_INST_0_i_119/O[3]
+                         net (fo=1, routed)           0.391     6.481    $7[11]
+    SLICE_X11Y158        LUT2 (Prop_lut2_I1_O)        0.222     6.703 r  phi_clipped_INST_0_i_83/O
+                         net (fo=1, routed)           0.000     6.703    phi_clipped_INST_0_i_83_n_0
+    SLICE_X11Y158        CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.299     7.002 r  phi_clipped_INST_0_i_62/CO[3]
+                         net (fo=1, routed)           0.000     7.002    phi_clipped_INST_0_i_62_n_0
+    SLICE_X11Y159        CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.230     7.232 r  phi_clipped_INST_0_i_53/O[1]
+                         net (fo=1, routed)           0.395     7.627    $8[13]
+    SLICE_X15Y160        LUT2 (Prop_lut2_I1_O)        0.225     7.852 r  phi_clipped_INST_0_i_60/O
+                         net (fo=1, routed)           0.000     7.852    phi_clipped_INST_0_i_60_n_0
+    SLICE_X15Y160        CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.477     8.329 r  phi_clipped_INST_0_i_42/O[3]
+                         net (fo=4, routed)           0.515     8.844    phi_clipped_INST_0_i_42_n_4
+    SLICE_X18Y161        LUT2 (Prop_lut2_I0_O)        0.234     9.078 r  cout[15]_i_14/O
+                         net (fo=1, routed)           0.000     9.078    cout[15]_i_14_n_0
+    SLICE_X18Y161        CARRY4 (Prop_carry4_S[3]_O[3])
+                                                      0.191     9.269 f  cout_reg[15]_i_10/O[3]
+                         net (fo=2, routed)           0.305     9.574    $12[15]
+    SLICE_X17Y161        LUT3 (Prop_lut3_I2_O)        0.222     9.796 f  cout[15]_i_6/O
+                         net (fo=4, routed)           0.116     9.912    phi_check__0[15]
+    SLICE_X17Y161        LUT6 (Prop_lut6_I4_O)        0.097    10.009 r  phi_clipped_INST_0_i_25/O
+                         net (fo=1, routed)           0.345    10.354    phi_clipped_INST_0_i_25_n_0
+    SLICE_X21Y161        CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.285    10.639 r  phi_clipped_INST_0_i_8/CO[3]
+                         net (fo=1, routed)           0.000    10.639    phi_clipped_INST_0_i_8_n_0
+    SLICE_X21Y162        CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.120    10.759 r  phi_clipped_INST_0_i_2/CO[1]
+                         net (fo=22, routed)          0.521    11.280    $14
+    SLICE_X22Y160        LUT6 (Prop_lut6_I4_O)        0.249    11.529 r  cout[3]_i_4/O
+                         net (fo=1, routed)           0.000    11.529    cout[3]_i_4_n_0
+    SLICE_X22Y160        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.402    11.931 r  cout_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.931    cout_reg[3]_i_1_n_0
+    SLICE_X22Y161        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.092    12.023 r  cout_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.023    cout_reg[7]_i_1_n_0
+    SLICE_X22Y162        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.092    12.115 r  cout_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.115    cout_reg[11]_i_1_n_0
+    SLICE_X22Y163        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.092    12.207 r  cout_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.207    cout_reg[15]_i_1_n_0
+    SLICE_X22Y164        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.092    12.299 r  cout_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.299    cout_reg[19]_i_1_n_0
+    SLICE_X22Y165        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.092    12.391 r  cout_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.391    cout_reg[23]_i_1_n_0
+    SLICE_X22Y166        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.092    12.483 r  cout_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    12.483    cout_reg[27]_i_1_n_0
+    SLICE_X22Y167        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.237    12.720 r  cout_reg[31]_i_1/O[3]
+                         net (fo=1, routed)           0.000    12.720    $16[31]
+    SLICE_X22Y167        FDRE                                         r  cout_reg[31]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       12.000    12.000 r  
                                                       0.000    12.000 r  clk (IN)
                          net (fo=171, unset)          0.669    12.669    clk
-    SLICE_X20Y150        FDRE                                         r  cout_reg[31]/C
+    SLICE_X22Y167        FDRE                                         r  cout_reg[31]/C
                          clock pessimism              0.000    12.669    
                          clock uncertainty           -0.035    12.633    
-    SLICE_X20Y150        FDRE (Setup_fdre_C_D)        0.094    12.727    cout_reg[31]
+    SLICE_X22Y167        FDRE (Setup_fdre_C_D)        0.094    12.727    cout_reg[31]
   -------------------------------------------------------------------
                          required time                         12.727    
-                         arrival time                         -12.703    
+                         arrival time                         -12.720    
   -------------------------------------------------------------------
-                         slack                                  0.025    
+                         slack                                  0.007    
 
 
 
@@ -321,15 +326,15 @@ Slack (MET) :             0.025ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.302ns  (arrival time - required time)
-  Source:                 bound_max_out_reg[7]/C
+Slack (MET) :             0.227ns  (arrival time - required time)
+  Source:                 bound_min_out_reg[11]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
-  Destination:            cout_reg[7]/D
+  Destination:            cout_reg[11]/D
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@6.000ns period=12.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.458ns  (logic 0.250ns (54.588%)  route 0.208ns (45.412%))
+  Data Path Delay:        0.382ns  (logic 0.250ns (65.391%)  route 0.132ns (34.609%))
   Logic Levels:           2  (CARRY4=1 LUT6=1)
   Clock Path Skew:        0.022ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.432ns
@@ -341,29 +346,29 @@ Slack (MET) :             0.302ns  (arrival time - required time)
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=171, unset)          0.411     0.411    clk
-    SLICE_X19Y144        FDRE                                         r  bound_max_out_reg[7]/C
+    SLICE_X23Y162        FDRE                                         r  bound_min_out_reg[11]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X19Y144        FDRE (Prop_fdre_C_Q)         0.141     0.552 r  bound_max_out_reg[7]/Q
-                         net (fo=5, routed)           0.208     0.760    bound_max_out[7]
-    SLICE_X20Y144        LUT6 (Prop_lut6_I3_O)        0.045     0.805 r  cout[7]_i_2/O
-                         net (fo=1, routed)           0.000     0.805    cout[7]_i_2_n_0
-    SLICE_X20Y144        CARRY4 (Prop_carry4_S[3]_O[3])
-                                                      0.064     0.869 r  cout_reg[7]_i_1/O[3]
-                         net (fo=1, routed)           0.000     0.869    $16[7]
-    SLICE_X20Y144        FDRE                                         r  cout_reg[7]/D
+    SLICE_X23Y162        FDRE (Prop_fdre_C_Q)         0.141     0.552 r  bound_min_out_reg[11]/Q
+                         net (fo=3, routed)           0.132     0.684    bound_min_out[11]
+    SLICE_X22Y162        LUT6 (Prop_lut6_I5_O)        0.045     0.729 r  cout[11]_i_2/O
+                         net (fo=1, routed)           0.000     0.729    cout[11]_i_2_n_0
+    SLICE_X22Y162        CARRY4 (Prop_carry4_S[3]_O[3])
+                                                      0.064     0.793 r  cout_reg[11]_i_1/O[3]
+                         net (fo=1, routed)           0.000     0.793    $16[11]
+    SLICE_X22Y162        FDRE                                         r  cout_reg[11]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=171, unset)          0.432     0.432    clk
-    SLICE_X20Y144        FDRE                                         r  cout_reg[7]/C
+    SLICE_X22Y162        FDRE                                         r  cout_reg[11]/C
                          clock pessimism              0.000     0.432    
-    SLICE_X20Y144        FDRE (Hold_fdre_C_D)         0.134     0.566    cout_reg[7]
+    SLICE_X22Y162        FDRE (Hold_fdre_C_D)         0.134     0.566    cout_reg[11]
   -------------------------------------------------------------------
                          required time                         -0.566    
-                         arrival time                           0.869    
+                         arrival time                           0.793    
   -------------------------------------------------------------------
-                         slack                                  0.302    
+                         slack                                  0.227    
 
 
 
@@ -377,9 +382,9 @@ Period(ns):         12.000
 Sources:            { clk }
 
 Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
-Min Period        n/a     FDRE/C   n/a            1.000         12.000      11.000     SLICE_X81Y121  aout_reg[0]/C
-Low Pulse Width   Slow    FDRE/C   n/a            0.500         6.000       5.500      SLICE_X81Y121  aout_reg[0]/C
-High Pulse Width  Slow    FDRE/C   n/a            0.500         6.000       5.500      SLICE_X81Y121  aout_reg[0]/C
+Min Period        n/a     FDRE/C   n/a            1.000         12.000      11.000     SLICE_X83Y121  aout_reg[0]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.500         6.000       5.500      SLICE_X83Y121  aout_reg[0]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.500         6.000       5.500      SLICE_X83Y121  aout_reg[0]/C
 
 
 

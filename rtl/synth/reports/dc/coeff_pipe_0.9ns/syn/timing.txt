@@ -4,9 +4,9 @@ Report : timing
         -path full
         -delay max
         -max_paths 5
-Design : coeff_pipe
+Design : BoundedPEPipeMac
 Version: W-2024.09
-Date   : Mon Dec  7 00:04:49 2026
+Date   : Mon Dec  7 08:10:06 2026
 ****************************************
 
 Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
@@ -14,17 +14,17 @@ Wire Load Model Mode: enclosed
 
   Startpoint: bout_reg[8]
               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: upper_reg_reg[18]
+  Endpoint: phi_max_reg_reg[18]
             (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  coeff_pipe         wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW02_mult_5
+  BoundedPEPipeMac   wl_zero               C28SOI_SC_12_CORE_LL
+  BoundedPEPipeMac_DW02_mult_5
                      wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW01_add_10
+  BoundedPEPipeMac_DW01_add_10
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -67,31 +67,32 @@ Wire Load Model Mode: enclosed
   U716/Z (C12T28SOI_LL_OAI21X11_P0)                       0.01       0.55 r
   U697/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.56 f
   U791/Z (C12T28SOI_LL_AO22X33_P0)                        0.03       0.59 f
-  mult_218/B[7] (coeff_pipe_DW02_mult_5)                  0.00       0.59 f
-  mult_218/S2_6_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.64 r
-  mult_218/S2_7_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.68 f
-  mult_218/U17/Z (C12T28SOI_LL_AND2X8_P0)                 0.02       0.70 f
-  mult_218/U26/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.72 f
-  mult_218/FS_1/A[8] (coeff_pipe_DW01_add_10)             0.00       0.72 f
-  mult_218/FS_1/U13/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.74 r
-  mult_218/FS_1/U4/Z (C12T28SOI_LL_OAI12X17_P0)           0.01       0.76 f
-  mult_218/FS_1/U3/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.77 r
-  mult_218/FS_1/U6/Z (C12T28SOI_LL_OAI21X11_P0)           0.01       0.79 f
-  mult_218/FS_1/U5/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.80 r
-  mult_218/FS_1/U9/Z (C12T28SOI_LL_IVX8_P0)               0.01       0.81 f
-  mult_218/FS_1/U30/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.82 r
-  mult_218/FS_1/U24/Z (C12T28SOI_LL_OAI21X5_P0)           0.01       0.83 f
-  mult_218/FS_1/U29/Z (C12T28SOI_LL_XOR3X8_P0)            0.04       0.87 r
-  mult_218/FS_1/SUM[13] (coeff_pipe_DW01_add_10)          0.00       0.87 r
-  mult_218/PRODUCT[15] (coeff_pipe_DW02_mult_5)           0.00       0.87 r
+  mult_215/B[7] (BoundedPEPipeMac_DW02_mult_5)            0.00       0.59 f
+  mult_215/S2_6_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.64 r
+  mult_215/S2_7_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.68 f
+  mult_215/U17/Z (C12T28SOI_LL_AND2X8_P0)                 0.02       0.70 f
+  mult_215/U26/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.72 f
+  mult_215/FS_1/A[8] (BoundedPEPipeMac_DW01_add_10)       0.00       0.72 f
+  mult_215/FS_1/U13/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.74 r
+  mult_215/FS_1/U4/Z (C12T28SOI_LL_OAI12X17_P0)           0.01       0.76 f
+  mult_215/FS_1/U3/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.77 r
+  mult_215/FS_1/U6/Z (C12T28SOI_LL_OAI21X11_P0)           0.01       0.79 f
+  mult_215/FS_1/U5/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.80 r
+  mult_215/FS_1/U9/Z (C12T28SOI_LL_IVX8_P0)               0.01       0.81 f
+  mult_215/FS_1/U30/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.82 r
+  mult_215/FS_1/U24/Z (C12T28SOI_LL_OAI21X5_P0)           0.01       0.83 f
+  mult_215/FS_1/U29/Z (C12T28SOI_LL_XOR3X8_P0)            0.04       0.87 r
+  mult_215/FS_1/SUM[13] (BoundedPEPipeMac_DW01_add_10)
+                                                          0.00       0.87 r
+  mult_215/PRODUCT[15] (BoundedPEPipeMac_DW02_mult_5)     0.00       0.87 r
   U1518/Z (C12T28SOI_LL_NAND2X7_P0)                       0.01       0.88 f
   U880/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.89 r
-  upper_reg_reg[18]/D (C12T28SOI_LL_DFPQNX8_P0)           0.00       0.89 r
+  phi_max_reg_reg[18]/D (C12T28SOI_LL_DFPQNX8_P0)         0.00       0.89 r
   data arrival time                                                  0.89
 
   clock clk (rise edge)                                   0.90       0.90
   clock network delay (ideal)                             0.00       0.90
-  upper_reg_reg[18]/CP (C12T28SOI_LL_DFPQNX8_P0)          0.00       0.90 r
+  phi_max_reg_reg[18]/CP (C12T28SOI_LL_DFPQNX8_P0)        0.00       0.90 r
   library setup time                                     -0.01       0.89
   data required time                                                 0.89
   --------------------------------------------------------------------------
@@ -103,17 +104,17 @@ Wire Load Model Mode: enclosed
 
   Startpoint: bout_reg[8]
               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: upper_reg_reg[17]
+  Endpoint: phi_max_reg_reg[17]
             (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  coeff_pipe         wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW02_mult_5
+  BoundedPEPipeMac   wl_zero               C28SOI_SC_12_CORE_LL
+  BoundedPEPipeMac_DW02_mult_5
                      wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW01_add_10
+  BoundedPEPipeMac_DW01_add_10
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -156,31 +157,32 @@ Wire Load Model Mode: enclosed
   U716/Z (C12T28SOI_LL_OAI21X11_P0)                       0.01       0.55 r
   U697/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.56 f
   U791/Z (C12T28SOI_LL_AO22X33_P0)                        0.03       0.59 f
-  mult_218/B[7] (coeff_pipe_DW02_mult_5)                  0.00       0.59 f
-  mult_218/S2_6_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.64 r
-  mult_218/S2_7_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.68 f
-  mult_218/U17/Z (C12T28SOI_LL_AND2X8_P0)                 0.02       0.70 f
-  mult_218/U26/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.72 f
-  mult_218/FS_1/A[8] (coeff_pipe_DW01_add_10)             0.00       0.72 f
-  mult_218/FS_1/U13/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.74 r
-  mult_218/FS_1/U4/Z (C12T28SOI_LL_OAI12X17_P0)           0.01       0.76 f
-  mult_218/FS_1/U3/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.77 r
-  mult_218/FS_1/U6/Z (C12T28SOI_LL_OAI21X11_P0)           0.01       0.79 f
-  mult_218/FS_1/U5/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.80 r
-  mult_218/FS_1/U9/Z (C12T28SOI_LL_IVX8_P0)               0.01       0.81 f
-  mult_218/FS_1/U30/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.82 r
-  mult_218/FS_1/U24/Z (C12T28SOI_LL_OAI21X5_P0)           0.01       0.83 f
-  mult_218/FS_1/U29/Z (C12T28SOI_LL_XOR3X8_P0)            0.04       0.87 r
-  mult_218/FS_1/SUM[13] (coeff_pipe_DW01_add_10)          0.00       0.87 r
-  mult_218/PRODUCT[15] (coeff_pipe_DW02_mult_5)           0.00       0.87 r
+  mult_215/B[7] (BoundedPEPipeMac_DW02_mult_5)            0.00       0.59 f
+  mult_215/S2_6_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.64 r
+  mult_215/S2_7_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.68 f
+  mult_215/U17/Z (C12T28SOI_LL_AND2X8_P0)                 0.02       0.70 f
+  mult_215/U26/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.72 f
+  mult_215/FS_1/A[8] (BoundedPEPipeMac_DW01_add_10)       0.00       0.72 f
+  mult_215/FS_1/U13/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.74 r
+  mult_215/FS_1/U4/Z (C12T28SOI_LL_OAI12X17_P0)           0.01       0.76 f
+  mult_215/FS_1/U3/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.77 r
+  mult_215/FS_1/U6/Z (C12T28SOI_LL_OAI21X11_P0)           0.01       0.79 f
+  mult_215/FS_1/U5/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.80 r
+  mult_215/FS_1/U9/Z (C12T28SOI_LL_IVX8_P0)               0.01       0.81 f
+  mult_215/FS_1/U30/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.82 r
+  mult_215/FS_1/U24/Z (C12T28SOI_LL_OAI21X5_P0)           0.01       0.83 f
+  mult_215/FS_1/U29/Z (C12T28SOI_LL_XOR3X8_P0)            0.04       0.87 r
+  mult_215/FS_1/SUM[13] (BoundedPEPipeMac_DW01_add_10)
+                                                          0.00       0.87 r
+  mult_215/PRODUCT[15] (BoundedPEPipeMac_DW02_mult_5)     0.00       0.87 r
   U1518/Z (C12T28SOI_LL_NAND2X7_P0)                       0.01       0.88 f
   U880/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.89 r
-  upper_reg_reg[17]/D (C12T28SOI_LL_DFPQNX8_P0)           0.00       0.89 r
+  phi_max_reg_reg[17]/D (C12T28SOI_LL_DFPQNX8_P0)         0.00       0.89 r
   data arrival time                                                  0.89
 
   clock clk (rise edge)                                   0.90       0.90
   clock network delay (ideal)                             0.00       0.90
-  upper_reg_reg[17]/CP (C12T28SOI_LL_DFPQNX8_P0)          0.00       0.90 r
+  phi_max_reg_reg[17]/CP (C12T28SOI_LL_DFPQNX8_P0)        0.00       0.90 r
   library setup time                                     -0.01       0.89
   data required time                                                 0.89
   --------------------------------------------------------------------------
@@ -192,17 +194,17 @@ Wire Load Model Mode: enclosed
 
   Startpoint: bout_reg[8]
               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: upper_reg_reg[16]
+  Endpoint: phi_max_reg_reg[16]
             (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  coeff_pipe         wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW02_mult_5
+  BoundedPEPipeMac   wl_zero               C28SOI_SC_12_CORE_LL
+  BoundedPEPipeMac_DW02_mult_5
                      wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW01_add_10
+  BoundedPEPipeMac_DW01_add_10
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -245,31 +247,32 @@ Wire Load Model Mode: enclosed
   U716/Z (C12T28SOI_LL_OAI21X11_P0)                       0.01       0.55 r
   U697/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.56 f
   U791/Z (C12T28SOI_LL_AO22X33_P0)                        0.03       0.59 f
-  mult_218/B[7] (coeff_pipe_DW02_mult_5)                  0.00       0.59 f
-  mult_218/S2_6_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.64 r
-  mult_218/S2_7_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.68 f
-  mult_218/U17/Z (C12T28SOI_LL_AND2X8_P0)                 0.02       0.70 f
-  mult_218/U26/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.72 f
-  mult_218/FS_1/A[8] (coeff_pipe_DW01_add_10)             0.00       0.72 f
-  mult_218/FS_1/U13/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.74 r
-  mult_218/FS_1/U4/Z (C12T28SOI_LL_OAI12X17_P0)           0.01       0.76 f
-  mult_218/FS_1/U3/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.77 r
-  mult_218/FS_1/U6/Z (C12T28SOI_LL_OAI21X11_P0)           0.01       0.79 f
-  mult_218/FS_1/U5/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.80 r
-  mult_218/FS_1/U9/Z (C12T28SOI_LL_IVX8_P0)               0.01       0.81 f
-  mult_218/FS_1/U30/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.82 r
-  mult_218/FS_1/U24/Z (C12T28SOI_LL_OAI21X5_P0)           0.01       0.83 f
-  mult_218/FS_1/U29/Z (C12T28SOI_LL_XOR3X8_P0)            0.04       0.87 r
-  mult_218/FS_1/SUM[13] (coeff_pipe_DW01_add_10)          0.00       0.87 r
-  mult_218/PRODUCT[15] (coeff_pipe_DW02_mult_5)           0.00       0.87 r
+  mult_215/B[7] (BoundedPEPipeMac_DW02_mult_5)            0.00       0.59 f
+  mult_215/S2_6_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.64 r
+  mult_215/S2_7_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.68 f
+  mult_215/U17/Z (C12T28SOI_LL_AND2X8_P0)                 0.02       0.70 f
+  mult_215/U26/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.72 f
+  mult_215/FS_1/A[8] (BoundedPEPipeMac_DW01_add_10)       0.00       0.72 f
+  mult_215/FS_1/U13/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.74 r
+  mult_215/FS_1/U4/Z (C12T28SOI_LL_OAI12X17_P0)           0.01       0.76 f
+  mult_215/FS_1/U3/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.77 r
+  mult_215/FS_1/U6/Z (C12T28SOI_LL_OAI21X11_P0)           0.01       0.79 f
+  mult_215/FS_1/U5/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.80 r
+  mult_215/FS_1/U9/Z (C12T28SOI_LL_IVX8_P0)               0.01       0.81 f
+  mult_215/FS_1/U30/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.82 r
+  mult_215/FS_1/U24/Z (C12T28SOI_LL_OAI21X5_P0)           0.01       0.83 f
+  mult_215/FS_1/U29/Z (C12T28SOI_LL_XOR3X8_P0)            0.04       0.87 r
+  mult_215/FS_1/SUM[13] (BoundedPEPipeMac_DW01_add_10)
+                                                          0.00       0.87 r
+  mult_215/PRODUCT[15] (BoundedPEPipeMac_DW02_mult_5)     0.00       0.87 r
   U1518/Z (C12T28SOI_LL_NAND2X7_P0)                       0.01       0.88 f
   U880/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.89 r
-  upper_reg_reg[16]/D (C12T28SOI_LL_DFPQNX8_P0)           0.00       0.89 r
+  phi_max_reg_reg[16]/D (C12T28SOI_LL_DFPQNX8_P0)         0.00       0.89 r
   data arrival time                                                  0.89
 
   clock clk (rise edge)                                   0.90       0.90
   clock network delay (ideal)                             0.00       0.90
-  upper_reg_reg[16]/CP (C12T28SOI_LL_DFPQNX8_P0)          0.00       0.90 r
+  phi_max_reg_reg[16]/CP (C12T28SOI_LL_DFPQNX8_P0)        0.00       0.90 r
   library setup time                                     -0.01       0.89
   data required time                                                 0.89
   --------------------------------------------------------------------------
@@ -281,17 +284,17 @@ Wire Load Model Mode: enclosed
 
   Startpoint: bout_reg[8]
               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: upper_reg_reg[15]
+  Endpoint: phi_max_reg_reg[15]
             (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  coeff_pipe         wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW02_mult_5
+  BoundedPEPipeMac   wl_zero               C28SOI_SC_12_CORE_LL
+  BoundedPEPipeMac_DW02_mult_5
                      wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW01_add_10
+  BoundedPEPipeMac_DW01_add_10
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -334,31 +337,32 @@ Wire Load Model Mode: enclosed
   U716/Z (C12T28SOI_LL_OAI21X11_P0)                       0.01       0.55 r
   U697/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.56 f
   U791/Z (C12T28SOI_LL_AO22X33_P0)                        0.03       0.59 f
-  mult_218/B[7] (coeff_pipe_DW02_mult_5)                  0.00       0.59 f
-  mult_218/S2_6_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.64 r
-  mult_218/S2_7_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.68 f
-  mult_218/U17/Z (C12T28SOI_LL_AND2X8_P0)                 0.02       0.70 f
-  mult_218/U26/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.72 f
-  mult_218/FS_1/A[8] (coeff_pipe_DW01_add_10)             0.00       0.72 f
-  mult_218/FS_1/U13/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.74 r
-  mult_218/FS_1/U4/Z (C12T28SOI_LL_OAI12X17_P0)           0.01       0.76 f
-  mult_218/FS_1/U3/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.77 r
-  mult_218/FS_1/U6/Z (C12T28SOI_LL_OAI21X11_P0)           0.01       0.79 f
-  mult_218/FS_1/U5/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.80 r
-  mult_218/FS_1/U9/Z (C12T28SOI_LL_IVX8_P0)               0.01       0.81 f
-  mult_218/FS_1/U30/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.82 r
-  mult_218/FS_1/U24/Z (C12T28SOI_LL_OAI21X5_P0)           0.01       0.83 f
-  mult_218/FS_1/U29/Z (C12T28SOI_LL_XOR3X8_P0)            0.04       0.87 r
-  mult_218/FS_1/SUM[13] (coeff_pipe_DW01_add_10)          0.00       0.87 r
-  mult_218/PRODUCT[15] (coeff_pipe_DW02_mult_5)           0.00       0.87 r
+  mult_215/B[7] (BoundedPEPipeMac_DW02_mult_5)            0.00       0.59 f
+  mult_215/S2_6_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.64 r
+  mult_215/S2_7_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.68 f
+  mult_215/U17/Z (C12T28SOI_LL_AND2X8_P0)                 0.02       0.70 f
+  mult_215/U26/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.72 f
+  mult_215/FS_1/A[8] (BoundedPEPipeMac_DW01_add_10)       0.00       0.72 f
+  mult_215/FS_1/U13/Z (C12T28SOI_LL_NOR2X7_P0)            0.02       0.74 r
+  mult_215/FS_1/U4/Z (C12T28SOI_LL_OAI12X17_P0)           0.01       0.76 f
+  mult_215/FS_1/U3/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.77 r
+  mult_215/FS_1/U6/Z (C12T28SOI_LL_OAI21X11_P0)           0.01       0.79 f
+  mult_215/FS_1/U5/Z (C12T28SOI_LL_AOI12X17_P0)           0.01       0.80 r
+  mult_215/FS_1/U9/Z (C12T28SOI_LL_IVX8_P0)               0.01       0.81 f
+  mult_215/FS_1/U30/Z (C12T28SOI_LL_OAI12X6_P0)           0.01       0.82 r
+  mult_215/FS_1/U24/Z (C12T28SOI_LL_OAI21X5_P0)           0.01       0.83 f
+  mult_215/FS_1/U29/Z (C12T28SOI_LL_XOR3X8_P0)            0.04       0.87 r
+  mult_215/FS_1/SUM[13] (BoundedPEPipeMac_DW01_add_10)
+                                                          0.00       0.87 r
+  mult_215/PRODUCT[15] (BoundedPEPipeMac_DW02_mult_5)     0.00       0.87 r
   U1518/Z (C12T28SOI_LL_NAND2X7_P0)                       0.01       0.88 f
   U880/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.89 r
-  upper_reg_reg[15]/D (C12T28SOI_LL_DFPQNX8_P0)           0.00       0.89 r
+  phi_max_reg_reg[15]/D (C12T28SOI_LL_DFPQNX8_P0)         0.00       0.89 r
   data arrival time                                                  0.89
 
   clock clk (rise edge)                                   0.90       0.90
   clock network delay (ideal)                             0.00       0.90
-  upper_reg_reg[15]/CP (C12T28SOI_LL_DFPQNX8_P0)          0.00       0.90 r
+  phi_max_reg_reg[15]/CP (C12T28SOI_LL_DFPQNX8_P0)        0.00       0.90 r
   library setup time                                     -0.01       0.89
   data required time                                                 0.89
   --------------------------------------------------------------------------
@@ -370,19 +374,19 @@ Wire Load Model Mode: enclosed
 
   Startpoint: bout_reg[6]
               (rising edge-triggered flip-flop clocked by clk)
-  Endpoint: phi_reg_reg[18]
+  Endpoint: phi_mac_reg_reg[18]
             (rising edge-triggered flip-flop clocked by clk)
   Path Group: clk
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  coeff_pipe         wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW02_mult_2
+  BoundedPEPipeMac   wl_zero               C28SOI_SC_12_CORE_LL
+  BoundedPEPipeMac_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW01_add_4
+  BoundedPEPipeMac_DW01_add_4
                      wl_zero               C28SOI_SC_12_CORE_LL
-  coeff_pipe_DW01_add_2
+  BoundedPEPipeMac_DW01_add_2
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -394,46 +398,50 @@ Wire Load Model Mode: enclosed
   U748/Z (C12T28SOI_LL_IVX17_P0)                          0.01       0.04 f
   U1098/Z (C12T28SOI_LL_MX41X7_P0)                        0.03       0.08 f
   U722/Z (C12T28SOI_LL_MUX21X8_P0)                        0.03       0.11 f
-  mult_182/B[6] (coeff_pipe_DW02_mult_2)                  0.00       0.11 f
-  mult_182/U8/Z (C12T28SOI_LL_IVX13_P0)                   0.01       0.12 r
-  mult_182/U7/Z (C12T28SOI_LL_NOR2X7_P0)                  0.01       0.13 f
-  mult_182/U52/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.15 f
-  mult_182/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.20 r
-  mult_182/S2_3_4/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.24 f
-  mult_182/S2_4_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.28 r
-  mult_182/S2_5_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.32 f
-  mult_182/S2_6_1/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.37 r
-  mult_182/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)                0.04       0.41 f
-  mult_182/S14_7_0/S0 (C12T28SOI_LLS1_FA1X8_P0)           0.03       0.44 f
-  mult_182/FS_1/A[5] (coeff_pipe_DW01_add_7)              0.00       0.44 f
-  mult_182/FS_1/SUM[5] (coeff_pipe_DW01_add_7)            0.00       0.44 f
-  mult_182/PRODUCT[7] (coeff_pipe_DW02_mult_2)            0.00       0.44 f
-  add_1_root_add_185/A[7] (coeff_pipe_DW01_add_4)         0.00       0.44 f
-  add_1_root_add_185/U1_7/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.47 f
-  add_1_root_add_185/U1_8/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.50 f
-  add_1_root_add_185/U1_9/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.54 f
-  add_1_root_add_185/U1_10/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.57 f
-  add_1_root_add_185/U1_11/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.60 f
-  add_1_root_add_185/U1_12/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.63 f
-  add_1_root_add_185/U1_13/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.67 f
-  add_1_root_add_185/U1_14/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.70 f
-  add_1_root_add_185/U1_15/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.73 f
-  add_1_root_add_185/U1_16/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.76 f
-  add_1_root_add_185/U1_17/Z (C12T28SOI_LL_XOR3X17_P0)
+  mult_179/B[6] (BoundedPEPipeMac_DW02_mult_2)            0.00       0.11 f
+  mult_179/U8/Z (C12T28SOI_LL_IVX13_P0)                   0.01       0.12 r
+  mult_179/U7/Z (C12T28SOI_LL_NOR2X7_P0)                  0.01       0.13 f
+  mult_179/U52/Z (C12T28SOI_LLS_XOR2X6_P0)                0.02       0.15 f
+  mult_179/S2_2_5/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.20 r
+  mult_179/S2_3_4/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.24 f
+  mult_179/S2_4_3/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.28 r
+  mult_179/S2_5_2/S0 (C12T28SOI_LL_FA1X8_P0)              0.04       0.32 f
+  mult_179/S2_6_1/S0 (C12T28SOI_LL_FA1X8_P0)              0.05       0.37 r
+  mult_179/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)                0.04       0.41 f
+  mult_179/S14_7_0/S0 (C12T28SOI_LLS1_FA1X8_P0)           0.03       0.44 f
+  mult_179/FS_1/A[5] (BoundedPEPipeMac_DW01_add_7)        0.00       0.44 f
+  mult_179/FS_1/SUM[5] (BoundedPEPipeMac_DW01_add_7)      0.00       0.44 f
+  mult_179/PRODUCT[7] (BoundedPEPipeMac_DW02_mult_2)      0.00       0.44 f
+  add_1_root_add_182/A[7] (BoundedPEPipeMac_DW01_add_4)
+                                                          0.00       0.44 f
+  add_1_root_add_182/U1_7/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.47 f
+  add_1_root_add_182/U1_8/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.50 f
+  add_1_root_add_182/U1_9/CO (C12T28SOI_LL_FA1X8_P0)      0.03       0.54 f
+  add_1_root_add_182/U1_10/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.57 f
+  add_1_root_add_182/U1_11/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.60 f
+  add_1_root_add_182/U1_12/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.63 f
+  add_1_root_add_182/U1_13/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.67 f
+  add_1_root_add_182/U1_14/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.70 f
+  add_1_root_add_182/U1_15/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.73 f
+  add_1_root_add_182/U1_16/CO (C12T28SOI_LL_FA1X8_P0)     0.03       0.76 f
+  add_1_root_add_182/U1_17/Z (C12T28SOI_LL_XOR3X17_P0)
                                                           0.05       0.81 r
-  add_1_root_add_185/SUM[17] (coeff_pipe_DW01_add_4)      0.00       0.81 r
-  add_0_root_add_185/B[17] (coeff_pipe_DW01_add_2)        0.00       0.81 r
-  add_0_root_add_185/U1_17/CO (C12T28SOI_LLS1_FA1X8_P0)
+  add_1_root_add_182/SUM[17] (BoundedPEPipeMac_DW01_add_4)
+                                                          0.00       0.81 r
+  add_0_root_add_182/B[17] (BoundedPEPipeMac_DW01_add_2)
+                                                          0.00       0.81 r
+  add_0_root_add_182/U1_17/CO (C12T28SOI_LLS1_FA1X8_P0)
                                                           0.02       0.83 r
-  add_0_root_add_185/U1_18/Z (C12T28SOI_LL_XOR3X8_P0)     0.04       0.87 f
-  add_0_root_add_185/SUM[18] (coeff_pipe_DW01_add_2)      0.00       0.87 f
+  add_0_root_add_182/U1_18/Z (C12T28SOI_LL_XOR3X8_P0)     0.04       0.87 f
+  add_0_root_add_182/SUM[18] (BoundedPEPipeMac_DW01_add_2)
+                                                          0.00       0.87 f
   U983/Z (C12T28SOI_LL_AND2X8_P0)                         0.02       0.89 f
-  phi_reg_reg[18]/D (C12T28SOI_LL_DFPQNX8_P0)             0.00       0.89 f
+  phi_mac_reg_reg[18]/D (C12T28SOI_LL_DFPQNX8_P0)         0.00       0.89 f
   data arrival time                                                  0.89
 
   clock clk (rise edge)                                   0.90       0.90
   clock network delay (ideal)                             0.00       0.90
-  phi_reg_reg[18]/CP (C12T28SOI_LL_DFPQNX8_P0)            0.00       0.90 r
+  phi_mac_reg_reg[18]/CP (C12T28SOI_LL_DFPQNX8_P0)        0.00       0.90 r
   library setup time                                     -0.01       0.89
   data required time                                                 0.89
   --------------------------------------------------------------------------

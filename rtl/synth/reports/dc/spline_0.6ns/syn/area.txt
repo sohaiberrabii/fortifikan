@@ -1,9 +1,9 @@
  
 ****************************************
 Report : area
-Design : spline
+Design : PreloadedKanBoundedPE
 Version: W-2024.09
-Date   : Mon Dec  7 00:08:15 2026
+Date   : Mon Dec  7 08:06:01 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -36,21 +36,21 @@ Hierarchical area distribution
                                   ------------------  ---------------------------- 
 Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
                                   Total      Total    national   national   boxes   Design
---------------------------------  ---------  -------  ---------  ---------  ------  ------------------
-spline                            2849.1456    100.0   666.9984   399.6768  0.0000  spline
-add_0_root_add_138                 107.3856      3.8   107.3856     0.0000  0.0000  spline_DW01_add_11
-add_143                            280.8672      9.9   280.8672     0.0000  0.0000  spline_DW01_add_52
-add_1_root_add_138                 122.2368      4.3   122.2368     0.0000  0.0000  spline_DW01_add_27
-add_2_root_add_138                 127.2960      4.5   127.2960     0.0000  0.0000  spline_DW01_add_50
-mult_131                           284.7840     10.0   239.9040     0.0000  0.0000  spline_DW02_mult_0
-mult_131/FS_1                       44.8800      1.6    44.8800     0.0000  0.0000  spline_DW01_add_57
-mult_133                           285.1104     10.0   240.2304     0.0000  0.0000  spline_DW02_mult_1
-mult_133/FS_1                       44.8800      1.6    44.8800     0.0000  0.0000  spline_DW01_add_23
-mult_135                           267.4848      9.4   229.7856     0.0000  0.0000  spline_DW02_mult_2
-mult_135/FS_1                       37.6992      1.3    37.6992     0.0000  0.0000  spline_DW01_add_29
-mult_137                           307.3056     10.8   246.5952     0.0000  0.0000  spline_DW02_mult_3
-mult_137/FS_1                       60.7104      2.1    60.7104     0.0000  0.0000  spline_DW01_add_54
---------------------------------  ---------  -------  ---------  ---------  ------  ------------------
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------------------------------
+PreloadedKanBoundedPE             2849.1456    100.0   666.9984   399.6768  0.0000  PreloadedKanBoundedPE
+add_0_root_add_138                 107.3856      3.8   107.3856     0.0000  0.0000  PreloadedKanBoundedPE_DW01_add_11
+add_143                            280.8672      9.9   280.8672     0.0000  0.0000  PreloadedKanBoundedPE_DW01_add_52
+add_1_root_add_138                 122.2368      4.3   122.2368     0.0000  0.0000  PreloadedKanBoundedPE_DW01_add_27
+add_2_root_add_138                 127.2960      4.5   127.2960     0.0000  0.0000  PreloadedKanBoundedPE_DW01_add_50
+mult_131                           284.7840     10.0   239.9040     0.0000  0.0000  PreloadedKanBoundedPE_DW02_mult_0
+mult_131/FS_1                       44.8800      1.6    44.8800     0.0000  0.0000  PreloadedKanBoundedPE_DW01_add_57
+mult_133                           285.1104     10.0   240.2304     0.0000  0.0000  PreloadedKanBoundedPE_DW02_mult_1
+mult_133/FS_1                       44.8800      1.6    44.8800     0.0000  0.0000  PreloadedKanBoundedPE_DW01_add_23
+mult_135                           267.4848      9.4   229.7856     0.0000  0.0000  PreloadedKanBoundedPE_DW02_mult_2
+mult_135/FS_1                       37.6992      1.3    37.6992     0.0000  0.0000  PreloadedKanBoundedPE_DW01_add_29
+mult_137                           307.3056     10.8   246.5952     0.0000  0.0000  PreloadedKanBoundedPE_DW02_mult_3
+mult_137/FS_1                       60.7104      2.1    60.7104     0.0000  0.0000  PreloadedKanBoundedPE_DW01_add_54
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------------------------------
 Total                                                 2449.4688   399.6768  0.0000
 
 1

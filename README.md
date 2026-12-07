@@ -9,7 +9,7 @@ Code and data for *FortifiKAN: Low-cost Fault Tolerance for Systolic-array KAN H
 | `sim/` | Bit-exact fault simulator of the KAN-SAs int8 datapath |
 | `inputs/` | Inputs of the paper's campaigns: calibration ranges, Ranger ranges, SLeNet parameters, sampled fault sites |
 | `results/` | Per-fault results of the paper's campaigns (`paper/`) and `report.py`, which turns them into tables and figures |
-| `irradiation/` | Raw PARTREC logs (`raw.zip`) and `analyze.py` |
+| `irradiation/` | Raw PARTREC logs (`raw.zip`), the fluence of each configuration (`fluence.csv`) and `analyze.py` |
 | `rtl/` | RTL of the PE variants and of the KAN-SAs array, with tests and synthesis |
 
 ## Setup

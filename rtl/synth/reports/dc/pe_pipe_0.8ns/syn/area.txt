@@ -1,9 +1,9 @@
  
 ****************************************
 Report : area
-Design : pe_pipe
+Design : PEPipe
 Version: W-2024.09
-Date   : Mon Dec  7 00:05:20 2026
+Date   : Mon Dec  7 08:07:59 2026
 ****************************************
 
 Information: Updating design information... (UID-85)
@@ -36,24 +36,24 @@ Hierarchical area distribution
                                   ------------------  ---------------------------- 
 Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
                                   Total      Total    national   national   boxes   Design
---------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------
-pe_pipe                           2009.9712    100.0   194.3712   363.2832  0.0000  pe_pipe
-adder                              142.4736      7.1     0.0000     0.0000  0.0000  pe_pipe.adder
-adder/add_283                      142.4736      7.1   142.4736     0.0000  0.0000  pe_pipe.adder_DW01_add_1
-idx_mux                            217.2192     10.8   217.2192     0.0000  0.0000  pe_pipe.idx_mux
-simd_mac                          1092.6240     54.4     0.0000     0.0000  0.0000  pe_pipe.simd_mac
-simd_mac/add_0_root_add_394         92.0448      4.6    92.0448     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_9
-simd_mac/add_1_root_add_394         85.8432      4.3    85.8432     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_10
-simd_mac/add_2_root_add_394         84.8640      4.2    84.8640     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_8
-simd_mac/mult_389                  207.5904     10.3   178.7040     0.0000  0.0000  pe_pipe.simd_mac_DW02_mult_2
-simd_mac/mult_389/FS_1              28.8864      1.4    28.8864     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_11
-simd_mac/mult_391                  207.7536     10.3   178.3776     0.0000  0.0000  pe_pipe.simd_mac_DW02_mult_1
-simd_mac/mult_391/FS_1              29.3760      1.5    29.3760     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_12
-simd_mac/mult_393                  206.2848     10.3   177.7248     0.0000  0.0000  pe_pipe.simd_mac_DW02_mult_0
-simd_mac/mult_393/FS_1              28.5600      1.4    28.5600     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_13
-simd_mac/mult_395                  208.2432     10.4   179.5200     0.0000  0.0000  pe_pipe.simd_mac_DW02_mult_3
-simd_mac/mult_395/FS_1              28.7232      1.4    28.7232     0.0000  0.0000  pe_pipe.simd_mac_DW01_add_7
---------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------------------------
+PEPipe                            2009.9712    100.0   194.3712   363.2832  0.0000  PEPipe
+adder                              142.4736      7.1     0.0000     0.0000  0.0000  PEPipe.adder
+adder/add_283                      142.4736      7.1   142.4736     0.0000  0.0000  PEPipe.adder_DW01_add_1
+idx_mux                            217.2192     10.8   217.2192     0.0000  0.0000  PEPipe.idx_mux
+simd_mac                          1092.6240     54.4     0.0000     0.0000  0.0000  PEPipe.simd_mac
+simd_mac/add_0_root_add_394         92.0448      4.6    92.0448     0.0000  0.0000  PEPipe.simd_mac_DW01_add_9
+simd_mac/add_1_root_add_394         85.8432      4.3    85.8432     0.0000  0.0000  PEPipe.simd_mac_DW01_add_10
+simd_mac/add_2_root_add_394         84.8640      4.2    84.8640     0.0000  0.0000  PEPipe.simd_mac_DW01_add_8
+simd_mac/mult_389                  207.5904     10.3   178.7040     0.0000  0.0000  PEPipe.simd_mac_DW02_mult_2
+simd_mac/mult_389/FS_1              28.8864      1.4    28.8864     0.0000  0.0000  PEPipe.simd_mac_DW01_add_11
+simd_mac/mult_391                  207.7536     10.3   178.3776     0.0000  0.0000  PEPipe.simd_mac_DW02_mult_1
+simd_mac/mult_391/FS_1              29.3760      1.5    29.3760     0.0000  0.0000  PEPipe.simd_mac_DW01_add_12
+simd_mac/mult_393                  206.2848     10.3   177.7248     0.0000  0.0000  PEPipe.simd_mac_DW02_mult_0
+simd_mac/mult_393/FS_1              28.5600      1.4    28.5600     0.0000  0.0000  PEPipe.simd_mac_DW01_add_13
+simd_mac/mult_395                  208.2432     10.4   179.5200     0.0000  0.0000  PEPipe.simd_mac_DW02_mult_3
+simd_mac/mult_395/FS_1              28.7232      1.4    28.7232     0.0000  0.0000  PEPipe.simd_mac_DW01_add_7
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------------------------
 Total                                                 1646.6880   363.2832  0.0000
 
 1

@@ -4,9 +4,9 @@ Report : timing
         -path full
         -delay max
         -max_paths 5
-Design : array_shared
+Design : KANSAReduce
 Version: W-2024.09
-Date   : Mon Dec  7 01:29:29 2026
+Date   : Mon Dec  7 10:07:36 2026
 ****************************************
 
  # A fanout number of 1000 was used for high fanout net computations.
@@ -23,20 +23,20 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  array_shared       wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3
+  KANSAReduce        wl_zero               C28SOI_SC_12_CORE_LL
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW02_mult_3
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW02_mult_3
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_16
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_16
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_36
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_36
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_24
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_21
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_21
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -47,9 +47,9 @@ Wire Load Model Mode: enclosed
                                                           0.00 #     0.00 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_5/idxout_reg[10]/Q (C12T28SOI_LL_DFPQX17_P0)
                                                           0.04       0.04 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_5/idxout[10] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_5)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_5/idxout[10] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_5)
                                                           0.00       0.04 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/idx[10] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/idx[10] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6)
                                                           0.00       0.04 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/U90/Z (C12T28SOI_LL_IVX25_P0)
                                                           0.01       0.05 r
@@ -63,7 +63,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.11 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/U55/Z (C12T28SOI_LL_NAND3AX24_P0)
                                                           0.02       0.12 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/B[5] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW02_mult_3)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/B[5] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW02_mult_3)
                                                           0.00       0.12 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/U13/Z (C12T28SOI_LL_IVX33_P0)
                                                           0.01       0.13 f
@@ -85,7 +85,7 @@ Wire Load Model Mode: enclosed
                                                           0.05       0.41 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/U9/Z (C12T28SOI_LL_XOR2X16_P0)
                                                           0.02       0.44 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/FS_1/A[7] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_16)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/FS_1/A[7] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_16)
                                                           0.00       0.44 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/FS_1/U9/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.46 f
@@ -95,11 +95,11 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.48 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/FS_1/U23/Z (C12T28SOI_LLS_XOR2X6_P0)
                                                           0.02       0.50 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/FS_1/SUM[8] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_16)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/FS_1/SUM[8] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_16)
                                                           0.00       0.50 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/PRODUCT[10] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW02_mult_3)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/mult_36460/PRODUCT[10] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW02_mult_3)
                                                           0.00       0.50 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_1_root_add_36461/B[10] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_36)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_1_root_add_36461/B[10] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_36)
                                                           0.00       0.50 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_1_root_add_36461/U32/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.52 r
@@ -109,9 +109,9 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.55 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_1_root_add_36461/U23/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.57 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_1_root_add_36461/SUM[11] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_36)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_1_root_add_36461/SUM[11] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_36)
                                                           0.00       0.57 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_0_root_add_36461/B[11] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_0_root_add_36461/B[11] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_24)
                                                           0.00       0.57 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_0_root_add_36461/U3/Z (C12T28SOI_LL_NAND2X7_P0)
                                                           0.01       0.58 r
@@ -131,7 +131,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.66 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_0_root_add_36461/U6/Z (C12T28SOI_LL_NAND2X13_P0)
                                                           0.01       0.67 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_0_root_add_36461/SUM[13] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_0_root_add_36461/SUM[13] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_24)
                                                           0.00       0.67 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/U184/Z (C12T28SOI_LL_IVX17_P0)
                                                           0.01       0.68 r
@@ -153,7 +153,7 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.81 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/U28/Z (C12T28SOI_LL_AO222X17_P0)
                                                           0.04       0.85 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_36465/B[17] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_21)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_36465/B[17] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_21)
                                                           0.00       0.85 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_36465/U161/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.87 f
@@ -183,7 +183,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.98 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_36465/U117/Z (C12T28SOI_LL_NAND2X7_P0)
                                                           0.01       0.98 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_36465/SUM[31] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_21)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/add_36465/SUM[31] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_3.BoundedPE_6_DW01_add_21)
                                                           0.00       0.98 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_3/BoundedPE_6/U188/Z (C12T28SOI_LL_AND2X16_P0)
                                                           0.01       1.00 r
@@ -213,20 +213,20 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  array_shared       wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5
+  KANSAReduce        wl_zero               C28SOI_SC_12_CORE_LL
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW02_mult_2
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_30
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_30
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_36
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_36
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_24
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_21
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_21
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -237,9 +237,9 @@ Wire Load Model Mode: enclosed
                                                           0.00 #     0.00 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/idxout_reg[6]/Q (C12T28SOI_LL_DFPQX8_P0)
                                                           0.03       0.03 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/idxout[6] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/idxout[6] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5)
                                                           0.00       0.03 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/idx[6] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/idx[6] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6)
                                                           0.00       0.03 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/U185/Z (C12T28SOI_LL_BFX50_P0)
                                                           0.02       0.05 f
@@ -251,7 +251,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.09 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/U252/Z (C12T28SOI_LL_AO212X17_P0)
                                                           0.04       0.13 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/B[5] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW02_mult_2)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/B[5] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW02_mult_2)
                                                           0.00       0.13 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/U22/Z (C12T28SOI_LL_IVX25_P0)
                                                           0.01       0.14 r
@@ -273,7 +273,7 @@ Wire Load Model Mode: enclosed
                                                           0.05       0.41 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/U70/Z (C12T28SOI_LLS_XOR2X6_P0)
                                                           0.02       0.43 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/FS_1/A[8] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_30)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/FS_1/A[8] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_30)
                                                           0.00       0.43 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/FS_1/U6/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.45 r
@@ -291,11 +291,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.52 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/FS_1/U46/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.54 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/FS_1/SUM[12] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_30)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/FS_1/SUM[12] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_30)
                                                           0.00       0.54 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/PRODUCT[14] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW02_mult_2)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/mult_43748/PRODUCT[14] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW02_mult_2)
                                                           0.00       0.54 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_1_root_add_43751/A[14] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_36)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_1_root_add_43751/A[14] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_36)
                                                           0.00       0.54 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_1_root_add_43751/U44/Z (C12T28SOI_LL_NAND2X3_P0)
                                                           0.01       0.56 r
@@ -311,9 +311,9 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.61 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_1_root_add_43751/U2/Z (C12T28SOI_LL_MUXI21X16_P0)
                                                           0.02       0.63 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_1_root_add_43751/SUM[16] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_36)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_1_root_add_43751/SUM[16] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_36)
                                                           0.00       0.63 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_0_root_add_43751/B[16] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_0_root_add_43751/B[16] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_24)
                                                           0.00       0.63 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_0_root_add_43751/U67/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.65 f
@@ -327,7 +327,7 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.69 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_0_root_add_43751/U76/Z (C12T28SOI_LL_CBI4I6X16_P0)
                                                           0.03       0.72 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_0_root_add_43751/SUM[18] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_0_root_add_43751/SUM[18] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_24)
                                                           0.00       0.72 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/U223/Z (C12T28SOI_LL_IVX17_P0)
                                                           0.01       0.73 f
@@ -343,7 +343,7 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.80 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/U214/Z (C12T28SOI_LL_AO222X17_P0)
                                                           0.05       0.85 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_43755/B[6] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_21)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_43755/B[6] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_21)
                                                           0.00       0.85 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_43755/U129/Z (C12T28SOI_LL_NOR2X7_P0)
                                                           0.01       0.86 r
@@ -367,7 +367,7 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.96 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_43755/U289/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.98 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_43755/SUM[30] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_21)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/add_43755/SUM[30] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_6_DW01_add_21)
                                                           0.00       0.98 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_6/U144/Z (C12T28SOI_LL_AND2X16_P0)
                                                           0.02       1.00 r
@@ -397,22 +397,22 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  array_shared       wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_2
+  KANSAReduce        wl_zero               C28SOI_SC_12_CORE_LL
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW02_mult_2
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_30
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_30
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_19
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_19
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_24
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_35
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_35
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -425,9 +425,9 @@ Wire Load Model Mode: enclosed
                                                           0.03       0.03 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_2/U47/Z (C12T28SOI_LL_IVX13_P0)
                                                           0.01       0.03 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_2/idxout[6] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_2)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_2/idxout[6] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_2)
                                                           0.00       0.03 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/idx[6] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/idx[6] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3)
                                                           0.00       0.03 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/U294/Z (C12T28SOI_LL_BFX50_P0)
                                                           0.02       0.05 f
@@ -439,7 +439,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.09 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/U163/Z (C12T28SOI_LL_AO212X17_P0)
                                                           0.04       0.13 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/B[5] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW02_mult_2)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/B[5] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW02_mult_2)
                                                           0.00       0.13 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/U28/Z (C12T28SOI_LL_IVX33_P0)
                                                           0.01       0.14 r
@@ -461,7 +461,7 @@ Wire Load Model Mode: enclosed
                                                           0.05       0.41 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/U5/Z (C12T28SOI_LL_XOR2X16_P0)
                                                           0.02       0.43 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/FS_1/A[7] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_30)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/FS_1/A[7] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_30)
                                                           0.00       0.43 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/FS_1/U10/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.45 f
@@ -469,11 +469,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.47 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/FS_1/U12/Z (C12T28SOI_LL_XNOR2X17_P0)
                                                           0.02       0.49 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/FS_1/SUM[7] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_30)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/FS_1/SUM[7] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_30)
                                                           0.00       0.49 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/PRODUCT[9] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW02_mult_2)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/mult_28334/PRODUCT[9] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW02_mult_2)
                                                           0.00       0.49 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_1_root_add_28337/A[9] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_19)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_1_root_add_28337/A[9] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_19)
                                                           0.00       0.49 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_1_root_add_28337/U8/Z (C12T28SOI_LL_OR2X33_P0)
                                                           0.02       0.51 f
@@ -487,9 +487,9 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.56 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_1_root_add_28337/U138/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.58 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_1_root_add_28337/SUM[11] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_19)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_1_root_add_28337/SUM[11] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_19)
                                                           0.00       0.58 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_0_root_add_28337/B[11] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_0_root_add_28337/B[11] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_24)
                                                           0.00       0.58 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_0_root_add_28337/U46/Z (C12T28SOI_LL_NAND2X7_P0)
                                                           0.01       0.59 r
@@ -507,7 +507,7 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.67 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_0_root_add_28337/U141/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.70 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_0_root_add_28337/SUM[15] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_0_root_add_28337/SUM[15] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_24)
                                                           0.00       0.70 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/U274/Z (C12T28SOI_LL_IVX17_P0)
                                                           0.01       0.71 f
@@ -529,7 +529,7 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.81 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/U267/Z (C12T28SOI_LL_AO222X17_P0)
                                                           0.03       0.84 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_28341/B[3] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_35)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_28341/B[3] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_35)
                                                           0.00       0.84 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_28341/U111/Z (C12T28SOI_LL_NAND2X13_P0)
                                                           0.01       0.85 f
@@ -555,7 +555,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.96 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_28341/U281/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.98 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_28341/SUM[11] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_35)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/add_28341/SUM[11] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_1.BoundedPE_3_DW01_add_35)
                                                           0.00       0.98 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_1/BoundedPE_3/U266/Z (C12T28SOI_LL_AND2X16_P0)
                                                           0.02       1.00 r
@@ -585,22 +585,22 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  array_shared       wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_4
+  KANSAReduce        wl_zero               C28SOI_SC_12_CORE_LL
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_4
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW02_mult_2
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW02_mult_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_30
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_30
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_36
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_36
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_24
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_21
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_21
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -613,9 +613,9 @@ Wire Load Model Mode: enclosed
                                                           0.03       0.03 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_4/U95/Z (C12T28SOI_LL_IVX17_P0)
                                                           0.01       0.04 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_4/idxout[8] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_4)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_4/idxout[8] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_4)
                                                           0.00       0.04 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/idx[8] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/idx[8] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5)
                                                           0.00       0.04 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/U174/Z (C12T28SOI_LLBR0D8_NAND2X14_P0)
                                                           0.02       0.06 r
@@ -625,7 +625,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.09 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/U9/Z (C12T28SOI_LL_AO212X17_P0)
                                                           0.04       0.13 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/B[5] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW02_mult_2)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/B[5] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW02_mult_2)
                                                           0.00       0.13 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/U75/Z (C12T28SOI_LL_IVX33_P0)
                                                           0.01       0.14 r
@@ -649,7 +649,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.43 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/U12/Z (C12T28SOI_LL_NAND3AX12_P0)
                                                           0.01       0.44 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/FS_1/B[6] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_30)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/FS_1/B[6] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_30)
                                                           0.00       0.44 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/FS_1/U9/Z (C12T28SOI_LL_NAND2X7_P0)
                                                           0.01       0.45 r
@@ -657,11 +657,11 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.47 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/FS_1/U6/Z (C12T28SOI_LL_XOR2X16_P0)
                                                           0.03       0.50 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/FS_1/SUM[8] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_30)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/FS_1/SUM[8] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_30)
                                                           0.00       0.50 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/PRODUCT[10] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW02_mult_2)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/mult_43470/PRODUCT[10] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW02_mult_2)
                                                           0.00       0.50 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_1_root_add_43473/A[10] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_36)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_1_root_add_43473/A[10] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_36)
                                                           0.00       0.50 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_1_root_add_43473/U13/Z (C12T28SOI_LL_OR2X33_P0)
                                                           0.02       0.52 f
@@ -677,9 +677,9 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.57 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_1_root_add_43473/U152/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.59 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_1_root_add_43473/SUM[12] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_36)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_1_root_add_43473/SUM[12] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_36)
                                                           0.00       0.59 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_0_root_add_43473/B[12] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_0_root_add_43473/B[12] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_24)
                                                           0.00       0.59 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_0_root_add_43473/U74/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.62 f
@@ -695,7 +695,7 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.67 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_0_root_add_43473/U149/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.69 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_0_root_add_43473/SUM[15] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_0_root_add_43473/SUM[15] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_24)
                                                           0.00       0.69 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/U237/Z (C12T28SOI_LL_IVX17_P0)
                                                           0.01       0.70 f
@@ -721,7 +721,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.82 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/U205/Z (C12T28SOI_LL_BFX50_P0)
                                                           0.01       0.84 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_43477/B[31] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_21)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_43477/B[31] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_21)
                                                           0.00       0.84 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_43477/U115/Z (C12T28SOI_LL_IVX67_P0)
                                                           0.01       0.84 f
@@ -745,7 +745,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.96 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_43477/U302/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.98 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_43477/SUM[31] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_21)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/add_43477/SUM[31] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_5.BoundedPE_5_DW01_add_21)
                                                           0.00       0.98 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_5/BoundedPE_5/U224/Z (C12T28SOI_LL_AND2X16_P0)
                                                           0.02       1.00 r
@@ -775,20 +775,20 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  array_shared       wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2
+  KANSAReduce        wl_zero               C28SOI_SC_12_CORE_LL
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW02_mult_3
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW02_mult_3
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_38
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_38
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_19
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_19
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_24
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_24
                      wl_zero               C28SOI_SC_12_CORE_LL
-  array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_35
+  KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_35
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -799,9 +799,9 @@ Wire Load Model Mode: enclosed
                                                           0.00 #     0.00 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_3/idxout_reg[9]/Q (C12T28SOI_LL_DFPQX8_P0)
                                                           0.04       0.04 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_3/idxout[9] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_3)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_3/idxout[9] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_3)
                                                           0.00       0.04 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/idx[9] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/idx[9] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4)
                                                           0.00       0.04 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/U226/Z (C12T28SOI_LL_BFX50_P0)
                                                           0.02       0.06 r
@@ -815,7 +815,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.10 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/U256/Z (C12T28SOI_LL_NAND3AX12_P0)
                                                           0.02       0.12 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/B[5] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW02_mult_3)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/B[5] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW02_mult_3)
                                                           0.00       0.12 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/U4/Z (C12T28SOI_LL_IVX29_P0)
                                                           0.01       0.13 f
@@ -841,7 +841,7 @@ Wire Load Model Mode: enclosed
                                                           0.05       0.42 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/S14_7_0/CO (C12T28SOI_LLS1_FA1X8_P0)
                                                           0.03       0.45 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/FS_1/B[6] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_38)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/FS_1/B[6] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_38)
                                                           0.00       0.45 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/FS_1/U3/Z (C12T28SOI_LL_NAND2X7_P0)
                                                           0.01       0.46 f
@@ -857,11 +857,11 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.53 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/FS_1/U33/Z (C12T28SOI_LLS_XOR2X6_P0)
                                                           0.02       0.55 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/FS_1/SUM[12] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_38)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/FS_1/SUM[12] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_38)
                                                           0.00       0.55 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/PRODUCT[14] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW02_mult_3)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/mult_32259/PRODUCT[14] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW02_mult_3)
                                                           0.00       0.55 f
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_1_root_add_32260/B[14] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_19)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_1_root_add_32260/B[14] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_19)
                                                           0.00       0.55 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_1_root_add_32260/U41/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.57 f
@@ -873,9 +873,9 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.61 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_1_root_add_32260/U19/Z (C12T28SOI_LL_XOR2X31_P0)
                                                           0.02       0.64 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_1_root_add_32260/SUM[15] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_19)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_1_root_add_32260/SUM[15] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_19)
                                                           0.00       0.64 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_0_root_add_32260/B[15] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_0_root_add_32260/B[15] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_24)
                                                           0.00       0.64 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_0_root_add_32260/U5/Z (C12T28SOI_LL_IVX33_P0)
                                                           0.01       0.64 f
@@ -893,7 +893,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.69 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_0_root_add_32260/U143/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.72 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_0_root_add_32260/SUM[16] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_24)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_0_root_add_32260/SUM[16] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_24)
                                                           0.00       0.72 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/U928/Z (C12T28SOI_LL_AOI13X5_P0)
                                                           0.01       0.73 f
@@ -913,7 +913,7 @@ Wire Load Model Mode: enclosed
                                                           0.02       0.82 f
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/U132/Z (C12T28SOI_LL_IVX17_P0)
                                                           0.01       0.83 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_32264/B[6] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_35)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_32264/B[6] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_35)
                                                           0.00       0.83 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_32264/U103/Z (C12T28SOI_LL_OR2X16_P0)
                                                           0.02       0.85 r
@@ -935,7 +935,7 @@ Wire Load Model Mode: enclosed
                                                           0.01       0.96 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_32264/U278/Z (C12T28SOI_LLS_XNOR2X6_P0)
                                                           0.02       0.98 r
-  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_32264/SUM[11] (array_shared.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_35)
+  sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/add_32264/SUM[11] (KANSAReduce.sa.SystolicDelay.SystolicDelay.Tile.Tile_2.BoundedPE_4_DW01_add_35)
                                                           0.00       0.98 r
   sa/SystolicDelay/SystolicDelay/Tile/Tile_2/BoundedPE_4/U56/Z (C12T28SOI_LL_AND2X16_P0)
                                                           0.02       1.00 r

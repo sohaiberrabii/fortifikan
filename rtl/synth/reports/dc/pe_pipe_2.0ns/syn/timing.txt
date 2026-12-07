@@ -4,9 +4,9 @@ Report : timing
         -path full
         -delay max
         -max_paths 5
-Design : pe_pipe
+Design : PEPipe
 Version: W-2024.09
-Date   : Mon Dec  7 00:03:36 2026
+Date   : Mon Dec  7 08:11:15 2026
 ****************************************
 
 Operating Conditions: tt28_1.00V_0.00V_0.00V_0.00V_25C   Library: C28SOI_SC_12_CORE_LL
@@ -21,8 +21,8 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe_pipe            wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.adder_DW01_add_0
+  PEPipe             wl_zero               C28SOI_SC_12_CORE_LL
+  PEPipe.adder_DW01_add_0
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -32,8 +32,8 @@ Wire Load Model Mode: enclosed
   a$19_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
   a$19_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 r
   U353/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.03 f
-  adder/a[0] (pe_pipe.adder)                              0.00       0.03 f
-  adder/add_283/A[0] (pe_pipe.adder_DW01_add_0)           0.00       0.03 f
+  adder/a[0] (PEPipe.adder)                               0.00       0.03 f
+  adder/add_283/A[0] (PEPipe.adder_DW01_add_0)            0.00       0.03 f
   adder/add_283/U1/Z (C12T28SOI_LL_AND2X8_P0)             0.02       0.05 f
   adder/add_283/U1_1/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.08 f
   adder/add_283/U1_2/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.12 f
@@ -66,8 +66,8 @@ Wire Load Model Mode: enclosed
   adder/add_283/U1_29/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.99 f
   adder/add_283/U1_30/CO (C12T28SOI_LL_FA1X8_P0)          0.03       1.02 f
   adder/add_283/U1_31/Z (C12T28SOI_LL_XOR3X8_P0)          0.04       1.06 r
-  adder/add_283/SUM[31] (pe_pipe.adder_DW01_add_0)        0.00       1.06 r
-  adder/c[31] (pe_pipe.adder)                             0.00       1.06 r
+  adder/add_283/SUM[31] (PEPipe.adder_DW01_add_0)         0.00       1.06 r
+  adder/c[31] (PEPipe.adder)                              0.00       1.06 r
   U354/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       1.08 r
   cout_reg[31]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       1.08 r
   data arrival time                                                  1.08
@@ -93,8 +93,8 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe_pipe            wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.adder_DW01_add_0
+  PEPipe             wl_zero               C28SOI_SC_12_CORE_LL
+  PEPipe.adder_DW01_add_0
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -104,8 +104,8 @@ Wire Load Model Mode: enclosed
   a$19_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
   a$19_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 r
   U353/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.03 f
-  adder/a[0] (pe_pipe.adder)                              0.00       0.03 f
-  adder/add_283/A[0] (pe_pipe.adder_DW01_add_0)           0.00       0.03 f
+  adder/a[0] (PEPipe.adder)                               0.00       0.03 f
+  adder/add_283/A[0] (PEPipe.adder_DW01_add_0)            0.00       0.03 f
   adder/add_283/U1/Z (C12T28SOI_LL_AND2X8_P0)             0.02       0.05 f
   adder/add_283/U1_1/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.08 f
   adder/add_283/U1_2/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.12 f
@@ -137,8 +137,8 @@ Wire Load Model Mode: enclosed
   adder/add_283/U1_28/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.96 f
   adder/add_283/U1_29/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.99 f
   adder/add_283/U1_30/S0 (C12T28SOI_LL_FA1X8_P0)          0.04       1.03 r
-  adder/add_283/SUM[30] (pe_pipe.adder_DW01_add_0)        0.00       1.03 r
-  adder/c[30] (pe_pipe.adder)                             0.00       1.03 r
+  adder/add_283/SUM[30] (PEPipe.adder_DW01_add_0)         0.00       1.03 r
+  adder/c[30] (PEPipe.adder)                              0.00       1.03 r
   U355/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       1.05 r
   cout_reg[30]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       1.05 r
   data arrival time                                                  1.05
@@ -164,8 +164,8 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe_pipe            wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.adder_DW01_add_0
+  PEPipe             wl_zero               C28SOI_SC_12_CORE_LL
+  PEPipe.adder_DW01_add_0
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -175,8 +175,8 @@ Wire Load Model Mode: enclosed
   a$19_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
   a$19_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 r
   U353/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.03 f
-  adder/a[0] (pe_pipe.adder)                              0.00       0.03 f
-  adder/add_283/A[0] (pe_pipe.adder_DW01_add_0)           0.00       0.03 f
+  adder/a[0] (PEPipe.adder)                               0.00       0.03 f
+  adder/add_283/A[0] (PEPipe.adder_DW01_add_0)            0.00       0.03 f
   adder/add_283/U1/Z (C12T28SOI_LL_AND2X8_P0)             0.02       0.05 f
   adder/add_283/U1_1/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.08 f
   adder/add_283/U1_2/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.12 f
@@ -207,8 +207,8 @@ Wire Load Model Mode: enclosed
   adder/add_283/U1_27/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.92 f
   adder/add_283/U1_28/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.96 f
   adder/add_283/U1_29/S0 (C12T28SOI_LL_FA1X8_P0)          0.04       1.00 r
-  adder/add_283/SUM[29] (pe_pipe.adder_DW01_add_0)        0.00       1.00 r
-  adder/c[29] (pe_pipe.adder)                             0.00       1.00 r
+  adder/add_283/SUM[29] (PEPipe.adder_DW01_add_0)         0.00       1.00 r
+  adder/c[29] (PEPipe.adder)                              0.00       1.00 r
   U356/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       1.02 r
   cout_reg[29]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       1.02 r
   data arrival time                                                  1.02
@@ -234,8 +234,8 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe_pipe            wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.adder_DW01_add_0
+  PEPipe             wl_zero               C28SOI_SC_12_CORE_LL
+  PEPipe.adder_DW01_add_0
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -245,8 +245,8 @@ Wire Load Model Mode: enclosed
   a$19_reg[0]/CP (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.00 r
   a$19_reg[0]/QN (C12T28SOI_LL_DFPQNX8_P0)                0.03       0.03 r
   U353/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.03 f
-  adder/a[0] (pe_pipe.adder)                              0.00       0.03 f
-  adder/add_283/A[0] (pe_pipe.adder_DW01_add_0)           0.00       0.03 f
+  adder/a[0] (PEPipe.adder)                               0.00       0.03 f
+  adder/add_283/A[0] (PEPipe.adder_DW01_add_0)            0.00       0.03 f
   adder/add_283/U1/Z (C12T28SOI_LL_AND2X8_P0)             0.02       0.05 f
   adder/add_283/U1_1/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.08 f
   adder/add_283/U1_2/CO (C12T28SOI_LL_FA1X8_P0)           0.03       0.12 f
@@ -276,8 +276,8 @@ Wire Load Model Mode: enclosed
   adder/add_283/U1_26/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.89 f
   adder/add_283/U1_27/CO (C12T28SOI_LL_FA1X8_P0)          0.03       0.92 f
   adder/add_283/U1_28/S0 (C12T28SOI_LL_FA1X8_P0)          0.04       0.97 r
-  adder/add_283/SUM[28] (pe_pipe.adder_DW01_add_0)        0.00       0.97 r
-  adder/c[28] (pe_pipe.adder)                             0.00       0.97 r
+  adder/add_283/SUM[28] (PEPipe.adder_DW01_add_0)         0.00       0.97 r
+  adder/c[28] (PEPipe.adder)                              0.00       0.97 r
   U357/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       0.98 r
   cout_reg[28]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.98 r
   data arrival time                                                  0.98
@@ -303,16 +303,16 @@ Wire Load Model Mode: enclosed
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  pe_pipe            wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.idx_mux    wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.simd_mac_DW02_mult_3
+  PEPipe             wl_zero               C28SOI_SC_12_CORE_LL
+  PEPipe.idx_mux     wl_zero               C28SOI_SC_12_CORE_LL
+  PEPipe.simd_mac_DW02_mult_3
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.simd_mac_DW01_add_6
+  PEPipe.simd_mac_DW01_add_6
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.simd_mac   wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.simd_mac_DW01_add_2
+  PEPipe.simd_mac    wl_zero               C28SOI_SC_12_CORE_LL
+  PEPipe.simd_mac_DW01_add_2
                      wl_zero               C28SOI_SC_12_CORE_LL
-  pe_pipe.simd_mac_DW01_add_0
+  PEPipe.simd_mac_DW01_add_0
                      wl_zero               C28SOI_SC_12_CORE_LL
 
   Point                                                   Incr       Path
@@ -322,13 +322,13 @@ Wire Load Model Mode: enclosed
   bout_reg[31]/CP (C12T28SOI_LL_DFPQNX8_P0)               0.00       0.00 r
   bout_reg[31]/QN (C12T28SOI_LL_DFPQNX8_P0)               0.03       0.03 r
   U363/Z (C12T28SOI_LL_IVX8_P0)                           0.01       0.04 f
-  idx_mux/buf[31] (pe_pipe.idx_mux)                       0.00       0.04 f
+  idx_mux/buf[31] (PEPipe.idx_mux)                        0.00       0.04 f
   idx_mux/U8/Z (C12T28SOI_LL_MX41X7_P0)                   0.04       0.07 f
   idx_mux/U7/Z (C12T28SOI_LL_MUXI21X3_P0)                 0.02       0.09 r
   idx_mux/U6/Z (C12T28SOI_LL_IVX8_P0)                     0.01       0.11 f
-  idx_mux/port$2$0[7] (pe_pipe.idx_mux)                   0.00       0.11 f
-  simd_mac/port$2$0[7] (pe_pipe.simd_mac)                 0.00       0.11 f
-  simd_mac/mult_395/B[7] (pe_pipe.simd_mac_DW02_mult_3)
+  idx_mux/port$2$0[7] (PEPipe.idx_mux)                    0.00       0.11 f
+  simd_mac/port$2$0[7] (PEPipe.simd_mac)                  0.00       0.11 f
+  simd_mac/mult_395/B[7] (PEPipe.simd_mac_DW02_mult_3)
                                                           0.00       0.11 f
   simd_mac/mult_395/U16/Z (C12T28SOI_LL_IVX8_P0)          0.02       0.13 r
   simd_mac/mult_395/U103/Z (C12T28SOI_LL_NOR2X3_P0)       0.02       0.15 f
@@ -341,18 +341,18 @@ Wire Load Model Mode: enclosed
   simd_mac/mult_395/S4_0/S0 (C12T28SOI_LL_FA1X8_P0)       0.05       0.43 r
   simd_mac/mult_395/S14_7_0/CO (C12T28SOI_LL_FA1X8_P0)
                                                           0.02       0.45 r
-  simd_mac/mult_395/FS_1/B[6] (pe_pipe.simd_mac_DW01_add_6)
+  simd_mac/mult_395/FS_1/B[6] (PEPipe.simd_mac_DW01_add_6)
                                                           0.00       0.45 r
   simd_mac/mult_395/FS_1/U8/Z (C12T28SOI_LL_IVX8_P0)      0.01       0.45 f
   simd_mac/mult_395/FS_1/U33/Z (C12T28SOI_LL_NOR2X3_P0)
                                                           0.04       0.49 r
   simd_mac/mult_395/FS_1/U14/Z (C12T28SOI_LL_AOI12X6_P0)
                                                           0.02       0.51 f
-  simd_mac/mult_395/FS_1/SUM[6] (pe_pipe.simd_mac_DW01_add_6)
+  simd_mac/mult_395/FS_1/SUM[6] (PEPipe.simd_mac_DW01_add_6)
                                                           0.00       0.51 f
-  simd_mac/mult_395/PRODUCT[8] (pe_pipe.simd_mac_DW02_mult_3)
+  simd_mac/mult_395/PRODUCT[8] (PEPipe.simd_mac_DW02_mult_3)
                                                           0.00       0.51 f
-  simd_mac/add_2_root_add_394/A[8] (pe_pipe.simd_mac_DW01_add_2)
+  simd_mac/add_2_root_add_394/A[8] (PEPipe.simd_mac_DW01_add_2)
                                                           0.00       0.51 f
   simd_mac/add_2_root_add_394/U1_8/CO (C12T28SOI_LL_FA1X8_P0)
                                                           0.04       0.55 f
@@ -372,9 +372,9 @@ Wire Load Model Mode: enclosed
                                                           0.03       0.77 f
   simd_mac/add_2_root_add_394/U1_16/Z (C12T28SOI_LL_XOR3X8_P0)
                                                           0.06       0.83 f
-  simd_mac/add_2_root_add_394/SUM[16] (pe_pipe.simd_mac_DW01_add_2)
+  simd_mac/add_2_root_add_394/SUM[16] (PEPipe.simd_mac_DW01_add_2)
                                                           0.00       0.83 f
-  simd_mac/add_0_root_add_394/A[16] (pe_pipe.simd_mac_DW01_add_0)
+  simd_mac/add_0_root_add_394/A[16] (PEPipe.simd_mac_DW01_add_0)
                                                           0.00       0.83 f
   simd_mac/add_0_root_add_394/U1_16/CO (C12T28SOI_LL_FA1X8_P0)
                                                           0.04       0.86 f
@@ -382,9 +382,9 @@ Wire Load Model Mode: enclosed
                                                           0.03       0.89 f
   simd_mac/add_0_root_add_394/U1_18/Z (C12T28SOI_LL_XOR3X8_P0)
                                                           0.04       0.94 r
-  simd_mac/add_0_root_add_394/SUM[18] (pe_pipe.simd_mac_DW01_add_0)
+  simd_mac/add_0_root_add_394/SUM[18] (PEPipe.simd_mac_DW01_add_0)
                                                           0.00       0.94 r
-  simd_mac/cout[18] (pe_pipe.simd_mac)                    0.00       0.94 r
+  simd_mac/cout[18] (PEPipe.simd_mac)                     0.00       0.94 r
   U359/Z (C12T28SOI_LL_NOR2AX6_P0)                        0.02       0.95 r
   a$19_reg[18]/D (C12T28SOI_LL_DFPQNX8_P0)                0.00       0.95 r
   data arrival time                                                  0.95

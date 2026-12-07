@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date         : Mon Dec  7 01:30:02 2026
+| Date         : Mon Dec  7 08:09:20 2026
 | Host         : taran-cao2.irisa.fr running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_timing_summary -file post_impl_timing.rpt
 | Design       : spline4_g24_pipe
@@ -320,7 +320,7 @@ Slack (MET) :             0.371ns  (arrival time - required time)
     SLICE_X13Y133        FDRE (Prop_fdre_C_Q)         0.141     0.552 r  bound_max_out_reg[22]/Q
                          net (fo=2, routed)           0.101     0.653    bound_max_out[22]
     SLICE_X12Y133        LUT6 (Prop_lut6_I1_O)        0.045     0.698 r  cout[7]_i_10/O
-                         net (fo=4, routed)           0.129     0.827    cout[7]_i_10_n_0
+                         net (fo=4, routed)           0.129     0.827    p_0_in[6]
     SLICE_X16Y133        LUT6 (Prop_lut6_I3_O)        0.045     0.872 r  cout[7]_i_3/O
                          net (fo=1, routed)           0.000     0.872    cout[7]_i_3_n_0
     SLICE_X16Y133        CARRY4 (Prop_carry4_S[2]_O[2])
