@@ -20,10 +20,6 @@ STYLE = {"unprotected": ("Unprotected", "#d62728"), "constant": ("Const. bound",
          "coeff": ("Coeff. bound", "#1f77b4"), "spline": ("Spl. bound", "#2ca02c"), "fat": ("FAT", "#1f77b4"),
          "ranger": ("Ranger", "#9467bd")}
 
-def save(fig, path, **options):
-    for suffix in (".pdf", ".png"):
-        fig.savefig(path.with_suffix(suffix), dpi=150, **options)
-
 def load(results, name):
     z = np.load(results / f"{name}.npz" if (results / f"{name}.npz").exists() else PAPER / f"{name}.npz")
     return np.maximum(0, 100 * (z["clean"] - z["correct"]) / z["clean"]), z["hist"]
@@ -83,7 +79,7 @@ def violins(results, methods, path, height):
                   handlelength=1)
         ax.grid(True, alpha=.15, axis="y")
         fig.tight_layout(rect=(0, 0, 1, .9))
-        save(fig, path, bbox_inches="tight", pad_inches=.12)
+        fig.savefig(path, bbox_inches="tight", pad_inches=.12)
 
 def slenet_lekan(results):
     drops = {"SLeNet": load(results, "slenet_unprotected_accumulator")[0][:, 0],
@@ -105,7 +101,7 @@ def slenet_lekan(results):
         ax.set_ylabel("Relative\naccuracy drop\n(%)", linespacing=.9)
         ax.grid(True, alpha=.15, axis="y")
         fig.tight_layout()
-        save(fig, OUT / "slenet_lekan_unprotected_violin_drop.pdf", bbox_inches="tight")
+        fig.savefig(OUT / "slenet_lekan_unprotected_violin_drop.pdf", bbox_inches="tight")
 
 def fault_models(results):
     hists = {"FPGA": np.load(REPO / "irradiation/out/fpga_logit_deltas.npz")["histograms"],
@@ -133,7 +129,7 @@ def fault_models(results):
                 fig.tight_layout()
                 position = ax.get_position().bounds
             ax.set_position(position)
-            save(fig, OUT / f"fault_delta_histogram_{name.lower()}_15x15.pdf")
+            fig.savefig(OUT / f"fault_delta_histogram_{name.lower()}_15x15.pdf")
 
 def compare(results):
     for path in sorted(results.glob("*.npz")):

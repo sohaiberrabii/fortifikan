@@ -25,10 +25,6 @@ CATEGORIES = [
 ]
 
 
-def save(fig, path, **options):
-    for suffix in (".pdf", ".png"):
-        fig.savefig(path.with_suffix(suffix), dpi=150, **options)
-
 def poisson_95(n): return gamma.ppf(.025, n), gamma.ppf(.975, n + 1)
 def read(name): return np.frombuffer(RAW.read(name), dtype=np.int8).reshape(10000, -1)[:, :10].astype(np.int16)
 
@@ -63,7 +59,7 @@ def plot_drops(drops):
         ax.set_ylabel("Relative\naccuracy drop\n(%)", linespacing=.9)
         ax.grid(True, axis="y", alpha=.15)
         fig.tight_layout(pad=.9)
-        save(fig, OUT / "fpga_drop_violin.pdf")
+        fig.savefig(OUT / "fpga_drop_violin.pdf")
 
 def plot_cross_sections(sigma):
     order = ["mnist_mlp_tpu", "mnist_mlp_kantpu", "mnist_kanmlp_kantpu"]
@@ -83,7 +79,7 @@ def plot_cross_sections(sigma):
         ax.set_ylabel(r"$\sigma[\mathrm{cm}^2]$", fontsize=22)
         ax.yaxis.grid(True, color="gray", alpha=.6, linewidth=.8, zorder=0)
         ax.legend(loc="lower left", bbox_to_anchor=(.12, 1.03), frameon=False, borderaxespad=0)
-        save(fig, OUT / "cross_sections.pdf", bbox_inches="tight", pad_inches=.02)
+        fig.savefig(OUT / "cross_sections.pdf", bbox_inches="tight", pad_inches=.02)
 
 
 if __name__ == "__main__":

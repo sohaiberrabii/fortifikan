@@ -3,6 +3,3 @@ __pycache__/
 out/
 sim/checkpoints/
 sim/data/
-sim_build/
-results.xml
-rtl/test/cocotb_test/build/
