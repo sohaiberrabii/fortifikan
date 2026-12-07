@@ -87,9 +87,11 @@ def phi_bounds(name, pairs, path, bit=None):
     table, scale = phi(module)
     x, grid = q.in_scale * (np.arange(256) - q.in_zp), layer.grid.numpy()
     if bit is not None:
-        images = data.test_set(name)[0][:256]
-        codes = quant.quantize(module.unfold(images).transpose(1, 2).flatten(end_dim=-2), q.in_scale, q.in_zp, signed=False)
-    rng = np.random.default_rng(42)
+        images = data.test_set(name, 200)[0]
+        positions = module.unfold(images[:1]).shape[-1]
+        rows = np.random.default_rng(42).choice(len(images) * positions, 20, replace=False)
+        inputs = torch.stack([module.unfold(images[r // positions][None])[0, :, r % positions] for r in rows])
+        codes = quant.quantize(inputs, q.in_scale, q.in_zp, signed=False)
     with plt.rc_context(SMALL | {"legend.fontsize": 7}):
         fig, axes = plt.subplots(2, 2, figsize=(5.5, 4.8))
         for ax, (i, j) in zip(axes.flat, pairs):
@@ -101,8 +103,7 @@ def phi_bounds(name, pairs, path, bit=None):
             ax.axhline(lo * scale, color="#d62728", linestyle="--", linewidth=.9, alpha=.8)
             ax.axhline(hi * scale, color="#d62728", linestyle="--", linewidth=.9, alpha=.8)
             if bit is not None:
-                active = torch.nonzero(codes[:, i] != codes[:, i].mode().values).flatten().numpy()
-                c = codes[rng.choice(active, 20, replace=False), i].long()
+                c = codes[:, i].long()
                 golden = table[c, i, j].int()
                 faulty = kansa.flip(golden, bit, 19)
                 clipped = (faulty < lo) | (faulty > hi)

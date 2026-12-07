@@ -11,6 +11,7 @@ import numpy as np
 from scipy.stats import gamma
 
 RAW = zipfile.ZipFile(Path(__file__).parent / "raw.zip")
+FLUENCE = Path(__file__).parent / "fluence.csv"
 OUT = Path(__file__).parent / "out"
 CONFIGS = {
     "mnist_kanmlp_kantpu": ("KANMLP\non KAN-SA", "#1f77b4"),
@@ -84,12 +85,12 @@ def plot_cross_sections(sigma):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    runs = list(csv.DictReader(RAW.read("partrec_runs.csv").decode().splitlines()))
+    beam = {r["configuration"]: r for r in csv.DictReader(FLUENCE.read_text().splitlines())}
+    sessions = sorted({name.split("/")[1] for name in RAW.namelist() if name.startswith("sessions/")})
     drops, sigma = {}, {}
     for config, (label, _) in CONFIGS.items():
-        config_runs = [r for r in runs if r["configuration"] == config]
-        fluence = sum(float(r["fluence_p_cm2"]) for r in config_runs)
-        baseline, events = load(config, [s for r in config_runs for s in r["sessions"].split(";")])
+        fluence = float(beam[config]["fluence_p_cm2"])
+        baseline, events = load(config, [s for s in sessions if s.split("_", 2)[2] == config])
         drops[config] = np.array([max(0., 100 * (baseline - accuracy) / baseline) for accuracy, _, _ in events])
         n = np.sum([flags for _, flags, _ in events], axis=0)
         low, high = poisson_95(n)
@@ -98,7 +99,7 @@ if __name__ == "__main__":
               f"events per category {n.tolist()}, cross sections (cm2) {', '.join(f'{s:.2e}' for s in sigma[config][0])}")
         if config == "mnist_kanmlp_kantpu":
             np.savez_compressed(OUT / "fpga_logit_deltas.npz", histograms=[h for _, _, h in events])
-    flux = sum(float(r["fluence_p_cm2"]) for r in runs) / sum(float(r["beam_seconds"]) for r in runs)
+    flux = sum(float(r["fluence_p_cm2"]) for r in beam.values()) / sum(float(r["beam_seconds"]) for r in beam.values())
     print(f"average flux {flux:.3g} p/cm2/s")
     plot_drops(drops)
     plot_cross_sections(sigma)

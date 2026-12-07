@@ -1,0 +1,4 @@
+configuration,fluence_p_cm2,beam_seconds
+mnist_kanmlp_kantpu,9000000000,8880.307
+mnist_mlp_kantpu,7200000000,6951.872
+mnist_mlp_tpu,7200000000,6357.808

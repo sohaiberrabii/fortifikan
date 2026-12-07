@@ -59,11 +59,11 @@ def _dataset(name):
 def _normalize(name, x):
     return torch.from_numpy(MODELS[name]["normalize"](x))
 
-def test_set(name):
+def test_set(name, images=None):
     if MODELS[name]["dataset"] == "imagenet":
         return imagenet()
     _, _, x, y = _dataset(name)
-    n = MODELS[name]["test_images"]
+    n = images or MODELS[name]["test_images"]
     if n < len(y):
         rng = np.random.default_rng(42)
         index = np.concatenate([rng.choice(np.where(y == c)[0], n // 10, replace=False) for c in range(10)])
