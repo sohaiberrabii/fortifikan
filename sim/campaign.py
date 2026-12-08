@@ -44,19 +44,27 @@ def run(model, target, sites, x, labels, out):
     clean = infer(model, x)
     result = dict(sites=sites, clean=np.array(correct(clean, labels)), correct=np.zeros((0, 2), np.int64),
                   hist=np.zeros((0, 256), np.int64))
+    done = {}
     if out.exists():
         with np.load(out) as saved:
-            assert np.array_equal(saved["sites"], sites) and np.array_equal(saved["clean"], result["clean"]), out
-            result.update(correct=saved["correct"], hist=saved["hist"])
-    counts, hists = list(result["correct"]), list(result["hist"])
+            assert np.array_equal(saved["clean"], result["clean"]), f"{out} holds another campaign, use another --out"
+            saved_hists = list(saved["hist"]) or [None] * len(saved["sites"])
+            done = {tuple(site): (count, hist) for site, count, hist in zip(saved["sites"], saved["correct"], saved_hists)}
+    assert done.keys() <= set(map(tuple, sites)), f"{out} holds faults outside this campaign, use another --out"
+    counts, hists = [], []
     start = time.time()
-    for i in range(len(counts), len(sites)):
-        row, col, lane, bit = (int(v) for v in sites[i])
-        model.fault = Fault(target, row, col, bit, lane)
-        logits = infer(model, x)
-        counts.append(correct(logits, labels))
-        if logits.dtype == np.int8:
-            hists.append(np.bincount(np.abs(logits.astype(np.int16) - clean).ravel(), minlength=256))
+    for i, site in enumerate(sites):
+        count, hist = done.get(tuple(site), (None, None))
+        if count is None:
+            row, col, lane, bit = (int(v) for v in site)
+            model.fault = Fault(target, row, col, bit, lane)
+            logits = infer(model, x)
+            count = correct(logits, labels)
+            if logits.dtype == np.int8:
+                hist = np.bincount(np.abs(logits.astype(np.int16) - clean).ravel(), minlength=256)
+        counts.append(count)
+        if hist is not None:
+            hists.append(hist)
         if (i + 1) % 50 == 0 or i + 1 == len(sites):
             result.update(correct=np.array(counts), hist=np.array(hists))
             np.savez_compressed(out.with_suffix(".tmp.npz"), **result)
