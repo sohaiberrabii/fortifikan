@@ -60,6 +60,6 @@ for clip in ("unprotected", "spline"):
 | Table VIII | `python rtl/synth/run.py dc array array_shared array_pipe array_shared_pipe --periods 2 1.0 0.9 0.8 0.7` |
 | Table X | `python rtl/synth/run.py vivado pe_g24_pipe spline4_g24_pipe --periods 10` and `python rtl/synth/run.py dc pe_g24_pipe spline4_g24_pipe --periods 2` |
 
-Campaigns write to `out/` and resume if interrupted. `--pes N` limits a campaign to N PEs. `python results/report.py --results out` rebuilds the tables and figures from your campaigns, and `--compare` checks each fault against `results/paper/`.
+Campaigns write to `out/` and resume if interrupted, so give independent runs their own `--out`. `--pes N` limits a campaign to N PEs. `python results/report.py --results out` rebuilds the tables and figures from your campaigns, and `--compare` checks each fault against `results/paper/`.
 
 `kat_tiny_fc1` and `kat_tiny_fc2` inject faults into the first or the second KAN layer of each KAT-T block only and clip with one spline min/max pair, and `kat_tiny` injects into both and clips with four pairs, one per region of each input. KAT-T runs attention and normalization in float32, so its results can differ slightly between GPU models. The paper's KAT-T campaigns ran on several GPUs, which classify 1,416 or 1,421 of the 2,000 images correctly without faults, and `results/paper/` keeps the fault-free count of each fault's GPU. A KAT-T fault takes about 7 s on an A40.

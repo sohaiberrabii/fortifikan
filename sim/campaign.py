@@ -50,7 +50,9 @@ def run(model, target, sites, x, labels, out):
             assert np.array_equal(saved["clean"], result["clean"]), f"{out} holds another campaign, use another --out"
             saved_hists = list(saved["hist"]) or [None] * len(saved["sites"])
             done = {tuple(site): (count, hist) for site, count, hist in zip(saved["sites"], saved["correct"], saved_hists)}
-    assert done.keys() <= set(map(tuple, sites)), f"{out} holds faults outside this campaign, use another --out"
+        if not done.keys() <= set(map(tuple, sites)):
+            out.replace(out.with_name(out.name + ".bak"))
+            print(f"{out.name} held other faults, kept as {out.name}.bak", flush=True)
     counts, hists = [], []
     start = time.time()
     for i, site in enumerate(sites):
